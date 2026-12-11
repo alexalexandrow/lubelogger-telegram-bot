@@ -10,6 +10,7 @@ LABEL org.opencontainers.image.source="https://github.com/alexalexandrow/lubelog
       org.opencontainers.image.title="LubeLogger Telegram Bot"
 
 RUN apk upgrade --no-cache \
+    && apk add --no-cache tzdata \
     && rm -rf /usr/local/lib/python3.15/site-packages/pip \
        /usr/local/lib/python3.15/site-packages/pip-*.dist-info /usr/local/bin/pip* \
     && addgroup -g 10001 app \
@@ -23,7 +24,8 @@ COPY LICENSE ./
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONPATH="/custom"
+    BOT_HEALTHCHECK=1
 
 USER 10001:10001
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD ["python", "-m", "bot.health"]
 CMD ["python", "-m", "bot.main"]

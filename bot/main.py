@@ -5,9 +5,9 @@ from __future__ import annotations
 import logging
 import sys
 
-from telegram import Bot
+from telegram import Bot, Update
 from telegram.error import InvalidToken, TelegramError
-from telegram.ext import Application, CommandHandler, ContextTypes
+from telegram.ext import Application, CommandHandler, ContextTypes, TypeHandler
 
 from bot.config import load_config
 from bot.exceptions import ConfigurationError
@@ -18,9 +18,12 @@ from bot.handlers.query import last_command, queue_command, status_command
 from bot.handlers.service import get_service_conversation_handler
 from bot.handlers.settings import get_settings_handlers
 from bot.handlers.vehicle import get_vehicle_handlers
+from bot.health import PollingBot
 from bot.i18n import get_text
 from bot.middleware.auth import create_auth_filter
+from bot.middleware.group_guard import GroupGuard
 from bot.models.responses import QueueItem
+from bot.models.validators import set_record_timezone
 from bot.services.config_store import ConfigStore
 from bot.services.database import init_db
 from bot.services.lubelogger_client import LubeLoggerClient
@@ -136,8 +139,13 @@ def main() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logger.info("Starting bot: allowed users=%d", len(config.allowed_user_ids))
 
-    app = Application.builder().token(token).build()
+    set_record_timezone(config.tz)
+    app = Application.builder().bot(PollingBot(token)).build()
     auth = create_auth_filter(config.allowed_user_ids)
+
+    async def cleanup(context: ContextTypes.DEFAULT_TYPE) -> None:
+        queue: QueueService = context.bot_data["queue_service"]
+        await queue.prune_sent(config.sent_retention_days)
 
     async def post_init(application: Application) -> None:  # type: ignore[type-arg]
         await init_db(config.db_path)
@@ -158,6 +166,8 @@ def main() -> None:
         application.bot_data[DISPLAY_UNITS_KEY] = config.display_units
 
         if application.job_queue is not None:
+            if config.sent_retention_days:
+                application.job_queue.run_repeating(cleanup, interval=86400, first=60)
             application.job_queue.run_repeating(
                 retry_queue_job,
                 interval=config.queue_retry_interval,
@@ -173,6 +183,7 @@ def main() -> None:
     app.post_shutdown = post_shutdown
     app.add_error_handler(error_handler)
 
+    app.add_handler(TypeHandler(Update, GroupGuard(config)), group=-100)
     app.add_handler(get_fuel_conversation_handler(auth_filter=auth))
     app.add_handler(get_service_conversation_handler(auth_filter=auth))
     app.add_handler(get_odometer_conversation_handler(auth_filter=auth))

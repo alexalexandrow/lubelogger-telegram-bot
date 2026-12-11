@@ -38,10 +38,11 @@ def test_startup_logs_hide_tokens(capsys: pytest.CaptureFixture[str]) -> None:
     try:
         with (
             patch("bot.main.load_config", return_value=config),
+            patch("bot.main.set_record_timezone"),
             patch("bot.main.Application") as application,
             pytest.raises(SystemExit, match="1"),
         ):
-            app = application.builder.return_value.token.return_value.build.return_value
+            app = application.builder.return_value.bot.return_value.build.return_value
             app.run_polling.side_effect = reject_token
             main()
     finally:

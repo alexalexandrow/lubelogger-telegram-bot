@@ -57,7 +57,8 @@ def _parse_lubelogger_decimal(value: object) -> Decimal | None:
     if value is None or isinstance(value, bool):
         return None
     try:
-        return Decimal(str(value).strip().replace(",", "."))
+        number = Decimal(str(value).strip().replace(",", "."))
+        return number if number.is_finite() else None
     except InvalidOperation:
         return None
 
@@ -96,13 +97,7 @@ def gas_payload_matches_record(
     if remote_date != payload.date:
         return False
 
-    remote_odometer_raw = str(remote_record.get("odometer", "")).strip()
-    try:
-        remote_odometer = int(float(remote_odometer_raw.replace(",", ".")))
-    except (ValueError, TypeError):
-        remote_odometer = None
-
-    if remote_odometer != payload.odometer:
+    if _parse_lubelogger_decimal(remote_record.get("odometer")) != payload.odometer:
         return False
 
     for remote_key, expected_value in (
@@ -168,3 +163,40 @@ class OdometerRecordPayload(BaseModel):
             date=record.date,
             odometer=record.odometer,
         )
+
+
+RecordPayload = GasRecordPayload | ServiceRecordPayload | OdometerRecordPayload
+
+
+def record_matches(payload: RecordPayload, record: Mapping[str, object]) -> bool:
+    """Compare fields emitted by the bot, scoped to one vehicle and record type."""
+    if isinstance(payload, GasRecordPayload):
+        return gas_payload_matches_record(payload, record)
+    if _normalize_date_iso(record.get("date")) != payload.date:
+        return False
+    if _parse_lubelogger_decimal(record.get("odometer")) != payload.odometer:
+        return False
+    if isinstance(payload, ServiceRecordPayload):
+        return record.get("description") == payload.description and _parse_lubelogger_decimal(
+            record.get("cost")
+        ) == Decimal(str(payload.cost))
+    return True
+
+
+def complete_record(payload: RecordPayload, record: Mapping[str, object]) -> bool:
+    """Missing or unreadable comparison fields make a retry unsafe."""
+    try:
+        datetime.fromisoformat(_normalize_date_iso(record.get("date")))
+    except ValueError:
+        return False
+    numeric = ["odometer"]
+    if isinstance(payload, ServiceRecordPayload):
+        if not isinstance(record.get("description"), str):
+            return False
+        numeric.append("cost")
+    if isinstance(payload, GasRecordPayload):
+        numeric.extend(("cost", "fuelConsumed"))
+        for flag in ("isFillToFull", "missedFuelUp"):
+            if flag in record and _parse_lubelogger_boolean(record[flag]) is None:
+                return False
+    return all(_parse_lubelogger_decimal(record.get(key)) is not None for key in numeric)

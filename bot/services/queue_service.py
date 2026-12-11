@@ -3,18 +3,16 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
-
-from pydantic import ValidationError
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerResponseError, LubeLoggerUnreachableError
 from bot.models.payloads import (
     GasRecordPayload,
     OdometerRecordPayload,
+    RecordPayload,
     ServiceRecordPayload,
 )
 from bot.models.responses import QueueItem
@@ -143,8 +141,10 @@ class QueueService:
         now = datetime.now(UTC).isoformat()
         async with get_db(self._db_path) as db:
             await db.execute(
-                "UPDATE queue SET retry_count = retry_count + 1, updated_at = ? WHERE id = ?",
-                (now, item_id),
+                """UPDATE queue SET retry_count = retry_count + 1, updated_at = ?,
+                   status = CASE WHEN retry_count + 1 >= ? THEN 'failed' ELSE 'pending' END
+                   WHERE id = ? AND status = 'pending'""",
+                (now, self.max_retries, item_id),
             )
             await db.commit()
             cursor = await db.execute(
@@ -154,7 +154,7 @@ class QueueService:
             row = await cursor.fetchone()
             return row["retry_count"]  # type: ignore[index]
 
-    async def get_pending_count(self) -> dict[str, int]:
+    async def get_pending_count(self, user_id: int | None = None) -> dict[str, int]:
         """Get the count of pending records grouped by record type.
 
         Returns:
@@ -163,113 +163,136 @@ class QueueService:
         async with get_db(self._db_path) as db:
             cursor = await db.execute(
                 """SELECT record_type, COUNT(*) as count
-                FROM queue WHERE status = 'pending'
+                FROM queue WHERE status = 'pending' AND (? IS NULL OR user_id = ?)
                 GROUP BY record_type""",
+                (user_id, user_id),
             )
             rows = await cursor.fetchall()
             return {row["record_type"]: row["count"] for row in rows}
 
-    async def _is_already_synced(self, client: LubeLoggerClient, item: QueueItem) -> bool:
-        """Check whether a queued gas record already exists remotely."""
-        if item.record_type != "gas":
-            return False
+    async def get_failed_count(self, user_id: int) -> int:
+        async with get_db(self._db_path) as db:
+            cursor = await db.execute(
+                "SELECT COUNT(*) FROM queue WHERE status = 'failed' AND user_id = ?", (user_id,)
+            )
+            row = await cursor.fetchone()
+            return row[0]
 
-        payload_data = json.loads(item.payload)
-        payload = GasRecordPayload.model_validate(payload_data)
-        return await client.gas_record_exists(item.vehicle_id, payload)
+    async def prune_sent(self, days: int) -> int:
+        """Remove only confirmed records older than the retention window."""
+        if days <= 0:
+            return 0
+        cutoff = datetime.now(UTC) - timedelta(days=days)
+        async with get_db(self._db_path) as db:
+            cursor = await db.execute(
+                "DELETE FROM queue WHERE status = 'sent' AND updated_at < ?",
+                (cutoff.isoformat(),),
+            )
+            await db.commit()
+            return cursor.rowcount
 
     async def flush(self, client: LubeLoggerClient) -> FlushResult:
-        """Flush pending records with one in-process worker at a time."""
+        """Serialize retries so two jobs cannot submit the same pending row."""
         async with self._flush_lock:
             return await self._flush_locked(client)
 
     async def _flush_locked(self, client: LubeLoggerClient) -> FlushResult:
-        """Process pending records after acquiring the flush lock."""
         pending = await self.get_pending()
         sent_items: list[QueueItem] = []
         failed_items: list[QueueItem] = []
         for item in pending:
             try:
-                if await self._is_already_synced(client, item):
-                    await self.mark_sent(item.id)
-                    sent_items.append(item)
-                    continue
-            except LubeLoggerUnreachableError:
-                logger.warning("LubeLogger unreachable during queue reconciliation, stopping")
-                break
-            except LubeLoggerApiError as exc:
-                logger.warning(
-                    "Could not reconcile queue item %d before retry: status=%d",
-                    item.id,
-                    exc.status_code,
-                )
-                continue
-            except LubeLoggerResponseError as exc:
-                logger.warning(
-                    "Could not reconcile queue item %d before retry: %s",
-                    item.id,
-                    exc.message,
-                )
-                continue
-            except (ValidationError, ValueError) as exc:
-                logger.error("Invalid queued payload for item %d: %s", item.id, type(exc).__name__)
+                payload = _PAYLOAD_TYPES[item.record_type].model_validate_json(item.payload)
+            except (KeyError, ValueError):
+                logger.error("Invalid queued payload for item %d", item.id)
                 await self.mark_failed(item.id)
                 failed_items.append(item)
                 continue
 
             try:
-                await self._send_item(client, item)
-                await self.mark_sent(item.id)
-                sent_items.append(item)
+                if not await _exists(client, item.vehicle_id, payload):
+                    await _write_and_verify(client, item.vehicle_id, payload)
             except LubeLoggerUnreachableError:
-                logger.warning("LubeLogger unreachable during flush, stopping")
+                # A server outage must not exhaust the retry budget.
+                logger.warning("LubeLogger unreachable during queue flush, stopping")
                 break
-            except LubeLoggerApiError as exc:
-                logger.warning("API error for queue item %d: %s", item.id, exc.message)
-                new_count = await self.increment_retry(item.id)
-                if new_count >= self.max_retries:
-                    await self.mark_failed(item.id)
+            except (LubeLoggerApiError, LubeLoggerResponseError) as exc:
+                logger.warning("Queue item %d: %s", item.id, exc)
+                if await self.increment_retry(item.id) >= self.max_retries:
                     failed_items.append(item)
-            except LubeLoggerResponseError as exc:
-                logger.warning(
-                    "Unknown response for queue item %d; leaving pending: %s",
-                    item.id,
-                    exc.message,
-                )
-            except (ValidationError, ValueError) as exc:
-                logger.error("Invalid payload for queue item %d: %s", item.id, type(exc).__name__)
-                await self.mark_failed(item.id)
-                failed_items.append(item)
-        sent, failed = len(sent_items), len(failed_items)
+                continue
+            await self.mark_sent(item.id)
+            sent_items.append(item)
+
         return FlushResult(
-            sent=sent,
-            failed=failed,
-            remaining=len(pending) - sent - failed,
+            sent=len(sent_items),
+            failed=len(failed_items),
+            remaining=len(pending) - len(sent_items) - len(failed_items),
             sent_items=sent_items,
             failed_items=failed_items,
         )
 
-    async def _send_item(self, client: LubeLoggerClient, item: QueueItem) -> None:
-        """Reconstruct the payload and send it via the appropriate client method.
 
-        Args:
-            client: The LubeLogger HTTP client.
-            item: The queue item containing record_type and serialized payload.
+_PAYLOAD_TYPES = {
+    "gas": GasRecordPayload,
+    "service": ServiceRecordPayload,
+    "odometer": OdometerRecordPayload,
+}
 
-        Raises:
-            LubeLoggerUnreachableError: If LubeLogger is unreachable.
-            LubeLoggerApiError: If the API returns a non-success response.
-        """
-        payload_data = json.loads(item.payload)
 
-        if item.record_type == "gas":
-            record = GasRecordPayload.model_validate(payload_data)
-            await client.add_gas_record(item.vehicle_id, record)
-        elif item.record_type == "service":
-            record = ServiceRecordPayload.model_validate(payload_data)
-            await client.add_service_record(item.vehicle_id, record)
-        elif item.record_type == "odometer":
-            record = OdometerRecordPayload.model_validate(payload_data)
-            await client.add_odometer_record(item.vehicle_id, record)
-        else:
-            raise ValueError(f"Unknown record type in queue: {item.record_type}")
+async def _exists(client: LubeLoggerClient, vehicle_id: int, payload: RecordPayload) -> bool:
+    if isinstance(payload, GasRecordPayload):
+        return await client.gas_record_exists(vehicle_id, payload)
+    if isinstance(payload, ServiceRecordPayload):
+        return await client.service_record_exists(vehicle_id, payload)
+    return await client.odometer_record_exists(vehicle_id, payload)
+
+
+async def _send(client: LubeLoggerClient, vehicle_id: int, payload: RecordPayload) -> None:
+    if isinstance(payload, GasRecordPayload):
+        await client.add_gas_record(vehicle_id, payload)
+    elif isinstance(payload, ServiceRecordPayload):
+        await client.add_service_record(vehicle_id, payload)
+    else:
+        await client.add_odometer_record(vehicle_id, payload)
+
+
+async def _write_and_verify(
+    client: LubeLoggerClient, vehicle_id: int, payload: RecordPayload
+) -> None:
+    """Verify an uncertain POST even on the last retry, before changing local state."""
+    try:
+        await _send(client, vehicle_id, payload)
+        return
+    except LubeLoggerApiError as exc:
+        if not exc.is_ambiguous:
+            raise
+    except (LubeLoggerUnreachableError, LubeLoggerResponseError):
+        pass
+
+    try:
+        if await _exists(client, vehicle_id, payload):
+            return
+    except LubeLoggerApiError as exc:
+        # A failed GET does not mean the POST was rejected.
+        raise LubeLoggerResponseError("Could not verify previous write") from exc
+    raise LubeLoggerResponseError("Write not confirmed by LubeLogger")
+
+
+async def submit_record(
+    client: LubeLoggerClient,
+    queue: QueueService,
+    user_id: int,
+    vehicle_id: int,
+    payload: RecordPayload,
+) -> bool:
+    """Return True for confirmed writes, False when queued. Propagate definite rejection."""
+    try:
+        await _write_and_verify(client, vehicle_id, payload)
+        return True
+    except (LubeLoggerUnreachableError, LubeLoggerResponseError):
+        pass
+
+    kind = next(name for name, model in _PAYLOAD_TYPES.items() if isinstance(payload, model))
+    await queue.enqueue(user_id, vehicle_id, kind, payload.model_dump_json(by_alias=True))
+    return False

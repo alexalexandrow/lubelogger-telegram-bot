@@ -1,0 +1,25 @@
+services:
+  telegram-bot:
+    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.0
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    environment:
+      TELEGRAM_BOT_TOKEN: "REPLACE_WITH_BOT_TOKEN"
+      ALLOWED_USER_IDS: "123456789"
+      LUBELOGGER_URL: "http://192.168.1.100:8080"
+      LUBELOGGER_API_KEY: "REPLACE_WITH_API_KEY"
+      GROUP_MODE: "mention_only"
+      ALLOWED_CHAT_IDS: ""
+      TZ: "Europe/Riga"
+      SENT_RETENTION_DAYS: "30"
+    volumes:
+      - type: bind
+        source: /mnt/POOL/apps/lubelogger-telegram-bot
+        target: /data
+        bind:
+          create_host_path: false

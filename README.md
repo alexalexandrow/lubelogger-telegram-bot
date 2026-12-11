@@ -12,7 +12,7 @@ This fork is maintained independently by [alexalexandrow](https://github.com/ale
 
 ## Quick Start
 
-Download the [v1.0.0 source](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.0.0) and open the extracted directory. The Compose files use `ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.0.0`.
+Download the [v1.1.0 source](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.0) and open the extracted directory. The Compose files use `ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.0`.
 
 1. **Create a Telegram bot** via [@BotFather](https://t.me/BotFather) and grab your token.
 
@@ -48,7 +48,7 @@ If LubeLogger runs in the same Docker Compose stack, use the service name as URL
 | `/last fuel` | Show latest fuel record |
 | `/last odo` | Show latest odometer record |
 | `/status` | Check LubeLogger connectivity and queue status |
-| `/queue` | Show pending queued records |
+| `/queue` | Show your pending records and failures requiring review |
 | `/lang` | Change bot language (English / Italian) |
 | `/cancel` | Cancel active conversation |
 
@@ -65,7 +65,13 @@ If LubeLogger runs in the same Docker Compose stack, use the service name as URL
 /status
 ```
 
-All data-entry commands also work without arguments — the bot will guide you through a step-by-step conversation. During guided `/fuel`, tap the inline `📅 Today` button for the current date, or enter `YYYY-MM-DD` for a past date.
+In private chats, all data-entry commands also work without arguments — the bot will guide you through a step-by-step conversation. During guided `/fuel`, tap the inline `📅 Today` button for the current date, or enter `YYYY-MM-DD` for a past date.
+
+### Groups
+
+By default, use `/status@your_bot` or `/odo@your_bot 45200` in a group. Replace `your_bot` with the actual username. Matching ignores case. Ordinary messages and commands for other bots are ignored. Enter fuel, service and odometer records in a single message. Use a private chat for guided entry.
+
+`ALLOWED_USER_IDS` applies to messages and buttons in every chat. `ALLOWED_CHAT_IDS` optionally restricts groups and supergroups. An empty list permits authorized users in any group. Group members can read replies. Set `GROUP_MODE=disabled` for private use.
 
 ## Configuration
 
@@ -77,6 +83,10 @@ All data-entry commands also work without arguments — the bot will guide you t
 | `LUBELOGGER_USERNAME` | No | — | Basic Auth username for older LubeLogger; must be paired with password |
 | `LUBELOGGER_PASSWORD` | No | — | Basic Auth password for older LubeLogger; must be paired with username |
 | `ALLOWED_USER_IDS` | Yes | — | Comma-separated Telegram user IDs |
+| `GROUP_MODE` | No | `mention_only` | Require an explicit bot mention, allow bare commands with `commands`, or block groups with `disabled` |
+| `ALLOWED_CHAT_IDS` | No | empty | Comma-separated negative group IDs, e.g. `-1001234567890,-123456789` |
+| `TZ` | No | `Europe/Riga` | IANA timezone for record dates and future-date validation, including daylight saving time |
+| `SENT_RETENTION_DAYS` | No | `30` | Days to keep confirmed queue entries. Set to `0` to disable cleanup |
 | `DB_PATH` | No | `/data/bot.db` | SQLite database file path |
 | `QUEUE_RETRY_INTERVAL` | No | `300` | Seconds between queue retry attempts |
 | `HTTP_TIMEOUT` | No | `60` | HTTP request timeout in seconds |
@@ -122,14 +132,24 @@ The full-stack Compose file loads bot configuration from `.env`. It overrides on
 
 ### TrueNAS SCALE / HexOS
 
-Use the bot image above in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.0.0-linux-amd64.tar.gz` before starting Compose.
+Open [the Custom App YAML](docker-compose.truenas.yml), replace the sample IDs, token, API key, server URL and dataset path locally, then paste the configuration into TrueNAS. Use the existing dataset path when upgrading. The host directory must exist. Keep the token and API key private.
+
+Use the bot image above in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.1.0-linux-amd64.tar.gz` before starting Compose.
 
 - Keep your environment variables, database path and persistent storage. Mount the SQLite dataset at `/data` with read/write access for UID/GID `10001:10001`. Grant access to the directory and existing database, WAL and SHM files. Back up the dataset before upgrading.
 - Stop the previous polling instance before starting v1 with the same Telegram token. Check `/status`, `/vehicle` and `/queue` after startup.
-- If you already use the external group filter, keep its read-only mount at `/custom` with `group_guard.py` and `sitecustomize.py` readable by UID 10001. The image sets `PYTHONPATH=/custom`. Those scripts are supplied separately. Without them, the bot can respond to allowed users in groups without an explicit mention.
+- When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.0.0 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.0 .` from the source directory.
+
+### Delivery and health
+
+A rejected write (including HTTP 200 with `success: false`) produces an error. When a response is lost, the bot checks the vehicle history before retrying. It compares date and odometer, plus service description and cost or fuel volume, cost and available flags. Identical records can be indistinguishable. Check LubeLogger before manually entering a queued record again.
+
+Network outages pause delivery. Repeated API errors or unreadable reconciliation responses count toward `MAX_RETRY_ATTEMPTS`. After the limit, the bot sends a private notification and keeps the failed row for review. `/queue` and `/status` show your own counts. Cleanup runs one minute after startup and daily thereafter, deleting only old `sent` rows in SQLite. It never deletes records from LubeLogger.
+
+Docker checks for a successful Telegram poll within the last 90 seconds, including empty polls. No extra Telegram API calls are made. LubeLogger availability is reported separately by `/status`. The release workflow scans the AMD64 and ARM64 images with Trivy before assigning release tags. High and critical findings block publication.
 
 ## Architecture
 
@@ -158,12 +178,12 @@ bot/
 │   ├── validators.py
 │   ├── payloads.py
 │   └── responses.py
-├── middleware/          # Auth filter (whitelist enforcement)
+├── middleware/          # User allowlist and group command guard
 └── locales/             # Translation JSON files (en.json, it.json)
 ```
 
 **Data flow:** Command → Parser → Pydantic Validator → LubeLogger Client → API  
-**On failure:** Record queues to SQLite → Job retries every 5 min → Syncs when back online
+**Unconfirmed writes:** Check history → Queue in SQLite → Verify again before retrying
 
 ## Contributing
 

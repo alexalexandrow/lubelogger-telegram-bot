@@ -17,8 +17,10 @@ from bot.exceptions import (
 from bot.models.payloads import (
     GasRecordPayload,
     OdometerRecordPayload,
+    RecordPayload,
     ServiceRecordPayload,
-    gas_payload_matches_record,
+    complete_record,
+    record_matches,
 )
 from bot.models.responses import ApiResponse, Vehicle
 
@@ -29,10 +31,13 @@ def _decode_api_response(response: httpx.Response) -> ApiResponse:
     """Decode a successful write response or classify it as unknown state."""
     try:
         data = response.json()
-        return ApiResponse.model_validate(data)
+        result = ApiResponse.model_validate(data)
     except (ValueError, TypeError, ValidationError) as exc:
         logger.error("Invalid LubeLogger write response: error=%s", type(exc).__name__)
         raise LubeLoggerResponseError("LubeLogger returned an invalid write response") from exc
+    if not result.success:
+        raise LubeLoggerApiError(response.status_code, "Write rejected by LubeLogger")
+    return result
 
 
 def _decode_record_list(response: httpx.Response, path: str) -> list[dict[str, object]]:
@@ -209,20 +214,17 @@ class LubeLoggerClient:
         Returns:
             The latest odometer record as a dict, or None if no records exist.
         """
-        path = "/api/vehicle/odometerrecords"
-        response = await self._request(
-            "GET",
-            path,
-            params={"vehicleId": vehicle_id},
-        )
-        records = _decode_record_list(response, path)
+        records = await self._records(vehicle_id, "odometer")
         if not records:
             return None
         return max(records, key=self._record_sort_key)
 
     async def get_gas_records(self, vehicle_id: int) -> list[dict[str, object]]:
         """Fetch all gas records for a vehicle for reconciliation and display."""
-        path = "/api/vehicle/gasrecords"
+        return await self._records(vehicle_id, "gas")
+
+    async def _records(self, vehicle_id: int, kind: str) -> list[dict[str, object]]:
+        path = f"/api/vehicle/{kind}records"
         response = await self._request("GET", path, params={"vehicleId": vehicle_id})
         return _decode_record_list(response, path)
 
@@ -236,7 +238,22 @@ class LubeLoggerClient:
     async def gas_record_exists(self, vehicle_id: int, payload: GasRecordPayload) -> bool:
         """Check whether any remote gas record matches the payload fingerprint."""
         records = await self.get_gas_records(vehicle_id)
-        return any(gas_payload_matches_record(payload, record) for record in records)
+        return self._contains(records, payload)
+
+    async def service_record_exists(self, vehicle_id: int, payload: ServiceRecordPayload) -> bool:
+        return self._contains(await self._records(vehicle_id, "service"), payload)
+
+    async def odometer_record_exists(self, vehicle_id: int, payload: OdometerRecordPayload) -> bool:
+        return self._contains(await self._records(vehicle_id, "odometer"), payload)
+
+    @staticmethod
+    def _contains(records: list[dict[str, object]], payload: RecordPayload) -> bool:
+        # A partial response cannot establish that the earlier write is absent.
+        if any(record_matches(payload, record) for record in records):
+            return True
+        if any(not complete_record(payload, row) for row in records):
+            raise LubeLoggerResponseError("Incomplete records during reconciliation")
+        return False
 
     async def health_check(self) -> bool:
         """Check if LubeLogger is reachable.

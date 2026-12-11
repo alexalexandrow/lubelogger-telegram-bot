@@ -4,8 +4,21 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+_record_zone: ZoneInfo | None = None
+
+
+def set_record_timezone(name: str) -> None:
+    """Set the calendar used by all record types in this bot process."""
+    global _record_zone
+    _record_zone = ZoneInfo(name)
+
+
+def record_today() -> date:
+    return datetime.now(_record_zone).date()
 
 
 def validate_fuel_date(value: str) -> str:
@@ -21,7 +34,7 @@ def validate_fuel_date(value: str) -> str:
     except ValueError as exc:
         raise ValueError("Fuel date must use YYYY-MM-DD format") from exc
 
-    if parsed > date.today():
+    if parsed > record_today():
         raise ValueError("Fuel date cannot be in the future")
     return normalized
 
@@ -31,7 +44,7 @@ class GasRecordModel(BaseModel):
 
     model_config = ConfigDict(strict=False, allow_inf_nan=False, validate_default=True)
 
-    date: str = Field(default_factory=lambda: date.today().isoformat())
+    date: str = Field(default_factory=lambda: record_today().isoformat())
     odometer: int = Field(gt=0)
     liters: float = Field(gt=0)
     cost: float = Field(ge=0)
@@ -50,7 +63,7 @@ class ServiceRecordModel(BaseModel):
 
     model_config = ConfigDict(strict=False, allow_inf_nan=False)
 
-    date: str = Field(default_factory=lambda: date.today().isoformat())
+    date: str = Field(default_factory=lambda: record_today().isoformat())
     odometer: int = Field(gt=0)
     description: str = Field(min_length=1)
     cost: float = Field(ge=0)
@@ -69,5 +82,5 @@ class OdometerRecordModel(BaseModel):
 
     model_config = ConfigDict(strict=False, allow_inf_nan=False)
 
-    date: str = Field(default_factory=lambda: date.today().isoformat())
+    date: str = Field(default_factory=lambda: record_today().isoformat())
     odometer: int = Field(gt=0)

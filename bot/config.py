@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Self
+from typing import Literal, Self
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import ConfigDict, Field, SecretStr, ValidationInfo, field_validator, model_validator
 from pydantic.fields import FieldInfo
@@ -25,7 +26,10 @@ _MAX_UNIT_LABEL_LENGTH = 10
 def _parse_comma_ids(value: object) -> object:
     """Parse a comma-separated string of integers into a list."""
     if isinstance(value, str):
-        return [int(x.strip()) for x in value.split(",") if x.strip()]
+        ids = [int(x.strip()) for x in value.split(",") if x.strip()]
+        if value.strip() and not ids:
+            raise ValueError("Expected a comma-separated list of Telegram IDs")
+        return ids
     return value
 
 
@@ -40,7 +44,7 @@ class _CommaSplitEnvSource(EnvSettingsSource):
         value_is_complex: bool,
     ) -> object:
         """Override to handle comma-separated integer lists."""
-        if field_name == "allowed_user_ids":
+        if field_name in {"allowed_user_ids", "allowed_chat_ids"}:
             return _parse_comma_ids(value)
         return super().prepare_field_value(field_name, field, value, value_is_complex)
 
@@ -56,7 +60,7 @@ class _CommaSplitDotEnvSource(DotEnvSettingsSource):
         value_is_complex: bool,
     ) -> object:
         """Override to handle comma-separated integer lists."""
-        if field_name == "allowed_user_ids":
+        if field_name in {"allowed_user_ids", "allowed_chat_ids"}:
             return _parse_comma_ids(value)
         return super().prepare_field_value(field_name, field, value, value_is_complex)
 
@@ -70,6 +74,10 @@ class BotConfig(BaseSettings):
     lubelogger_username: str = ""
     lubelogger_password: SecretStr = SecretStr("")
     allowed_user_ids: list[int] = Field(min_length=1)
+    allowed_chat_ids: list[int] = Field(default_factory=list)
+    group_mode: Literal["mention_only", "commands", "disabled"] = "mention_only"
+    tz: str = "Europe/Riga"
+    sent_retention_days: int = Field(default=30, ge=0, le=36500)
     queue_retry_interval: int = Field(default=300, gt=0)
     http_timeout: int = Field(default=60, gt=0)
     max_retry_attempts: int = Field(default=3, gt=0)
@@ -95,6 +103,22 @@ class BotConfig(BaseSettings):
         if bool(self.lubelogger_username) != bool(self.lubelogger_password.get_secret_value()):
             raise ValueError("LUBELOGGER_USERNAME and LUBELOGGER_PASSWORD must be set together")
         return self
+
+    @field_validator("allowed_chat_ids")
+    @classmethod
+    def validate_group_ids(cls, value: list[int]) -> list[int]:
+        if any(chat_id >= 0 for chat_id in value):
+            raise ValueError("ALLOWED_CHAT_IDS must contain negative Telegram group IDs")
+        return value
+
+    @field_validator("tz")
+    @classmethod
+    def validate_timezone(cls, value: str) -> str:
+        try:
+            ZoneInfo(value)
+        except (ValueError, ZoneInfoNotFoundError) as exc:
+            raise ValueError("TZ must be an IANA timezone such as Europe/Riga") from exc
+        return value
 
     @field_validator("allowed_user_ids")
     @classmethod

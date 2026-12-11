@@ -17,8 +17,6 @@ from telegram.ext import (
 
 from bot.exceptions import (
     LubeLoggerApiError,
-    LubeLoggerResponseError,
-    LubeLoggerUnreachableError,
     ParseError,
 )
 from bot.i18n import get_text, get_text_with_units
@@ -26,8 +24,7 @@ from bot.models.payloads import ServiceRecordPayload
 from bot.models.validators import ServiceRecordModel
 from bot.services.command_parser import CommandParser
 from bot.services.config_store import ConfigStore
-from bot.services.lubelogger_client import LubeLoggerClient
-from bot.services.queue_service import QueueService
+from bot.services.queue_service import submit_record
 
 # Conversation states
 ODOMETER, DESCRIPTION, COST = range(3)
@@ -68,13 +65,21 @@ async def _submit_service_record(
     lang: str,
 ) -> None:
     """Submit a validated service record or queue it when offline."""
-    client: LubeLoggerClient = context.bot_data["lubelogger_client"]
-    queue_service: QueueService = context.bot_data["queue_service"]
     user_id = update.effective_user.id
     payload = ServiceRecordPayload.from_validated(record)
 
     try:
-        await client.add_service_record(vehicle_id, payload)
+        saved = await submit_record(
+            context.bot_data["lubelogger_client"],
+            context.bot_data["queue_service"],
+            user_id,
+            vehicle_id,
+            payload,
+        )
+    except LubeLoggerApiError:
+        await update.message.reply_text(get_text("lubelogger_error", lang))
+        return
+    if saved:
         await update.message.reply_text(
             get_text_with_units(
                 context.bot_data,
@@ -85,16 +90,8 @@ async def _submit_service_record(
                 odometer=record.odometer,
             )
         )
-    except (LubeLoggerUnreachableError, LubeLoggerResponseError):
-        await queue_service.enqueue(
-            user_id=user_id,
-            vehicle_id=vehicle_id,
-            record_type="service",
-            payload=payload.model_dump_json(by_alias=True),
-        )
+    else:
         await update.message.reply_text(get_text("service_queued", lang))
-    except LubeLoggerApiError:
-        await update.message.reply_text(get_text("lubelogger_error", lang))
 
 
 async def service_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
@@ -103,7 +100,8 @@ async def service_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
 
-    raw_args = update.message.text.partition(" ")[2].strip() if update.message.text else ""
+    parts = (update.message.text or "").split(None, 1)
+    raw_args = parts[1] if len(parts) > 1 else ""
     remaining_args, vehicle_override = _extract_vehicle_override(raw_args)
     vehicle_id = await _get_vehicle_id(user_id, config_store, vehicle_override)
     if vehicle_id is None:

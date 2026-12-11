@@ -34,13 +34,27 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: |
-            ghcr.io/${{ github.repository }}:${{ github.ref_name }}
-            ghcr.io/${{ github.repository }}:${{ env.major }}
-            ghcr.io/${{ github.repository }}:latest
-          labels: org.opencontainers.image.revision=${{ github.sha }}
+      - name: Install verified Trivy
+        run: |
+          curl -fsSL --retry 3 https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o "$RUNNER_TEMP/trivy.tar.gz"
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP" trivy
+      - name: Build and scan both architectures before publishing any tags
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          refs=()
+          for arch in amd64 arm64; do
+            docker buildx build --platform "linux/$arch" --provenance=false \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              --output "type=image,name=$IMAGE,push-by-digest=true,name-canonical=true,push=true" \
+              --metadata-file "$RUNNER_TEMP/$arch.json" .
+            digest=$(jq -er '."containerimage.digest"' "$RUNNER_TEMP/$arch.json")
+            ref="$IMAGE@$digest"
+            "$RUNNER_TEMP/trivy" image --no-progress --image-src remote --platform "linux/$arch" \
+              --scanners vuln,secret --severity HIGH,CRITICAL --exit-code 1 "$ref"
+            refs+=("$ref")
+          done
+          docker buildx imagetools create -t "$IMAGE:$GITHUB_REF_NAME" \
+            -t "$IMAGE:$major" -t "$IMAGE:latest" "${refs[@]}"

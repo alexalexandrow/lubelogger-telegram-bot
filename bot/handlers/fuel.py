@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import logging
 import math
 import re
-from datetime import date
 
 from pydantic import ValidationError
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Message, Update
@@ -20,19 +18,14 @@ from telegram.ext import (
 
 from bot.exceptions import (
     LubeLoggerApiError,
-    LubeLoggerResponseError,
-    LubeLoggerUnreachableError,
     ParseError,
 )
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import GasRecordPayload
-from bot.models.validators import GasRecordModel, validate_fuel_date
+from bot.models.validators import GasRecordModel, record_today, validate_fuel_date
 from bot.services.command_parser import CommandParser
 from bot.services.config_store import ConfigStore
-from bot.services.lubelogger_client import LubeLoggerClient
-from bot.services.queue_service import QueueService
-
-logger = logging.getLogger(__name__)
+from bot.services.queue_service import submit_record
 
 # Conversation states
 DATE, ODOMETER, LITERS, COST, FULL_TANK, MISSED_FUEL_UP = range(6)
@@ -157,39 +150,6 @@ def _fuel_saved_message(
     )
 
 
-async def _queue_or_confirm_ambiguous_fuel(
-    context: ContextTypes.DEFAULT_TYPE,
-    record: GasRecordModel,
-    payload: GasRecordPayload,
-    vehicle_id: int,
-    user_id: int,
-    lang: str,
-    reply_message: Message,
-) -> None:
-    """Reconcile an uncertain write, then queue only when it remains unknown."""
-    client: LubeLoggerClient = context.bot_data["lubelogger_client"]
-    try:
-        if await client.gas_record_exists(vehicle_id, payload):
-            logger.info(
-                "Gas record already exists after ambiguous POST: vehicle_id=%d date=%s odometer=%s",
-                vehicle_id,
-                record.date,
-                record.odometer,
-            )
-            await reply_message.reply_text(_fuel_saved_message(context, record, lang))
-            return
-    except (LubeLoggerUnreachableError, LubeLoggerApiError, LubeLoggerResponseError) as exc:
-        logger.warning(
-            "Could not reconcile ambiguous gas POST for vehicle_id=%d: error=%s",
-            vehicle_id,
-            type(exc).__name__,
-        )
-
-    queue_service: QueueService = context.bot_data["queue_service"]
-    await queue_service.enqueue(user_id, vehicle_id, "gas", payload.model_dump_json(by_alias=True))
-    await reply_message.reply_text(get_text("fuel_queued", lang))
-
-
 async def _submit_fuel_record(
     context: ContextTypes.DEFAULT_TYPE,
     record: GasRecordModel,
@@ -200,21 +160,21 @@ async def _submit_fuel_record(
 ) -> None:
     """Submit fuel, reconcile ambiguous writes, or enqueue when offline."""
     payload = GasRecordPayload.from_validated(record)
-    client: LubeLoggerClient = context.bot_data["lubelogger_client"]
     try:
-        await client.add_gas_record(vehicle_id, payload)
-        await reply_message.reply_text(_fuel_saved_message(context, record, lang))
-    except (LubeLoggerUnreachableError, LubeLoggerResponseError):
-        await _queue_or_confirm_ambiguous_fuel(
-            context, record, payload, vehicle_id, user_id, lang, reply_message
+        saved = await submit_record(
+            context.bot_data["lubelogger_client"],
+            context.bot_data["queue_service"],
+            user_id,
+            vehicle_id,
+            payload,
         )
-    except LubeLoggerApiError as exc:
-        if exc.is_ambiguous:
-            await _queue_or_confirm_ambiguous_fuel(
-                context, record, payload, vehicle_id, user_id, lang, reply_message
-            )
-            return
+    except LubeLoggerApiError:
         await reply_message.reply_text(get_text("lubelogger_error", lang))
+        return
+    if saved:
+        await reply_message.reply_text(_fuel_saved_message(context, record, lang))
+    else:
+        await reply_message.reply_text(get_text("fuel_queued", lang))
 
 
 async def fuel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
@@ -250,7 +210,7 @@ async def fuel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
 
     try:
         record = GasRecordModel(
-            date=fuel_input.date or date.today().isoformat(),
+            date=fuel_input.date or record_today().isoformat(),
             odometer=fuel_input.odometer,
             liters=fuel_input.liters,
             cost=fuel_input.cost,
@@ -281,7 +241,7 @@ async def fuel_today_date_step(update: Update, context: ContextTypes.DEFAULT_TYP
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
 
-    context.user_data["fuel_date"] = date.today().isoformat()
+    context.user_data["fuel_date"] = record_today().isoformat()
     await query.edit_message_text(get_text_with_units(context.bot_data, "fuel_ask_odometer", lang))
     return ODOMETER
 
@@ -292,7 +252,7 @@ async def fuel_date_step(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
     raw_value = update.message.text.strip()
-    value = date.today().isoformat() if raw_value.lower() in {"", "today", "oggi"} else raw_value
+    value = record_today().isoformat() if raw_value.lower() in {"", "today", "oggi"} else raw_value
 
     try:
         validated_date = validate_fuel_date(value)

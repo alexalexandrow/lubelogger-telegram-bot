@@ -13,7 +13,7 @@ class ApiResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
 
     success: bool
-    message: str
+    message: str = ""
     additional_data: Any | None = Field(default=None, alias="additionalData")
     data: Any | None = None
 

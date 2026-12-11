@@ -30,6 +30,7 @@ def _make_update_and_context(
 
     lubelogger_client = AsyncMock()
     queue_service = AsyncMock()
+    queue_service.get_failed_count.return_value = 0
 
     context.bot_data = {
         "config_store": config_store,

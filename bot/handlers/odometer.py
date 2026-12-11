@@ -17,8 +17,6 @@ from telegram.ext import (
 
 from bot.exceptions import (
     LubeLoggerApiError,
-    LubeLoggerResponseError,
-    LubeLoggerUnreachableError,
     ParseError,
 )
 from bot.i18n import get_text, get_text_with_units
@@ -26,8 +24,7 @@ from bot.models.payloads import OdometerRecordPayload
 from bot.models.validators import OdometerRecordModel
 from bot.services.command_parser import CommandParser
 from bot.services.config_store import ConfigStore
-from bot.services.lubelogger_client import LubeLoggerClient
-from bot.services.queue_service import QueueService
+from bot.services.queue_service import submit_record
 
 # Conversation states
 ODOMETER = 0
@@ -73,8 +70,6 @@ async def _submit_odometer(
 ) -> None:
     """Validate and submit an odometer record, or queue it when offline."""
     config_store: ConfigStore = context.bot_data["config_store"]
-    client: LubeLoggerClient = context.bot_data["lubelogger_client"]
-    queue_service: QueueService = context.bot_data["queue_service"]
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
 
@@ -91,20 +86,22 @@ async def _submit_odometer(
 
     payload = OdometerRecordPayload.from_validated(record)
     try:
-        await client.add_odometer_record(vehicle_id, payload)
+        saved = await submit_record(
+            context.bot_data["lubelogger_client"],
+            context.bot_data["queue_service"],
+            user_id,
+            vehicle_id,
+            payload,
+        )
+    except LubeLoggerApiError:
+        await update.message.reply_text(get_text("lubelogger_error", lang))
+        return
+    if saved:
         await update.message.reply_text(
             get_text_with_units(context.bot_data, "odometer_saved", lang, odometer=record.odometer)
         )
-    except (LubeLoggerUnreachableError, LubeLoggerResponseError):
-        await queue_service.enqueue(
-            user_id=user_id,
-            vehicle_id=vehicle_id,
-            record_type="odometer",
-            payload=payload.model_dump_json(by_alias=True),
-        )
+    else:
         await update.message.reply_text(get_text("odometer_queued", lang))
-    except LubeLoggerApiError:
-        await update.message.reply_text(get_text("lubelogger_error", lang))
 
 
 async def odo_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:

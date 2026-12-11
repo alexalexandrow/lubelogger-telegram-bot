@@ -87,7 +87,7 @@ async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     lang = await config_store.get_language(user_id)
 
     reachable = await client.health_check()
-    pending_counts = await queue_service.get_pending_count()
+    pending_counts = await queue_service.get_pending_count(user_id)
     total_pending = sum(pending_counts.values())
 
     status_msg = get_text("status_ok", lang) if reachable else get_text("status_offline", lang)
@@ -96,6 +96,9 @@ async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         if total_pending > 0
         else get_text("queue_empty", lang)
     )
+    failed = await queue_service.get_failed_count(user_id)
+    if failed:
+        queue_msg += "\n" + get_text("queue_review", lang, count=failed)
     await update.message.reply_text(f"{status_msg}\n{queue_msg}")
 
 
@@ -106,13 +109,16 @@ async def queue_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
 
-    pending_counts = await queue_service.get_pending_count()
+    pending_counts = await queue_service.get_pending_count(user_id)
     total_pending = sum(pending_counts.values())
-    if total_pending == 0:
-        await update.message.reply_text(get_text("queue_empty", lang))
-        return
-
-    lines = [get_text("queue_status", lang, pending_count=total_pending)]
+    lines = [
+        get_text("queue_status", lang, pending_count=total_pending)
+        if total_pending
+        else get_text("queue_empty", lang)
+    ]
     for record_type, count in sorted(pending_counts.items()):
         lines.append(f"  • {record_type}: {count}")
+    failed = await queue_service.get_failed_count(user_id)
+    if failed:
+        lines.append(get_text("queue_review", lang, count=failed))
     await update.message.reply_text("\n".join(lines))
