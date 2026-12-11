@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!LICENSE
+!bot/
+!bot/**
+**/__pycache__/
+**/*.pyc

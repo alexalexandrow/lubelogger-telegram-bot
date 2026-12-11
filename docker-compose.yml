@@ -1,6 +1,11 @@
 services:
   telegram-bot:
-    image: ghcr.io/19eddie/lubelogger-telegram-bot:latest
+    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.0.0
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
     restart: unless-stopped
     volumes:
       - lubelogger_bot_data:/data

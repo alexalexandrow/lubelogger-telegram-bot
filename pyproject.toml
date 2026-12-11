@@ -1,6 +1,6 @@
 [project]
 name = "lubelogger-telegram-bot"
-version = "0.1.0"
+version = "1.0.0"
 description = "Telegram bot interface for LubeLogger vehicle maintenance tracker"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -11,6 +11,9 @@ dependencies = [
     "pydantic-settings>=2.0",
     "aiosqlite>=0.20.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/alexalexandrow/lubelogger-telegram-bot"
 
 [dependency-groups]
 dev = [

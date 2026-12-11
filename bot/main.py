@@ -6,7 +6,7 @@ import logging
 import sys
 
 from telegram import Bot
-from telegram.error import TelegramError
+from telegram.error import InvalidToken, TelegramError
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 from bot.config import load_config
@@ -100,26 +100,43 @@ async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> N
         logger.warning("Could not send unexpected-error message: %s", exc)
 
 
+class _SecretFormatter(logging.Formatter):
+    """Redact credentials after formatting, including third-party tracebacks."""
+
+    def __init__(self, *secrets: str) -> None:
+        super().__init__("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+        self.secrets = sorted(filter(None, secrets), key=len, reverse=True)
+
+    def format(self, record: logging.LogRecord) -> str:
+        message = super().format(record)
+        for secret in self.secrets:
+            message = message.replace(secret, "[REDACTED]")
+        return message
+
+
 def main() -> None:
     """Entry point — load config, initialize services, start polling."""
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    )
-
     try:
         config = load_config()
     except ConfigurationError as exc:
         logger.error("Configuration error: %s", exc)
         sys.exit(1)
 
-    logger.info(
-        "Starting bot: LubeLogger URL=%s, allowed users=%d",
-        config.lubelogger_url,
-        len(config.allowed_user_ids),
+    token = config.telegram_bot_token.get_secret_value()
+    handler = logging.StreamHandler()
+    handler.setFormatter(
+        _SecretFormatter(
+            token,
+            config.lubelogger_api_key.get_secret_value(),
+            config.lubelogger_password.get_secret_value(),
+        )
     )
+    logging.basicConfig(level=logging.INFO, handlers=[handler], force=True)
+    # Telegram includes the bot token in every request URL.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logger.info("Starting bot: allowed users=%d", len(config.allowed_user_ids))
 
-    app = Application.builder().token(config.telegram_bot_token.get_secret_value()).build()
+    app = Application.builder().token(token).build()
     auth = create_auth_filter(config.allowed_user_ids)
 
     async def post_init(application: Application) -> None:  # type: ignore[type-arg]
@@ -174,7 +191,11 @@ def main() -> None:
     app.add_handler(CommandHandler("status", status_command, filters=auth))
     app.add_handler(CommandHandler("queue", queue_command, filters=auth))
 
-    app.run_polling()
+    try:
+        app.run_polling()
+    except InvalidToken:
+        logger.error("Telegram rejected TELEGRAM_BOT_TOKEN")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

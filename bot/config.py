@@ -78,7 +78,7 @@ class BotConfig(BaseSettings):
     volume_unit: str = DEFAULT_VOLUME_UNIT
     currency_symbol: str = DEFAULT_CURRENCY_SYMBOL
 
-    model_config = ConfigDict(env_prefix="", env_file=".env")
+    model_config = ConfigDict(env_prefix="", env_file=".env", hide_input_in_errors=True)
 
     @property
     def display_units(self) -> DisplayUnits:

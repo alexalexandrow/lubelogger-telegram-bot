@@ -1,3 +1,5 @@
+<img src="assets/icon.png" width="96" height="96" align="right" alt="LubeLogger Telegram Bot">
+
 # LubeLogger Telegram Bot
 
 A Telegram bot that lets you log fuel fill-ups, service records, and odometer readings to [LubeLogger](https://github.com/hargata/lubelog) — right from your phone. No web UI needed.
@@ -6,7 +8,11 @@ A Telegram bot that lets you log fuel fill-ups, service records, and odometer re
 
 <img width="384" height="688" alt="telegram_bot" src="https://github.com/user-attachments/assets/5db9100e-2435-4f8b-a4d3-a9c5dfe70add" />
 
+This fork is maintained independently by [alexalexandrow](https://github.com/alexalexandrow/lubelogger-telegram-bot). It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubelogger-telegram-bot) under the MIT license.
+
 ## Quick Start
+
+Download the [v1.0.0 source](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.0.0) and open the extracted directory. The Compose files use `ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.0.0`.
 
 1. **Create a Telegram bot** via [@BotFather](https://t.me/BotFather) and grab your token.
 
@@ -19,8 +25,6 @@ A Telegram bot that lets you log fuel fill-ups, service records, and odometer re
    TELEGRAM_BOT_TOKEN=your-token
    LUBELOGGER_URL=http://192.168.1.100:8080  # your LubeLogger address
    LUBELOGGER_API_KEY=your-api-key  # current LubeLogger versions; omit if using Basic Auth
-   LUBELOGGER_USERNAME=your-username  # Basic Auth; leave empty otherwise
-   LUBELOGGER_PASSWORD=your-password  # Basic Auth; leave empty otherwise
    ALLOWED_USER_IDS=123456789
    ```
 
@@ -116,6 +120,17 @@ docker compose -f docker-compose.full.yml up -d
 
 The full-stack Compose file loads bot configuration from `.env`. It overrides only `LUBELOGGER_URL` inside the bot to `http://app:8080`, because `app` is the LubeLogger service name — no extra ports are exposed for the bot.
 
+### TrueNAS SCALE / HexOS
+
+Use the bot image above in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.0.0-linux-amd64.tar.gz` before starting Compose.
+
+- Keep your environment variables, database path and persistent storage. Mount the SQLite dataset at `/data` with read/write access for UID/GID `10001:10001`. Grant access to the directory and existing database, WAL and SHM files. Back up the dataset before upgrading.
+- Stop the previous polling instance before starting v1 with the same Telegram token. Check `/status`, `/vehicle` and `/queue` after startup.
+- If you already use the external group filter, keep its read-only mount at `/custom` with `group_guard.py` and `sitecustomize.py` readable by UID 10001. The image sets `PYTHONPATH=/custom`. Those scripts are supplied separately. Without them, the bot can respond to allowed users in groups without an explicit mention.
+- The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
+
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.0.0 .` from the source directory.
+
 ## Architecture
 
 ```
@@ -154,7 +169,7 @@ bot/
 
 ```bash
 # Clone and install
-git clone https://github.com/19eddie/lubelogger-telegram-bot.git
+git clone https://github.com/alexalexandrow/lubelogger-telegram-bot.git
 cd lubelogger-telegram-bot
 uv sync
 
@@ -168,7 +183,7 @@ uv run ruff format .
 
 ### Adding a language
 
-Create a new JSON file in `bot/locales/` (e.g. `de.json`) with the same keys as `en.json`. No code changes needed.
+Create a JSON file in `bot/locales/` with the same keys as `en.json`. Add the language to `SUPPORTED_LANGUAGES` and the callback pattern in `bot/handlers/settings.py`.
 
 ### Tech stack
 

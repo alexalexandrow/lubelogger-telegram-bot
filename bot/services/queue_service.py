@@ -212,7 +212,7 @@ class QueueService:
                 )
                 continue
             except (ValidationError, ValueError) as exc:
-                logger.error("Invalid queued payload for item %d: %s", item.id, exc)
+                logger.error("Invalid queued payload for item %d: %s", item.id, type(exc).__name__)
                 await self.mark_failed(item.id)
                 failed_items.append(item)
                 continue
@@ -237,7 +237,7 @@ class QueueService:
                     exc.message,
                 )
             except (ValidationError, ValueError) as exc:
-                logger.error("Invalid payload for queue item %d: %s", item.id, exc)
+                logger.error("Invalid payload for queue item %d: %s", item.id, type(exc).__name__)
                 await self.mark_failed(item.id)
                 failed_items.append(item)
         sent, failed = len(sent_items), len(failed_items)

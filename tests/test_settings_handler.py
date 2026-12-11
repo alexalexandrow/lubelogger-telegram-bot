@@ -161,9 +161,7 @@ class TestLangCallback:
 class TestLangCallbackAuthorization:
     async def test_unauthorized_user_cannot_change_language(self) -> None:
         """Unauthorized users must not change language settings."""
-        update, context = _make_callback_update_and_context(
-            "lang:it", user_id=999
-        )
+        update, context = _make_callback_update_and_context("lang:it", user_id=999)
         context.bot_data["allowed_user_ids"] = [123]
 
         await lang_callback(update, context)
