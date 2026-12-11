@@ -8,6 +8,15 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-11
+
+### Added
+
+- Enabled GitHub Issues with separate forms for bugs, feature requests and
+  installation problems. Each form applies a label and asks users to remove sensitive data.
+
+[Compare with 1.1.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.2...v1.1.3)
+
 ## [1.1.2] - 2026-12-11
 
 ### Changed
@@ -62,7 +71,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.2...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.3...main
+[1.1.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.3
 [1.1.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.2
 [1.1.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.1
 [1.1.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.0
