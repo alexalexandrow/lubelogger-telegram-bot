@@ -8,6 +8,15 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-11
+
+### Changed
+
+- Redesigned the README with a shorter Docker setup, a NAS installation path,
+  command examples and links to releases, build checks and project credits.
+
+[Compare with 1.1.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.1...v1.1.2)
+
 ## [1.1.1] - 2026-12-11
 
 ### Added
@@ -53,7 +62,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.2...main
+[1.1.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.2
 [1.1.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.1
 [1.1.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.0
 [1.0.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.0.0

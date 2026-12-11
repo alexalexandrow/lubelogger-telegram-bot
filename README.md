@@ -1,39 +1,65 @@
-<img src="assets/icon.png" width="96" height="96" align="right" alt="LubeLogger Telegram Bot">
+<p align="center">
+  <img src="assets/icon.png" width="144" height="144" alt="LubeLogger Telegram Bot icon">
+</p>
 
-# LubeLogger Telegram Bot
+<h1 align="center">LubeLogger Telegram Bot</h1>
 
-A Telegram bot that lets you log fuel fill-ups, service records, and odometer readings to [LubeLogger](https://github.com/hargata/lubelog) — right from your phone. No web UI needed.
+<p align="center"><strong>Your garage. Your data. Your Telegram.</strong></p>
 
-**Why this exists:** Logging a refuel shouldn't mean opening a browser, navigating to your LubeLogger instance, and filling out a form. With this bot, you send a Telegram message and you're done. It also works great when your LubeLogger runs on a home server with no public access — the bot sits next to it on the same network, and Telegram bridges the gap from anywhere. If LubeLogger is temporarily down, records queue locally and sync later.
+<p align="center">
+  <a href="https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/alexalexandrow/lubelogger-telegram-bot?color=087f80"></a>
+  <a href="https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml"><img alt="Release checks and Docker build" src="https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml/badge.svg"></a>
+  <a href="docker-compose.yml"><img alt="Docker AMD64 and ARM64" src="https://img.shields.io/badge/Docker-amd64%20%2F%20arm64-087f80"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-efb640"></a>
+</p>
 
-<img width="384" height="688" alt="telegram_bot" src="https://github.com/user-attachments/assets/5db9100e-2435-4f8b-a4d3-a9c5dfe70add" />
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#commands-reference">Commands</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-This fork is maintained independently by [alexalexandrow](https://github.com/alexalexandrow/lubelogger-telegram-bot). It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubelogger-telegram-bot) under the MIT license.
+Log fuel, maintenance and mileage in [LubeLogger](https://github.com/hargata/lubelog)
+from Telegram. Run the bot on your home network alongside LubeLogger.
+The bot polls Telegram, so LubeLogger can stay off the public internet.
 
-## Quick Start
+| At the pump | In the workshop | On the road |
+| --- | --- | --- |
+| `/fuel 45000 42.5 78.90` | `/service 45100 "Oil change" 89.00` | `/odo 45200` |
 
-Download the [v1.1.1 source](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.1) and open the extracted directory. The Compose files use `ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.1`.
+- **Multiple vehicles** — each user picks their own active vehicle with `/vehicle`.
+- **Private chats and groups** — follow guided prompts in private or send a complete command in a group.
+- **Offline queue** — if LubeLogger is down, the bot keeps pending entries in SQLite. Check progress with `/queue`.
 
-1. **Create a Telegram bot** via [@BotFather](https://t.me/BotFather) and grab your token.
+## Installation
 
-2. **(Recommended)** Enable authentication in LubeLogger ([guide](https://docs.lubelogger.com/Installation/Authentication/)). For current versions, create an API key with Editor scope ([API docs](https://docs.lubelogger.com/Advanced/API/)). For older LubeLogger, configure Basic Auth credentials instead: set `LUBELOGGER_USERNAME` and `LUBELOGGER_PASSWORD` in `.env`.
+| Environment | Where to start |
+| --- | --- |
+| Docker with an existing LubeLogger server | [Quick start](#quick-start) |
+| Docker with a new LubeLogger server | [Full stack](docker-compose.full.yml) and [Compose instructions](#docker-compose) |
+| TrueNAS SCALE or HexOS | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
+| Offline Linux AMD64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.2) |
 
-3. **Get your Telegram user ID** — send `/start` to [@userinfobot](https://t.me/userinfobot).
+## Quick start
 
-4. **Create a `.env` file** (see `.env.example`):
-   ```env
+1. Download and extract **Source code** from [v1.1.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.2).
+   In the extracted directory, run `cp .env.example .env`.
+2. Edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
+   use your numeric Telegram user ID and enter a server address reachable from the container.
+   For [authenticated servers](https://docs.lubelogger.com/Installation/Authentication/),
+   use an [Editor API key](https://docs.lubelogger.com/Advanced/API/) or see [Basic Auth settings](#configuration) for older versions.
+
+   ```dotenv
    TELEGRAM_BOT_TOKEN=your-token
-   LUBELOGGER_URL=http://192.168.1.100:8080  # your LubeLogger address
-   LUBELOGGER_API_KEY=your-api-key  # current LubeLogger versions; omit if using Basic Auth
    ALLOWED_USER_IDS=123456789
+   LUBELOGGER_URL=http://192.168.1.100:8080
+   LUBELOGGER_API_KEY=your-api-key
    ```
 
-5. **Start the bot:**
-   ```bash
-   docker compose up -d
-   ```
-
-If LubeLogger runs in the same Docker Compose stack, use the service name as URL (e.g., `http://app:8080`). See [Docker Compose](#docker-compose) for details.
+3. Run `docker compose up -d`. Open a private chat with your bot, send `/start`,
+   choose a vehicle and check `/status`.
 
 ## Commands Reference
 
@@ -134,14 +160,14 @@ The full-stack Compose file loads bot configuration from `.env`. It overrides on
 
 Open [the Custom App YAML](docker-compose.truenas.yml), replace the sample IDs, token, API key, server URL and dataset path locally, then paste the configuration into TrueNAS. Use the existing dataset path when upgrading. The host directory must exist. Keep the token and API key private.
 
-Use the bot image above in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.1.1-linux-amd64.tar.gz` before starting Compose.
+Use the image pinned in the YAML in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.1.2-linux-amd64.tar.gz` before starting Compose.
 
 - Keep your environment variables, database path and persistent storage. Mount the SQLite dataset at `/data` with read/write access for UID/GID `10001:10001`. Grant access to the directory and existing database, WAL and SHM files. Back up the dataset before upgrading.
 - Stop the previous polling instance before starting v1 with the same Telegram token. Check `/status`, `/vehicle` and `/queue` after startup.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.1 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.2 .` from the source directory.
 
 ### Delivery and health
 
@@ -214,6 +240,11 @@ Create a JSON file in `bot/locales/` with the same keys as `en.json`. Add the la
 - `aiosqlite` for persistence
 - `hypothesis` for property-based testing
 
+## Credits
+
+[alexalexandrow](https://github.com/alexalexandrow/lubelogger-telegram-bot) maintains this fork independently.
+It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubelogger-telegram-bot).
+
 ## License
 
-MIT
+[MIT](LICENSE)
