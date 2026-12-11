@@ -12,7 +12,7 @@ This fork is maintained independently by [alexalexandrow](https://github.com/ale
 
 ## Quick Start
 
-Download the [v1.1.0 source](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.0) and open the extracted directory. The Compose files use `ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.0`.
+Download the [v1.1.1 source](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.1) and open the extracted directory. The Compose files use `ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.1`.
 
 1. **Create a Telegram bot** via [@BotFather](https://t.me/BotFather) and grab your token.
 
@@ -134,14 +134,14 @@ The full-stack Compose file loads bot configuration from `.env`. It overrides on
 
 Open [the Custom App YAML](docker-compose.truenas.yml), replace the sample IDs, token, API key, server URL and dataset path locally, then paste the configuration into TrueNAS. Use the existing dataset path when upgrading. The host directory must exist. Keep the token and API key private.
 
-Use the bot image above in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.1.0-linux-amd64.tar.gz` before starting Compose.
+Use the bot image above in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.1.1-linux-amd64.tar.gz` before starting Compose.
 
 - Keep your environment variables, database path and persistent storage. Mount the SQLite dataset at `/data` with read/write access for UID/GID `10001:10001`. Grant access to the directory and existing database, WAL and SHM files. Back up the dataset before upgrading.
 - Stop the previous polling instance before starting v1 with the same Telegram token. Check `/status`, `/vehicle` and `/queue` after startup.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.0 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.1 .` from the source directory.
 
 ### Delivery and health
 

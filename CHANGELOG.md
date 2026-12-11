@@ -1,0 +1,59 @@
+# Changelog
+
+This log covers the independent releases of LubeLogger Telegram Bot.
+It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and [Semantic Versioning](https://semver.org/).
+Major releases may break compatibility, minor releases add compatible features,
+and patches cover fixes, documentation and maintenance.
+
+## [Unreleased]
+
+## [1.1.1] - 2026-12-11
+
+### Added
+
+- A changelog with release history, versioning rules and links to compare changes.
+
+[Compare with 1.1.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.0...v1.1.1)
+
+## [1.1.0] - 2026-12-11
+
+### Added
+
+- Built-in group controls via `GROUP_MODE` and `ALLOWED_CHAT_IDS`. Remove the external
+  guard mount and `PYTHONPATH=/custom` when upgrading from 1.0.
+- A TrueNAS Custom App template and a Docker health check for Telegram polling.
+- Trivy scans of both architectures before publishing image tags.
+
+### Changed
+
+- Dates use `Europe/Riga` by default. Override the time zone with `TZ`.
+- Confirmed queue entries expire after 30 days. Set `SENT_RETENTION_DAYS=0`
+  to retain them indefinitely.
+
+### Fixed
+
+- Fuel, service and odometer submissions check vehicle history after uncertain
+  writes and before retries to reduce duplicates.
+- The bot recognizes API rejections even on HTTP 200. Repeated API errors
+  exhaust the retry budget, while network outages pause delivery.
+
+[Compare with 1.0.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.0.0...v1.1.0)
+
+## [1.0.0] - 2026-12-11
+
+### Added
+
+- First independent release, with CI, multi-platform Docker images on GHCR
+  and an offline Linux AMD64 archive.
+
+### Security
+
+- Integrated [upstream PR #15](https://github.com/19eddie/lubelogger-telegram-bot/pull/15)
+  for non-root containers and stricter callback authorization.
+- Prevented Telegram credentials from appearing in HTTP request logs.
+
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.1...main
+[1.1.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.1
+[1.1.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.0
+[1.0.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.0.0
