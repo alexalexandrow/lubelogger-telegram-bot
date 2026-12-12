@@ -34,7 +34,4 @@ if [[ $existing == '{}' ]]; then
   [[ $current == '{}' ]] || { echo "Tag appeared during build. Retry to verify it."; exit 1; }
   docker buildx imagetools create -t "$IMAGE:$GITHUB_REF_NAME" "${refs[@]}"
 fi
-published=$(resolve)
-jq -e --arg amd "${refs[0]#*@}" --arg arm "${refs[1]#*@}" \
-  '. == {amd64: $amd, arm64: $arm}' <<< "$published"
-docker buildx imagetools create -t "$IMAGE:$major" -t "$IMAGE:latest" "${refs[@]}"
+python3 -m scripts.promote images "${refs[0]#*@}" "${refs[1]#*@}"

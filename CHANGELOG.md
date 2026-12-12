@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.10] - 2026-12-12
+
+### Changed
+
+- Serialize publication across release tags. Promote each Docker alias independently by numeric version, verify its index and preserve newer GitHub Latest releases. Resume only drafts owned by the release bot.
+
+[Compare with 1.2.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.9...v1.2.10)
+
 ## [1.2.9] - 2026-12-12
 
 ### Changed
@@ -323,7 +331,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.9...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.10...main
+[1.2.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.10
 [1.2.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.9
 [1.2.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.8
 [1.2.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7
