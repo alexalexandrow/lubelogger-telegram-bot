@@ -19,6 +19,7 @@
   <a href="#configuration">Configuration</a> ·
   <a href="#installation">Installation</a> ·
   <a href="docs/troubleshooting.md">Troubleshooting</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
@@ -260,7 +261,8 @@ It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubel
 
 ## Maintainer releases
 
-Update the project version, lockfile, Compose image tags and README examples.
+Update the [roadmap](ROADMAP.md) when a milestone changes. Update the project
+version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
 Push the matching Git tag (for example, `v1.1.14`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml)

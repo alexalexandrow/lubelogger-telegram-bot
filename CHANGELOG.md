@@ -8,6 +8,10 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+### Added
+
+- A project roadmap and a technical review of the proposed TrueNAS Community catalog integration.
+
 ### Changed
 
 - Added Docker Compose installation, update and rollback instructions,
