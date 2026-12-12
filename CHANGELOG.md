@@ -8,6 +8,17 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.6.2] - 2026-12-12
+
+### Changed
+
+- Updated the pinned setup-uv action from 7.6.0 to 10.4.2 (#4).
+  CI and Docker continue to use uv 0.13.12.
+- Updated packaging from 26.2 to 26.4 for development and lockfile checks (#5).
+  Runtime dependencies and deployment settings are unchanged.
+
+[Compare with 1.1.6.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.1...v1.1.6.2)
+
 ## [1.1.6.1] - 2026-12-12
 
 ### Fixed
@@ -21,7 +32,7 @@ and patches cover fixes, documentation and maintenance.
 - Updated pydantic-settings, pytest, pytest-asyncio, Hypothesis and Ruff.
 - Updated actions/checkout and setup-uv from #1 and #2. Dependabot now groups
   development tools separately from runtime packages.
-- This one-off maintenance release uses a fourth version component before 1.1.7.
+- This maintenance release uses a fourth version component before 1.1.7.
 
 [Compare with 1.1.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6...v1.1.6.1)
 
@@ -119,7 +130,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.2...main
+[1.1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.2
 [1.1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.1
 [1.1.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6
 [1.1.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.5
