@@ -9,7 +9,12 @@ This review compares the original v1.1.7 proposal with bot v1.1.14 and
 [truenas/apps at ca83c6a](https://github.com/truenas/apps/tree/ca83c6a5a95b0825d1431d02cde121bfaedeb645).
 No catalog entry, external issue or pull request has been submitted.
 
-## Release checks through v1.2.11
+## Release checks through v1.2.15
+
+The [staged package](../catalog/README.md) includes metadata, a settings form,
+the Compose template and synthetic test values. The package and a temporary
+host path installation passed the [v1.2.15 release checks](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49015418447).
+The review below retains the original prototype findings for context.
 
 The [AMD64 release check](../.github/scripts/test-truenas.sh) exercises
 568:568 and 10001:10001 on both a bind mount and a fresh Docker volume.
@@ -144,9 +149,9 @@ See [release recovery](release-recovery.md) for retry procedures. The
 [upgrade tests](architecture.md#rollback-boundary) cover both v1.1.14 and
 the preceding release.
 
-**Remaining catalog work.** Before assigning public tags, run pinned catalog tests against the candidate
-digest in a separate job without publishing credentials. Keep a scheduled
-compatibility check against newer catalog revisions. After acceptance, use
+The release workflow verifies the AMD64 digest in a separate job without
+publishing credentials before assigning public tags. The [catalog workflow](../.github/workflows/catalog.yml)
+also checks upstream compatibility weekly. After acceptance, use
 the upstream definition as the source of truth and retain only test fixtures
 and the revision reference here.
 

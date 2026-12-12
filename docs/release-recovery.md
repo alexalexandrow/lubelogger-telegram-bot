@@ -5,6 +5,11 @@ from v1.2.11 onward. Earlier tags run the workflow stored in their own commit.
 These checks apply to this repository's publisher. They cannot prevent a
 separate registry writer from changing tags.
 
+Since v1.2.15 the staging job builds or reuses the platform digests.
+A separate read-only job runs the [catalog checks](../catalog/README.md#reproduce-the-checks)
+on the AMD64 candidate before promotion. A failure there leaves public tags
+unchanged. Check the renderer logs and the offline health result before retrying.
+
 ## Inspect before retrying
 
 1. Open the failed run. Record the tag, commit SHA, failed step and any

@@ -27,9 +27,9 @@ HexOS interfaces still need confirmation on a test NAS.
 
 ## v1.2.x · Platform and TrueNAS preparation
 
-Blocks A–C are complete. Block D starts with catalog metadata in v1.2.12,
-followed by the settings form, Compose template and render tests.
-Develop and test the catalog definition locally during 1.x. Keep the
+Blocks A–D are complete. The [catalog draft](catalog/README.md) is validated
+before image publication. Block E covers media, migration and verification
+on a disposable NAS. Keep the
 [Custom App](docs/installation/truenas-scale.md) available throughout.
 See the [integration review](docs/truenas-catalog-review.md) for the test plan.
 

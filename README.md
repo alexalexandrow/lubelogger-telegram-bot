@@ -48,6 +48,8 @@ The Compose templates pin a version for predictable upgrades. Keep your
 existing dataset and settings when updating. Stop the bot and back up the
 entire data directory first. TrueNAS and HexOS installations currently use
 the Custom App template.
+The [TrueNAS catalog package](catalog/README.md) is in development and
+has not been submitted to the Community catalog.
 
 ## Quick start
 
