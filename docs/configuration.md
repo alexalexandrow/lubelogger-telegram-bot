@@ -1,0 +1,39 @@
+# Configuration compatibility
+
+Keep your existing v1.x settings when upgrading to v1.2.3. The
+[configuration table](../README.md#configuration) lists all 17 settings
+and their defaults. Use the [example](../.env.example) for a fresh install.
+Never copy the example over a working file.
+
+## Upgrading from v1.0 or v1.1
+
+The bot requires `TELEGRAM_BOT_TOKEN`, `LUBELOGGER_URL` and
+`ALLOWED_USER_IDS`. Supply positive user IDs separated by commas.
+For an authenticated server, keep the API key or the complete Basic Auth
+username and password pair used by your server.
+
+If your file predates v1.1, review these defaults before starting the bot.
+
+- Groups require explicit mentions (`GROUP_MODE=mention_only`). An empty
+  `ALLOWED_CHAT_IDS` allows authorized users in any group. Restrict it with
+  comma-separated negative chat IDs or choose `GROUP_MODE=disabled`.
+- Record dates use `TZ=Europe/Riga`. Choose an IANA zone for your location.
+- Confirmed queue entries expire after 30 days. Set `SENT_RETENTION_DAYS=0`
+  before startup to retain them indefinitely.
+
+Process environment variables take precedence over a local `.env` read by
+the bot. With Docker, check the values passed to the container by Compose
+or Custom App. Keep `BOT_HEALTHCHECK=1` in the image environment.
+It controls the container heartbeat and belongs outside the bot settings file.
+
+## Changing settings in future releases
+
+Add new settings with defaults that keep existing installations working.
+For a rename, accept the old name as an alias and document which value wins
+when both are present. Announce deprecations in the README and changelog
+at least one minor release before removal. Reserve removals and new required
+settings for a major release with migration instructions.
+
+Run `uv run --locked pytest tests/test_config_contract.py` when changing
+configuration. Keep the historical fixture intact and add a separate test
+for each supported transition.
