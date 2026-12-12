@@ -8,6 +8,17 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.9.1] - 2026-12-12
+
+### Fixed
+
+- Dependabot skips HTTPX 0.29.0 because python-telegram-bot 22.8 requires
+  HTTPX below 0.29. The failed update previously interrupted the uv job.
+  Runtime dependencies are unchanged. Revisit this exception when updating
+  python-telegram-bot.
+
+[Compare with 1.1.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9...v1.1.9.1)
+
 ## [1.1.9] - 2026-12-12
 
 ### Changed
@@ -164,7 +175,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9.1...main
+[1.1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9.1
 [1.1.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9
 [1.1.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.8
 [1.1.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.7

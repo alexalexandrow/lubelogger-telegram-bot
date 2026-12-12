@@ -9,6 +9,11 @@ updates:
       timezone: Europe/Riga
     open-pull-requests-limit: 3
     labels: [dependencies]
+    # python-telegram-bot 22.8 requires httpx <0.29. Revisit when upgrading it.
+    # Limit the exception to the one incompatible release, keeping patches visible.
+    ignore:
+      - dependency-name: "httpx"
+        versions: ["0.29.0"]
     groups:
       uv-development:
         patterns: ["pytest*", "hypothesis", "ruff", "packaging"]
