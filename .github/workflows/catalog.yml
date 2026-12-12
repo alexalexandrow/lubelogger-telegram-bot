@@ -1,0 +1,26 @@
+name: TrueNAS catalog
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 6 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check pinned TrueNAS package
+        run: bash .github/scripts/check-catalog.sh
+      - name: Check upstream compatibility
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: bash .github/scripts/check-catalog.sh --upstream

@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.15] - 2026-12-12
+
+### Added
+
+- Validate the package and eight Compose variants with pinned TrueNAS tools. Reject 21 invalid settings, check upstream weekly and run the offline AMD64 candidate in a read-only Actions job before publishing Docker tags.
+
+[Compare with 1.2.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.14...v1.2.15)
+
 ## [1.2.14] - 2026-12-12
 
 ### Added
@@ -363,7 +371,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.14...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.15...main
+[1.2.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.15
 [1.2.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.14
 [1.2.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.13
 [1.2.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.12

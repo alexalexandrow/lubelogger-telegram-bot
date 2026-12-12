@@ -43,7 +43,7 @@ jobs:
   trivy:
     uses: ./.github/workflows/trivy.yml
 
-  publish:
+  stage:
     needs: [prepare, verify, secrets-scan, trivy]
     if: needs.prepare.outputs.published == 'false'
     runs-on: ubuntu-latest
@@ -51,6 +51,7 @@ jobs:
       contents: read
       packages: write
     outputs:
+      new: ${{ steps.images.outputs.new }}
       amd64: ${{ steps.images.outputs.amd64 }}
       arm64: ${{ steps.images.outputs.arm64 }}
     steps:
@@ -71,14 +72,53 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Install verified Trivy
         run: bash .github/scripts/install-trivy.sh
-      - name: Resolve, scan and publish immutable version tags
+      - name: Stage and scan images by digest
         id: images
         env:
           IMAGE: ghcr.io/${{ github.repository }}
+        run: bash .github/scripts/stage-images.sh
+
+  catalog:
+    needs: stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate pinned catalog and start offline AMD64 candidate
+        env:
+          CANDIDATE_DIGEST: ${{ needs.stage.outputs.amd64 }}
+        run: bash .github/scripts/check-catalog.sh
+
+  publish:
+    needs: [stage, catalog]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish approved index and advance aliases
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          NEW_INDEX: ${{ needs.stage.outputs.new }}
+          AMD64_DIGEST: ${{ needs.stage.outputs.amd64 }}
+          ARM64_DIGEST: ${{ needs.stage.outputs.arm64 }}
         run: bash .github/scripts/publish-images.sh
 
   release:
-    needs: publish
+    needs: [stage, publish]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -88,8 +128,8 @@ jobs:
           persist-credentials: false
       - name: Export and reload scanned Docker images
         env:
-          AMD64_DIGEST: ${{ needs.publish.outputs.amd64 }}
-          ARM64_DIGEST: ${{ needs.publish.outputs.arm64 }}
+          AMD64_DIGEST: ${{ needs.stage.outputs.amd64 }}
+          ARM64_DIGEST: ${{ needs.stage.outputs.arm64 }}
         run: bash .github/scripts/archive-images.sh
       - name: Verify release downloads before and after publication
         env:

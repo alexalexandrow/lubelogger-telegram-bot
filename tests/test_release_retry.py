@@ -14,7 +14,7 @@ def executable(path: Path, script: str) -> None:
     path.chmod(0o700)
 
 
-def run_script(tmp: Path, name: str) -> int:
+def run_script(tmp: Path, name: str, **outputs: str) -> int:
     result = subprocess.run(
         ["bash", ROOT / ".github/scripts" / name],
         cwd=tmp,
@@ -27,6 +27,7 @@ def run_script(tmp: Path, name: str) -> int:
             "IMAGE": "ghcr.io/owner/repo",
             "RUNNER_TEMP": str(tmp),
             "PYTHONPATH": str(ROOT),
+            **outputs,
         },
         timeout=15,
     )
@@ -51,15 +52,26 @@ case "$2" in
 esac
 """,
     )
-    assert run_script(tmp_path, "publish-images.sh") == 0
+    assert run_script(tmp_path, "stage-images.sh") == 0
+    assert not (tmp_path / "promoted").exists()
+    outputs = dict(line.split("=") for line in (tmp_path / "output").read_text().splitlines())
+    assert outputs.pop("new") == "false"
+    assert outputs == original
+    assert (
+        run_script(
+            tmp_path,
+            "publish-images.sh",
+            NEW_INDEX="false",
+            AMD64_DIGEST=outputs["amd64"],
+            ARM64_DIGEST=outputs["arm64"],
+        )
+        == 0
+    )
     assert not (tmp_path / "unexpected-build").exists()
     assert (tmp_path / "scans").read_text().splitlines() == [
         f"{arch} ghcr.io/owner/repo@{digest}" for arch, digest in original.items()
     ]
     assert (tmp_path / "promoted").read_text().split() == list(original.values())
-    assert (tmp_path / "output").read_text().splitlines() == [
-        f"{arch}={digest}" for arch, digest in original.items()
-    ]
 
 
 def test_resume_draft_after_upload_failure(tmp_path: Path) -> None:
