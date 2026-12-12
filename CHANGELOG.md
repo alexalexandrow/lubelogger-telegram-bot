@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.9] - 2026-12-12
+
+### Changed
+
+- Resolve both Linux platforms and verify configuration digests and commit labels before reuse. Rebuild only on confirmed manifest absence, rescan original images on retry and verify the published platform digests.
+
+[Compare with 1.2.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.8...v1.2.9)
+
 ## [1.2.8] - 2026-12-12
 
 ### Changed
@@ -315,7 +323,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.8...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.9...main
+[1.2.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.9
 [1.2.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.8
 [1.2.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7
 [1.2.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.6

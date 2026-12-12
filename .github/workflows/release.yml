@@ -71,30 +71,11 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Install verified Trivy
         run: bash .github/scripts/install-trivy.sh
-      - name: Build and scan both architectures before publishing any tags
+      - name: Resolve, scan and publish immutable version tags
         id: images
         env:
           IMAGE: ghcr.io/${{ github.repository }}
-        run: |
-          set -euo pipefail
-          refs=()
-          for arch in amd64 arm64; do
-            docker buildx build --platform "linux/$arch" --provenance=false \
-              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-              --output "type=image,name=$IMAGE,push-by-digest=true,name-canonical=true,push=true" \
-              --metadata-file "$RUNNER_TEMP/$arch.json" .
-            digest=$(jq -er '."containerimage.digest"' "$RUNNER_TEMP/$arch.json")
-            ref="$IMAGE@$digest"
-            bash .github/scripts/scan.sh "$arch" image --image-src remote --platform "linux/$arch" \
-              --scanners vuln,secret "$ref"
-            echo "$arch=$digest" >> "$GITHUB_OUTPUT"
-            if [[ "$arch" == amd64 ]]; then
-              bash .github/scripts/test-truenas.sh "$ref"
-            fi
-            refs+=("$ref")
-          done
-          docker buildx imagetools create -t "$IMAGE:$GITHUB_REF_NAME" \
-            -t "$IMAGE:$major" -t "$IMAGE:latest" "${refs[@]}"
+        run: bash .github/scripts/publish-images.sh
 
   release:
     needs: publish
