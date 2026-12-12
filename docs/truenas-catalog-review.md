@@ -1,9 +1,9 @@
 # TrueNAS Community catalog integration review
 
-**Decision proposed on 2026-12-12.** Keep the [Custom App](installation/truenas-scale.md)
-as the supported path. Pursue a separate Community entry after discussing
-the CI design with TrueNAS. Reserve v1.2.0 for SQLite compatibility.
-Catalog submission and acceptance are separate milestones in the [roadmap](../ROADMAP.md).
+**Release plan.** Keep the [Custom App](installation/truenas-scale.md)
+available. Prepare the integration during 1.x, starting with SQLite compatibility
+in v1.2.0. Submit the ready v2.0.0 build for review and target v2.0.1 for
+the first Community catalog listing. See the [roadmap](../ROADMAP.md).
 
 This review compares the original v1.1.7 proposal with bot v1.1.14 and
 [truenas/apps at ca83c6a](https://github.com/truenas/apps/tree/ca83c6a5a95b0825d1431d02cde121bfaedeb645).
@@ -42,9 +42,9 @@ No catalog entry, external issue or pull request has been submitted.
 
 ### 1. Confirm the submission route
 
-Check for an existing request, then open an
+Check for an existing request during preparation. Once v2.0.0 is ready, open an
 [App Request](https://github.com/truenas/apps/blob/master/.github/ISSUE_TEMPLATE/app-request.yaml)
-before preparing a full contribution. Explain the independently maintained
+before submitting the catalog PR. Explain the independently maintained
 fork, link to GHCR and the installation guide, and ask whether a network-free
 CI command is acceptable. The [contribution rules](https://github.com/truenas/apps/blob/master/CONTRIBUTIONS.md)
 leave acceptance to the maintainers. If declined, keep shipping Custom App YAML.
@@ -143,7 +143,8 @@ identity where possible. Test rollback on a copy and reconcile pending writes
 before reconnecting. Never run two pollers with the same token.
 
 Submit using the [app addition checklist](https://github.com/truenas/apps/blob/master/.github/PULL_REQUEST_TEMPLATE/app_addition.md),
-including AI disclosure, test results and icon. Confirm discovery and an update
+including AI disclosure, test results and icon. After review, pin the v2.0.1
+image digest in the proposed entry and rerun the suite. Confirm discovery and installation
 on a test NAS before advertising catalog support. Track HexOS availability
 separately. The existing [HexOS instructions](installation/hexos.md) use the
 TrueNAS Custom App path.

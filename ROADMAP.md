@@ -1,9 +1,13 @@
 # LubeLogger Telegram Bot roadmap
 
 **Released through [v1.1.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.14).**
-The next proposed milestone is safe SQLite upgrades. The
-[changelog](CHANGELOG.md) records shipped changes. Future versions below
-are planning targets and may move as we test them.
+Next up is safe SQLite migration in v1.2.0. The main goal for v2 is
+**TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
+and target v2.0.1 for the first catalog listing. Localization is planned
+for v2.5 and AI-assisted receipt entry for v2.8.
+
+The [changelog](CHANGELOG.md) records shipped changes. Numbers in the planning
+tables identify work items. Actual release tags may shift as fixes ship.
 
 ## v1.1.x · Reliability and independent releases
 
@@ -21,78 +25,138 @@ are planning targets and may move as we test them.
 checks. A fresh installation, upgrade and rollback through the TrueNAS and
 HexOS interfaces still need confirmation on a test NAS.
 
-## v1.2.x · Everyday use
+## v1.2.x · Platform and TrueNAS preparation
 
-Each row describes a proposed release and how to check it. Keep existing
-one-line commands usable and apply the same authorization rules to buttons.
+Develop and test the catalog definition locally during 1.x. Keep the
+[Custom App](docs/installation/truenas-scale.md) available throughout.
+See the [integration review](docs/truenas-catalog-review.md) for the test plan.
 
-| Target | Deliverable | Acceptance check |
+| IDs | Work | Acceptance check |
 | --- | --- | --- |
-| 1.2.0 | Versioned SQLite migrations | Upgrade a populated 1.1 database twice, preserve queue and preferences, and test rollback with an older writer. |
-| 1.2.1 | Russian and a shared language registry | Select Russian, complete a fill-up and verify all locale keys and placeholders. |
-| 1.2.2 | Latvian | Complete guided entry in Latvian, including typed yes/no answers. |
-| 1.2.3 | Telegram language detection | Use the Telegram locale on first use and preserve explicit choices after restart. |
-| 1.2.4 | Regional display formats | Test dates, decimal separators and currency display without changing stored values. |
-| 1.2.5 | Telegram command list | Generate localized commands from the same catalog as help. |
-| 1.2.6 | Private chat menu | Open each main action without typing a command. |
-| 1.2.7 | Vehicle overview | Show the selected vehicle, last reading and fill-up, including empty states. |
-| 1.2.8 | Quick actions | Start fuel, service or mileage entry for the selected vehicle. |
-| 1.2.9 | Navigation | Back and cancel leave no stale draft for the next command. |
-| 1.2.10 | Record preview | Display vehicle, units, date and amounts before a guided write. |
-| 1.2.11 | Confirmation | Only the initiating user can submit a draft. Duplicate taps produce at most one submission. |
-| 1.2.12 | Edit a draft | Change one field, validate it and return to the updated preview. |
-| 1.2.13 | Mileage warning | Flag a lower reading while allowing historical entries or odometer replacement. |
-| 1.2.14 | Suggested defaults | Let the user review and replace suggestions before saving. |
-| 1.2.15 | Duplicate warning | Warn about a matching record and distinguish a retry from an intentional repeat. |
-| 1.2.16 | Settings menu | Show the effective settings and their scope. |
-| 1.2.17 | Personal preferences | Two users can change preferences independently across restarts. |
-| 1.2.18 | Confirmation preferences | Test both guided and one-line entry with each confirmation setting. |
-| 1.2.19 | Favorite vehicle | Keep a default vehicle separate from a temporary selection. |
-| 1.2.20 | Regression checks and guides | Exercise four languages, private and group use, offline delivery and upgrade from 1.1. |
+| 1.2.0–1.2.3 | SQLite migrations, targeted preference updates, rollback and configuration compatibility | Upgrade a populated 1.1 database twice. Verify queue and preferences after an older writer runs. |
+| 1.2.4–1.2.7 | Offline diagnostics, UID/GID, health and storage | Exercise 568 and 10001, both storage modes and a read-only dataset. Diagnostics cannot mark production polling healthy. |
+| 1.2.8–1.2.11 | Three-part stable tags, immutable images, retry and upgrade tests | Resume an interrupted release using the original digests without moving newer tags backwards. |
+| 1.2.12–1.2.15 | Catalog metadata, settings form, Compose template and test suite | Render and test production and CI configurations with synthetic credentials. |
+| 1.2.16–1.2.18 | Assets, Custom App migration and platform regression tests | Verify migration and rollback on a disposable NAS. Prepare screenshots without private data. |
 
-Editing or undoing an already submitted record remains an investigation.
-Check API support, ownership and recovery from uncertain writes before offering it.
+## v1.3.x · Telegram interface
 
-## TrueNAS Community catalog · Separate proposal
+Only block B stays in this series. The original interface IDs are retained
+for tracking. Block A moves to [v2.5](#v25x--localization).
 
-[Read the integration review](docs/truenas-catalog-review.md).
-Custom App installation remains available. Catalog inclusion depends on
-TrueNAS review and has no assigned bot version.
+| ID | Deliverable | Acceptance check |
+| --- | --- | --- |
+| 1.3.7 | Telegram commands | Register commands from the same catalog as help. |
+| 1.3.8 | Private chat menu | Open each main action without typing a command. |
+| 1.3.9 | Vehicle overview | Show the selected vehicle, last reading and fill-up, including empty states. |
+| 1.3.10 | Quick actions | Start fuel, service or mileage entry for the selected vehicle. |
+| 1.3.11 | Navigation | Back and cancel leave no stale draft. |
+| 1.3.12 | Interactive help | Reach examples for every supported command. |
+| 1.3.13 | Group interactions | Apply sender and chat restrictions to buttons as well as messages. |
+| 1.3.14 | Regression checks | Exercise English and Italian, guided entry, one-line commands and offline delivery. |
 
-- [ ] Discuss an App Request and agree on a credential-free CI approach.
-- [ ] Test storage under both UIDs, release recovery and the rendered template.
-- [ ] Verify installation, migration and rollback on a disposable NAS.
-- [ ] Submit a catalog PR after review and document installation after acceptance.
+## v1.4.x · Record entry
 
-## v1.3.x · Vehicle history and costs
+- [ ] **1.4.0–1.4.3** Add drafts, preview, confirmation and field editing.
+  Only the initiating user can submit. Repeated taps must not duplicate a write.
+- [ ] **1.4.4–1.4.8** Warn about lower mileage and duplicates, suggest defaults,
+  calculate unit price and support partial fill-ups in quick commands.
+  Allow historical entries and odometer replacement.
+- [ ] **1.4.9–1.4.10** Restore unfinished drafts. Check API support, ownership
+  and uncertain writes before offering edits or undo for submitted records.
 
-- [ ] Start with read-only history, date filters and totals for one vehicle.
-- [ ] Validate consumption calculations against full tanks, missed fill-ups,
-  incomplete periods and distance units before adding charts.
-- [ ] Explore monthly reports, comparisons and private CSV exports. Keep
-  vehicles with incompatible currencies or units separate.
+## v1.5.x · Personal settings
 
-## v1.4.x · Reminders
+- [ ] **1.5.0–1.5.4** Store preferences per user, expose a settings menu and
+  distinguish a favorite vehicle from a temporary selection. Test unit labels
+  and confirmation choices with two users across restarts.
+- [ ] **1.5.5–1.5.9** Add personal time zones, favorite actions, family group
+  settings, vehicle permissions and preference export and restore.
+
+## v1.6.x · History and analytics
+
+- [ ] **1.6.0–1.6.4** Start with read-only history, fuel and maintenance
+  costs, consumption and cost per distance. Test missed and partial fill-ups.
+- [ ] **1.6.5–1.6.10** Add monthly and annual reports, charts, vehicle
+  comparisons and private CSV and PDF exports. Keep incompatible currencies
+  and units separate.
+
+## v1.7.x · Reminders and notifications
 
 - [ ] Check which reminders and completion events the server API exposes.
 - [ ] Add opt-in time and mileage reminders with time zones, snooze and
   duplicate suppression after restarts.
 - [ ] Evaluate monthly summaries and outage notices with quiet hours.
 
-## v2 options · Receipt entry
+## v1.8.x · Candidate integrations
 
-Evaluate these alternatives on the same anonymized set of receipts.
-Measure accuracy by field, response time, memory use and manual corrections.
+Evaluate repairs, expenses, attachments, multiple servers, EV charging,
+Home Assistant, webhooks and a Telegram Mini App. Prioritize by user demand,
+API support and maintenance cost.
 
-| Option | Benefit | Cost or limitation |
+## v1.9.x · Release preparation
+
+Review security, performance and database compatibility. Test upgrades from
+early 1.x releases. Repeat the catalog tests against the current TrueNAS
+library, refresh documentation and assemble the submission evidence.
+
+## v2.0.x · TrueNAS Community catalog
+
+These are bot versions. TrueNAS assigns a separate catalog package version.
+Acceptance and timing depend on the catalog maintainers.
+
+### v2.0.0 · Ready for integration and submission
+
+- [ ] Publish the complete integration-ready bot image, checksums and guides.
+- [ ] Verify a clean install, migration from Custom App, rollback, persistence
+  and a real private Telegram exchange on a test NAS.
+- [ ] Check for duplicate requests. Open the App Request for **v2.0.0** and
+  submit the catalog PR after discussion. Link both here and include test results.
+
+### v2.0.1 · Target first catalog listing
+
+- [ ] Address review feedback and publish the verified v2.0.1 image.
+- [ ] Update the proposed catalog entry to its exact digest and rerun the
+  catalog tests. Confirm that the published entry uses bot v2.0.1.
+- [ ] Mark inclusion complete only after merge, catalog publication and a
+  successful installation from Discover Apps. Until then, keep the status
+  pending and continue supporting Custom App installs. Verify HexOS separately.
+
+## v2.5.x · Localization
+
+Planned work from the original v1.3 block A. Existing English and Italian
+support continues throughout the earlier milestones.
+
+| Target | Original ID | Deliverable and check |
 | --- | --- | --- |
-| Local OCR on the NAS | Avoids an additional cloud processor after Telegram | CPU, memory and language packs |
-| Optional self-hosted OCR service | Moves recognition off a small NAS | A second service and its access controls |
-| Opt-in hosted recognition | Lower local compute requirements | External data transfer, retention terms and fees |
+| 2.5.0 | 1.3.0 | Shared language registry. Adding a locale updates selection and callback handling together. |
+| 2.5.1 | 1.3.1 | Russian. Complete guided entry with buttons and typed yes/no answers. |
+| 2.5.2 | 1.3.2 | Latvian. Verify guided entry, help and validation errors. |
+| 2.5.3 | 1.3.3 | Detect Telegram language on first use and preserve manual choices after restart. |
+| 2.5.4 | 1.3.4 | Display regional dates while preserving stored dates. |
+| 2.5.5 | 1.3.5 | Format regional numbers and currencies without changing amounts or units. |
+| 2.5.6 | 1.3.6 | Fail CI on missing translations or mismatched placeholders across all four languages. |
 
-Keep manual entry available. Show extracted values for correction, ask for
-missing mileage and require explicit confirmation before writing. Decide how
-images are deleted and disclose where they travel before selecting a backend.
+## v2.8.x · AI and automation
+
+The former v2.0 AI proposal moves here. Evaluate all three OCR options on
+the same anonymized receipts. No provider has been chosen.
+
+| Criterion | A · Local OCR | B · Separate AI service | C · Cloud AI |
+| --- | --- | --- | --- |
+| Processing on the NAS | Yes | Optional | No |
+| Additional cloud transfer after Telegram | None | Optional | Required |
+| NAS compute requirements | Medium to high | Low with a remote server | Low |
+| API fees | None | Depends on implementation | Possible |
+| Expected setup effort | Medium | High | Low |
+
+Measure accuracy by field, response time, memory use and manual corrections.
+Show extracted values, ask for missing mileage and require explicit confirmation
+before saving. Keep manual entry available with AI disabled. Define image
+retention and disclose data transfers before enabling a backend.
+
+Later candidates include dashboard mileage photos, service invoices, voice
+and natural-language input, consumption anomalies and maintenance suggestions.
 
 ## Keeping this plan current
 

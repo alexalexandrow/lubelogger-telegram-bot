@@ -14,6 +14,9 @@ and patches cover fixes, documentation and maintenance.
 
 ### Changed
 
+- Set v2.0.0 as the TrueNAS submission milestone and v2.0.1 as the target
+  catalog debut. Moved localization to v2.5 and AI-assisted entry to v2.8.
+
 - Added Docker Compose installation, update and rollback instructions,
   a troubleshooting guide and Telegram examples ready to copy.
 
