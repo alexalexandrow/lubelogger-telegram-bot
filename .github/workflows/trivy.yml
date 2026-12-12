@@ -1,0 +1,36 @@
+name: Trivy
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON((github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) && '["repository","amd64","arm64"]' || '["repository"]') }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install verified Trivy
+        run: bash .github/scripts/install-trivy.sh
+      - name: Scan dependencies and configuration
+        if: matrix.target == 'repository'
+        run: bash .github/scripts/scan.sh repository fs --include-dev-deps --scanners vuln,misconfig --skip-dirs .venv .
+      - name: Scan published image
+        if: matrix.target != 'repository'
+        env:
+          ARCH: ${{ matrix.target }}
+          IMAGE: ghcr.io/${{ github.repository }}:latest
+        run: bash .github/scripts/scan.sh "$ARCH" image --image-src remote --platform "linux/$ARCH" --scanners vuln,secret "$IMAGE"

@@ -8,6 +8,17 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-12-12
+
+### Added
+
+- Trivy scans uv dependencies (including development packages) and supported
+  configuration files on pull requests, pushes to main and releases. Daily
+  scans also cover the published AMD64 and ARM64 images. Actions summaries
+  show severity counts. High and critical findings block new release tags in GHCR.
+
+[Compare with 1.1.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.5...v1.1.6)
+
 ## [1.1.5] - 2026-12-12
 
 ### Added
@@ -91,7 +102,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.5...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6...main
+[1.1.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6
 [1.1.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.5
 [1.1.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.4
 [1.1.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.3
