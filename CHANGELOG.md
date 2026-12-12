@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.14] - 2026-12-12
+
+### Added
+
+- Render polling and network-isolated diagnostics with separate health checks. Select only active credentials, restrict extra settings and keep the permissions helper scoped to managed storage.
+
+[Compare with 1.2.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.13...v1.2.14)
+
 ## [1.2.13] - 2026-12-12
 
 ### Added
@@ -355,7 +363,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.13...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.14...main
+[1.2.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.14
 [1.2.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.13
 [1.2.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.12
 [1.2.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.11

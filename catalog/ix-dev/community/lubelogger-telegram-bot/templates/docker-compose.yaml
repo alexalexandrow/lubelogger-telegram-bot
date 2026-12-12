@@ -1,0 +1,81 @@
+{% set tpl = ix_lib.base.render.Render(values) %}
+{% set cfg = values.bot %}
+{% set uid = values.run_as.user %}
+{% set gid = values.run_as.group %}
+{% set data = values.storage.data %}
+{% set ci = values.get("ci", false) is sameas true %}
+
+{% if uid < 568 or gid < 568 %}
+  {% do tpl.funcs.fail("Choose a non-system user and group with IDs of at least 568.") %}
+{% endif %}
+{% if not cfg.get("token", "") | trim %}
+  {% do tpl.funcs.fail("A Telegram bot token is required.") %}
+{% endif %}
+{% if not tpl.funcs.match_regex(cfg.user_ids, "^[1-9][0-9]*( *, *[1-9][0-9]*)*$") %}
+  {% do tpl.funcs.fail("Enter positive Telegram user IDs.") %}
+{% endif %}
+{% if cfg.group_mode not in ["mention_only", "commands", "disabled"] or not tpl.funcs.match_regex(cfg.chat_ids, "^(-[1-9][0-9]*( *, *-[1-9][0-9]*)*)?$") %}
+  {% do tpl.funcs.fail("Check the group mode and negative chat IDs.") %}
+{% endif %}
+{% if not tpl.funcs.match_regex(cfg.url, "^https?://[^/@?#\\s]+(/[^?#\\s]*)?$") %}
+  {% do tpl.funcs.fail("Use an HTTP or HTTPS base URL without credentials.") %}
+{% endif %}
+{% do tpl.funcs.url_to_dict(cfg.url) %}
+
+{% set bot = tpl.add_container(values.consts.bot_container_name, "image") %}
+{% do bot.set_user(uid, gid) %}
+{% do bot.set_read_only(true) %}
+{% if ci %}
+  {% do bot.set_network_mode("none") %}
+  {% do bot.set_command(["python", "-m", "bot.selfcheck"]) %}
+  {% do bot.healthcheck.set_custom_test(["CMD", "python", "-m", "bot.selfcheck", "--health"]) %}
+{% else %}
+  {% do bot.set_command(["python", "-m", "bot.main"]) %}
+  {% do bot.healthcheck.set_custom_test(["CMD", "python", "-m", "bot.health"]) %}
+{% endif %}
+{% do bot.healthcheck.set_start_period(60) %}
+{% do bot.environment.add_env("BOT_HEALTHCHECK", "0" if ci else "1") %}
+{% do bot.environment.add_env("DB_PATH", "/data/bot.db") %}
+{% do bot.environment.add_env("TELEGRAM_BOT_TOKEN", cfg.token) %}
+{% do bot.environment.add_env("ALLOWED_USER_IDS", cfg.user_ids) %}
+{% do bot.environment.add_env("GROUP_MODE", cfg.group_mode) %}
+{% do bot.environment.add_env("ALLOWED_CHAT_IDS", cfg.chat_ids) %}
+{% do bot.environment.add_env("LUBELOGGER_URL", cfg.url) %}
+{% if cfg.auth == "api_key" %}
+  {% if not cfg.get("api_key", "") | trim %}
+    {% do tpl.funcs.fail("An API key is required for the selected authentication mode.") %}
+  {% endif %}
+  {% do bot.environment.add_env("LUBELOGGER_API_KEY", cfg.api_key) %}
+{% elif cfg.auth == "basic" %}
+  {% if not cfg.get("username", "") | trim or not cfg.get("password", "") | trim %}
+    {% do tpl.funcs.fail("Basic authentication requires a username and password.") %}
+  {% endif %}
+  {% do bot.environment.add_env("LUBELOGGER_USERNAME", cfg.username) %}
+  {% do bot.environment.add_env("LUBELOGGER_PASSWORD", cfg.password) %}
+{% elif cfg.auth != "none" %}
+  {% do tpl.funcs.fail("Choose API key, Basic authentication or no authentication.") %}
+{% endif %}
+
+{% set allowed = ["DISTANCE_UNIT", "VOLUME_UNIT", "CURRENCY_SYMBOL", "HTTP_TIMEOUT", "QUEUE_RETRY_INTERVAL", "MAX_RETRY_ATTEMPTS", "SENT_RETENTION_DAYS"] %}
+{% for entry in cfg.additional_envs %}
+  {% if entry.name not in allowed %}
+    {% do tpl.funcs.fail("Unsupported additional environment variable.") %}
+  {% endif %}
+{% endfor %}
+{% do bot.environment.add_user_envs(cfg.additional_envs) %}
+
+{% do bot.add_storage("/tmp", {"type": "tmpfs", "tmpfs_config": {"size": 16, "uid": uid, "gid": gid}}) %}
+{% if data.type not in ["ix_volume", "host_path"] or data.get("read_only", false) %}
+  {% do tpl.funcs.fail("Select a writable ixVolume or host path.") %}
+{% endif %}
+{% do bot.add_storage("/data", data) %}
+{% if data.type == "ix_volume" %}
+  {% set perms = tpl.deps.perms(values.consts.perms_container_name) %}
+  {% do perms.add_or_skip_action("data", data, {"uid": uid, "gid": gid, "mode": "check", "recursive": false}) %}
+  {% if perms.has_actions() %}
+    {% do perms.activate() %}
+    {% do bot.depends.add_dependency(values.consts.perms_container_name, "service_completed_successfully") %}
+  {% endif %}
+{% endif %}
+
+{{ tpl.render() | tojson }}

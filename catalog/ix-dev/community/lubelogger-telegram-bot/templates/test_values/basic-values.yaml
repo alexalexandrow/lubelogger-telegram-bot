@@ -1,0 +1,22 @@
+ci: true
+TZ: Etc/UTC
+resources:
+  limits: {cpus: 1, memory: 512}
+run_as: {user: 568, group: 568}
+bot:
+  token: "synthetic-bot-token"
+  user_ids: "123456789,987654321"
+  group_mode: mention_only
+  chat_ids: ""
+  url: http://example.invalid:8080
+  auth: api_key
+  api_key: "synthetic-editor-key"
+  additional_envs: []
+ix_volumes:
+  data: /opt/tests/mnt/lubelogger-telegram-bot/data
+storage:
+  data:
+    type: ix_volume
+    ix_volume_config:
+      dataset_name: data
+      create_host_path: true

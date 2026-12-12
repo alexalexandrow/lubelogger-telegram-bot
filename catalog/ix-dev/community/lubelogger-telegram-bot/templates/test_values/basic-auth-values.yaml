@@ -1,0 +1,25 @@
+ci: true
+TZ: Europe/Riga
+resources:
+  limits: {cpus: 1, memory: 512}
+run_as: {user: 10001, group: 10001}
+bot:
+  token: "synthetic-bot-token"
+  user_ids: "123456789"
+  group_mode: commands
+  chat_ids: "-100123,-456"
+  url: https://example.invalid/garage
+  auth: basic
+  username: synthetic-user
+  password: synthetic-password
+  additional_envs:
+    - {name: CURRENCY_SYMBOL, value: "$"}
+    - {name: SENT_RETENTION_DAYS, value: "0"}
+ix_volumes:
+  data: /opt/tests/mnt/lubelogger-telegram-bot/basic-auth
+storage:
+  data:
+    type: ix_volume
+    ix_volume_config:
+      dataset_name: data
+      create_host_path: true
