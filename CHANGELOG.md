@@ -8,6 +8,16 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-12
+
+### Added
+
+- Gitleaks scans full Git history on pull requests, pushes to main, weekly
+  and before publishing Docker images. Findings block publication and secret
+  values are redacted. A manual scan is available in GitHub Actions.
+
+[Compare with 1.1.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.4...v1.1.5)
+
 ## [1.1.4] - 2026-12-12
 
 ### Added
@@ -81,7 +91,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.4...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.5...main
+[1.1.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.5
 [1.1.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.4
 [1.1.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.3
 [1.1.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.2

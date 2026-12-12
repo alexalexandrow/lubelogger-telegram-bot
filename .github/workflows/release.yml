@@ -12,8 +12,10 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     uses: ./.github/workflows/ci.yml
 
+  secrets-scan:
+    uses: ./.github/workflows/secrets.yml
   publish:
-    needs: verify
+    needs: [verify, secrets-scan]
     runs-on: ubuntu-latest
     permissions:
       contents: read
