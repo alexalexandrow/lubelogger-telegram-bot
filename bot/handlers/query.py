@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 
-from telegram import Update
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import ContextTypes
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerResponseError, LubeLoggerUnreachableError
@@ -20,7 +21,6 @@ logger = logging.getLogger(__name__)
 async def last_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Handle /last <type> and show the latest record of that type."""
     config_store: ConfigStore = context.bot_data["config_store"]
-    client: LubeLoggerClient = context.bot_data["lubelogger_client"]
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
     vehicle_id = await config_store.get_active_vehicle(user_id)
@@ -34,7 +34,14 @@ async def last_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         await show(update, get_text("usage_last", lang), lang)
         return
 
-    subcommand = args[0].lower()
+    text = await latest_record(context, lang, vehicle_id, args[0].lower())
+    await show(update, text, lang)
+
+
+async def latest_record(
+    context: ContextTypes.DEFAULT_TYPE, lang: str, vehicle_id: int, subcommand: str
+) -> str:
+    client: LubeLoggerClient = context.bot_data["lubelogger_client"]
     try:
         if subcommand == "fuel":
             record = await client.get_latest_gas_record(vehicle_id)
@@ -43,44 +50,36 @@ async def last_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
                 if isinstance(missed_value, str):
                     missed_value = missed_value.strip().lower() == "true"
                 missed_text = get_text("last_fuel_missed", lang) if missed_value else ""
-                await show(
-                    update,
-                    get_text_with_units(
-                        context.bot_data,
-                        "last_fuel",
-                        lang,
-                        date=record.get("date", "N/A"),
-                        liters=record.get("fuelConsumed", "N/A"),
-                        cost=record.get("cost", "N/A"),
-                        odometer=record.get("odometer", "N/A"),
-                        missed=missed_text,
-                    ),
+                return get_text_with_units(
+                    context.bot_data,
+                    "last_fuel",
                     lang,
+                    date=record.get("date", "N/A"),
+                    liters=record.get("fuelConsumed", "N/A"),
+                    cost=record.get("cost", "N/A"),
+                    odometer=record.get("odometer", "N/A"),
+                    missed=missed_text,
                 )
             else:
-                await show(update, get_text("last_fuel_empty", lang), lang)
+                return get_text("last_fuel_empty", lang)
         elif subcommand == "odo":
             record = await client.get_latest_odometer(vehicle_id)
             if record:
-                await show(
-                    update,
-                    get_text_with_units(
-                        context.bot_data,
-                        "last_odo",
-                        lang,
-                        date=record.get("date", "N/A"),
-                        odometer=record.get("odometer", "N/A"),
-                    ),
+                return get_text_with_units(
+                    context.bot_data,
+                    "last_odo",
                     lang,
+                    date=record.get("date", "N/A"),
+                    odometer=record.get("odometer", "N/A"),
                 )
             else:
-                await show(update, get_text("last_odo_empty", lang), lang)
+                return get_text("last_odo_empty", lang)
         else:
-            await show(update, get_text("usage_last", lang), lang)
+            return get_text("usage_last", lang)
     except LubeLoggerUnreachableError:
-        await show(update, get_text("lubelogger_unreachable", lang), lang)
+        return get_text("lubelogger_unreachable", lang)
     except (LubeLoggerApiError, LubeLoggerResponseError):
-        await show(update, get_text("lubelogger_error", lang), lang)
+        return get_text("lubelogger_error", lang)
 
 
 async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -127,3 +126,38 @@ async def queue_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     if failed:
         lines.append(get_text("queue_review", lang, count=failed))
     await show(update, "\n".join(lines), lang)
+
+
+async def vehicle_card(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    store: ConfigStore = context.bot_data["config_store"]
+    client: LubeLoggerClient = context.bot_data["lubelogger_client"]
+    user = update.effective_user.id
+    lang = await store.get_language(user)
+    vehicle_id = await store.get_active_vehicle(user)
+    choose = InlineKeyboardMarkup(
+        [[InlineKeyboardButton(get_text("menu_vehicle", lang), callback_data="menu:vehicle")]]
+    )
+    if vehicle_id is None:
+        await show(update, get_text("no_vehicle", lang), lang, choose)
+        return
+    try:
+        vehicles = await client.get_vehicles()
+    except LubeLoggerUnreachableError:
+        text = (
+            get_text("card_title", lang, name=f"#{vehicle_id}")
+            + "\n"
+            + get_text("lubelogger_unreachable", lang)
+        )
+    except (LubeLoggerApiError, LubeLoggerResponseError, ValueError, TypeError):
+        await show(update, get_text("lubelogger_error", lang), lang, choose)
+        return
+    else:
+        vehicle = next((v for v in vehicles if v.id == vehicle_id), None)
+        if vehicle is None:
+            await show(update, get_text("vehicle_not_found", lang), lang, choose)
+            return
+        history = await asyncio.gather(
+            *(latest_record(context, lang, vehicle_id, kind) for kind in ("odo", "fuel"))
+        )
+        text = "\n\n".join([get_text("card_title", lang, name=vehicle.display_name), *history])
+    await show(update, text, lang, choose)

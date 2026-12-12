@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-12
+
+### Added
+
+- Show the selected vehicle, latest odometer reading and fill-up in a private card. Keep available history visible when one request fails and offer vehicle selection when needed.
+
+[Compare with 1.3.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.2...v1.3.3)
+
 ## [1.3.2] - 2026-12-12
 
 ### Added
@@ -419,7 +427,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.2...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.3...main
+[1.3.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.3
 [1.3.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2
 [1.3.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1
 [1.3.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0

@@ -126,3 +126,31 @@ async def test_switch_and_exit(app: Application, exit_action: str) -> None:
     before = len(app.bot.request.sent)
     await send(app, "Oil change")
     assert len(app.bot.request.sent) == before
+
+
+async def test_vehicle_card_preserves_partial_history(app: Application) -> None:
+    from bot.exceptions import LubeLoggerUnreachableError
+    from bot.models.responses import Vehicle
+
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = [Vehicle(id=5, make="A & B")]
+    client.get_latest_odometer.return_value = {"odometer": 32005, "date": "2026-02-01"}
+    client.get_latest_gas_record.return_value = None
+    card = await send(app, "menu:card", button=True)
+    assert all(value in card["text"] for value in ("A & B", "32005", "No fuel records"))
+    client.get_latest_gas_record.side_effect = LubeLoggerUnreachableError()
+    card = await send(app, "menu:card", button=True)
+    assert "32005" in card["text"]
+    client.get_vehicles.side_effect = LubeLoggerUnreachableError()
+    assert "#5" in (await send(app, "menu:card", button=True))["text"]
+
+
+@pytest.mark.parametrize("vehicle", [None, 99])
+async def test_missing_vehicle_skips_history(app: Application, vehicle: int | None) -> None:
+    app.bot_data["config_store"].get_active_vehicle.return_value = vehicle
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = []
+    card = await send(app, "menu:card", button=True)
+    assert "menu:vehicle" in str(card["reply_markup"])
+    client.get_latest_odometer.assert_not_awaited()
+    client.get_latest_gas_record.assert_not_awaited()

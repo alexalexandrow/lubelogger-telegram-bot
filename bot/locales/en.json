@@ -1,4 +1,6 @@
 {
+  "menu_card": "My vehicle",
+  "card_title": "Active vehicle · {name}",
   "menu_back": "Back",
   "menu_cancel": "Cancel",
   "menu_vehicle": "Choose vehicle",
