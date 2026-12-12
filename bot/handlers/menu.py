@@ -6,11 +6,13 @@ from telegram.ext import ContextTypes
 
 from bot.handlers.help import help_command
 from bot.handlers.query import last_command, queue_command, status_command
+from bot.handlers.records import cancel_record
 from bot.handlers.settings import lang_command, start_command
 from bot.handlers.vehicle import vehicle_command
 
 _ACTIONS = {
     "home": start_command,
+    "cancel": cancel_record,
     "vehicle": vehicle_command,
     "lang": lang_command,
     "status": status_command,

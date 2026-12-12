@@ -8,6 +8,7 @@ import re
 from pydantic import ValidationError
 from telegram import Update
 from telegram.ext import (
+    BaseHandler,
     CommandHandler,
     ContextTypes,
     ConversationHandler,
@@ -19,6 +20,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.screens import clear_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import OdometerRecordPayload
 from bot.models.validators import OdometerRecordModel
@@ -27,7 +29,7 @@ from bot.services.config_store import ConfigStore
 from bot.services.queue_service import submit_record
 
 # Conversation states
-ODOMETER = 0
+ODOMETER = 20
 
 _VEHICLE_OVERRIDE_RE = re.compile(r"--vehicle\s+([1-9]\d*)")
 
@@ -122,8 +124,8 @@ async def odo_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int
                 await update.message.reply_text(get_text("no_vehicle", lang))
                 return ConversationHandler.END
         context.user_data["odo_vehicle_override"] = vehicle_override
-        await update.message.reply_text(
-            get_text_with_units(context.bot_data, "prompt_odometer", lang)
+        await prompt(
+            update, context, lang, get_text_with_units(context.bot_data, "prompt_odometer", lang)
         )
         return ODOMETER
 
@@ -145,7 +147,7 @@ async def odometer_received(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     value = _parse_positive_integer(update.message.text.strip())
 
     if value is None:
-        await update.message.reply_text(get_text("invalid_odometer", lang))
+        await prompt(update, context, lang, get_text("invalid_odometer", lang))
         return ODOMETER
 
     vehicle_override = context.user_data.get("odo_vehicle_override")
@@ -153,6 +155,7 @@ async def odometer_received(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         await _submit_odometer(update, context, str(value), vehicle_override)
     finally:
         context.user_data.pop("odo_vehicle_override", None)
+        clear_prompt(context)
     return ConversationHandler.END
 
 
@@ -172,9 +175,13 @@ def get_odometer_conversation_handler(
     """Create and return the ConversationHandler for /odo command."""
     return ConversationHandler(
         entry_points=[CommandHandler("odo", odo_command, filters=auth_filter)],
-        states={
-            ODOMETER: [MessageHandler(filters.TEXT & ~filters.COMMAND, odometer_received)],
-        },
+        states=odometer_states(),
         fallbacks=[CommandHandler("cancel", cancel)],
         allow_reentry=True,
     )
+
+
+def odometer_states() -> dict[int, list[BaseHandler]]:
+    return {
+        ODOMETER: [MessageHandler(filters.TEXT & ~filters.COMMAND, odometer_received)],
+    }

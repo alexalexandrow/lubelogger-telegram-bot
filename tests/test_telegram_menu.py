@@ -44,3 +44,30 @@ async def test_private_menu_edits_in_place() -> None:
     update.effective_chat.type = "group"
     await menu_callback(update, context)
     query.edit_message_text.assert_awaited_once()
+
+
+async def test_navigation_clears_only_draft_fields() -> None:
+    from telegram.ext import ConversationHandler
+
+    from bot.handlers.records import end_record
+
+    context = MagicMock()
+    context.user_data = dict(
+        fuel_date="today", service_vehicle_id=5, odo_vehicle_override=4, draft_prompt=8, other=True
+    )
+    assert await end_record(MagicMock(), context) == ConversationHandler.END
+    assert context.user_data == {"other": True}
+
+
+async def test_stale_fuel_keyboard_is_ignored() -> None:
+    from telegram.ext import ApplicationHandlerStop
+
+    from bot.handlers.records import guard_prompt
+
+    update, context = MagicMock(), MagicMock()
+    update.callback_query.answer = AsyncMock()
+    update.callback_query.message.message_id = 12
+    context.user_data = {"draft_prompt": 13}
+    with pytest.raises(ApplicationHandlerStop):
+        await guard_prompt(update, context)
+    update.callback_query.answer.assert_awaited_once()

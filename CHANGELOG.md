@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-12
+
+### Added
+
+- Keep one active guided flow, exit cleanly on navigation or cancellation and reject fuel answers from superseded prompts. Add dispatcher tests with a local Telegram transport.
+
+[Compare with 1.3.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.1...v1.3.2)
+
 ## [1.3.1] - 2026-12-12
 
 ### Added
@@ -411,7 +419,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.2...main
+[1.3.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2
 [1.3.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1
 [1.3.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0
 [1.2.18]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.18

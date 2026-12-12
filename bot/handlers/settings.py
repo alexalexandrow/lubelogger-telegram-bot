@@ -56,13 +56,17 @@ async def lang_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     callback_data = query.data or ""
     lang_code = callback_data.split(":", 1)[1] if ":" in callback_data else ""
     if lang_code not in SUPPORTED_LANGUAGES:
-        await query.edit_message_text(get_text("invalid_language", "en"))
+        await show(update, get_text("invalid_language", "en"), "en", back="lang", edit=True)
         return
 
     config_store: ConfigStore = context.bot_data["config_store"]
     await config_store.set_language(user_id, lang_code)
-    await query.edit_message_text(
-        get_text("lang_changed", lang_code, language=SUPPORTED_LANGUAGES[lang_code])
+    await show(
+        update,
+        get_text("lang_changed", lang_code, language=SUPPORTED_LANGUAGES[lang_code]),
+        lang_code,
+        back="lang",
+        edit=True,
     )
 
 

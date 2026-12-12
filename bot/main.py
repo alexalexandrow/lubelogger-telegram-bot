@@ -16,14 +16,12 @@ from telegram.ext import (
 )
 
 from bot.command_catalog import register_commands
-from bot.config import load_config
+from bot.config import BotConfig, load_config
 from bot.exceptions import ConfigurationError
-from bot.handlers.fuel import get_fuel_conversation_handler
 from bot.handlers.help import help_command
 from bot.handlers.menu import menu_callback
-from bot.handlers.odometer import get_odometer_conversation_handler
 from bot.handlers.query import last_command, queue_command, status_command
-from bot.handlers.service import get_service_conversation_handler
+from bot.handlers.records import cancel_record, guard_prompt, records
 from bot.handlers.settings import get_settings_handlers
 from bot.handlers.vehicle import get_vehicle_handlers
 from bot.health import PollingBot
@@ -125,6 +123,29 @@ class _SecretFormatter(logging.Formatter):
         return message
 
 
+def register_handlers(app: Application, config: BotConfig) -> None:
+    auth = create_auth_filter(config.allowed_user_ids)
+    app.add_handler(TypeHandler(Update, GroupGuard(config)), group=-100)
+    app.add_handler(CallbackQueryHandler(guard_prompt, pattern=r"^fuel_"), group=-2)
+    app.add_handler(records(auth), group=-1)
+    app.add_handler(CommandHandler("cancel", cancel_record, filters=auth))
+    app.add_handler(CallbackQueryHandler(menu_callback, pattern=r"^menu:"))
+    app.add_handler(CommandHandler("help", help_command, filters=auth))
+
+    vehicle_cmd, vehicle_cb = get_vehicle_handlers(auth_filter=auth)
+    app.add_handler(vehicle_cmd)
+    app.add_handler(vehicle_cb)
+
+    start_handler, lang_handler, lang_cb = get_settings_handlers(auth_filter=auth)
+    app.add_handler(start_handler)
+    app.add_handler(lang_handler)
+    app.add_handler(lang_cb)
+
+    app.add_handler(CommandHandler("last", last_command, filters=auth))
+    app.add_handler(CommandHandler("status", status_command, filters=auth))
+    app.add_handler(CommandHandler("queue", queue_command, filters=auth))
+
+
 def main() -> None:
     """Entry point — load config, initialize services, start polling."""
     try:
@@ -149,7 +170,6 @@ def main() -> None:
 
     set_record_timezone(config.tz)
     app = Application.builder().bot(PollingBot(token)).build()
-    auth = create_auth_filter(config.allowed_user_ids)
 
     async def cleanup(context: ContextTypes.DEFAULT_TYPE) -> None:
         queue: QueueService = context.bot_data["queue_service"]
@@ -193,25 +213,7 @@ def main() -> None:
     app.post_shutdown = post_shutdown
     app.add_error_handler(error_handler)
 
-    app.add_handler(TypeHandler(Update, GroupGuard(config)), group=-100)
-    app.add_handler(CallbackQueryHandler(menu_callback, pattern=r"^menu:"))
-    app.add_handler(get_fuel_conversation_handler(auth_filter=auth))
-    app.add_handler(get_service_conversation_handler(auth_filter=auth))
-    app.add_handler(get_odometer_conversation_handler(auth_filter=auth))
-    app.add_handler(CommandHandler("help", help_command, filters=auth))
-
-    vehicle_cmd, vehicle_cb = get_vehicle_handlers(auth_filter=auth)
-    app.add_handler(vehicle_cmd)
-    app.add_handler(vehicle_cb)
-
-    start_handler, lang_handler, lang_cb = get_settings_handlers(auth_filter=auth)
-    app.add_handler(start_handler)
-    app.add_handler(lang_handler)
-    app.add_handler(lang_cb)
-
-    app.add_handler(CommandHandler("last", last_command, filters=auth))
-    app.add_handler(CommandHandler("status", status_command, filters=auth))
-    app.add_handler(CommandHandler("queue", queue_command, filters=auth))
+    register_handlers(app, config)
 
     try:
         app.run_polling()

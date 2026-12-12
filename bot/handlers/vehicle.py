@@ -63,17 +63,23 @@ async def vehicle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         # The button came from a previously valid list; retain selection offline.
         vehicle_name = f"Vehicle #{vehicle_id}"
     except LubeLoggerApiError:
-        await query.edit_message_text(get_text("lubelogger_error", lang))
+        await show(update, get_text("lubelogger_error", lang), lang, back="vehicle", edit=True)
         return
     else:
         selected_vehicle = next((vehicle for vehicle in vehicles if vehicle.id == vehicle_id), None)
         if selected_vehicle is None:
-            await query.edit_message_text(get_text("vehicle_not_found", lang))
+            await show(update, get_text("vehicle_not_found", lang), lang, back="vehicle", edit=True)
             return
         vehicle_name = selected_vehicle.display_name
 
     await config_store.set_active_vehicle(user_id, vehicle_id)
-    await query.edit_message_text(get_text("vehicle_selected", lang, vehicle_name=vehicle_name))
+    await show(
+        update,
+        get_text("vehicle_selected", lang, vehicle_name=vehicle_name),
+        lang,
+        back="vehicle",
+        edit=True,
+    )
 
 
 def get_vehicle_handlers(

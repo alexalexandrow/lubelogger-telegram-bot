@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.3.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1).**
+**Released through [v1.3.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -65,7 +65,7 @@ Localization remains planned for [v2.5](#v25x--localization).
 | --- | --- | --- |
 | [1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0) · shipped | Telegram commands | Register commands from the same catalog as help. |
 | [1.3.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1) · shipped | Private chat menu | Open each main action without typing a command. |
-| 1.3.2 | Navigation | Back and cancel leave no stale draft. |
+| [1.3.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2) · shipped | Navigation | Back and cancel leave no stale draft. |
 
 ### B · Vehicle and help
 

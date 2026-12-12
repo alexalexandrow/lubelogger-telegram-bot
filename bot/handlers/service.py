@@ -8,6 +8,7 @@ import re
 from pydantic import ValidationError
 from telegram import Update
 from telegram.ext import (
+    BaseHandler,
     CommandHandler,
     ContextTypes,
     ConversationHandler,
@@ -19,6 +20,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.screens import clear_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import ServiceRecordPayload
 from bot.models.validators import ServiceRecordModel
@@ -27,7 +29,7 @@ from bot.services.config_store import ConfigStore
 from bot.services.queue_service import submit_record
 
 # Conversation states
-ODOMETER, DESCRIPTION, COST = range(3)
+ODOMETER, DESCRIPTION, COST = range(10, 13)
 
 _VEHICLE_OVERRIDE_RE = re.compile(r"--vehicle\s+([1-9]\d*)")
 
@@ -44,6 +46,7 @@ def _extract_vehicle_override(args: str) -> tuple[str, int | None]:
 
 def _clear_service_context(context: ContextTypes.DEFAULT_TYPE) -> None:
     """Remove temporary service conversation values."""
+    clear_prompt(context)
     for key in ("service_vehicle_id", "service_odometer", "service_description"):
         context.user_data.pop(key, None)
 
@@ -110,8 +113,11 @@ async def service_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 
     if not remaining_args:
         context.user_data["service_vehicle_id"] = vehicle_id
-        await update.message.reply_text(
-            get_text_with_units(context.bot_data, "service_prompt_odometer", lang)
+        await prompt(
+            update,
+            context,
+            lang,
+            get_text_with_units(context.bot_data, "service_prompt_odometer", lang),
         )
         return ODOMETER
 
@@ -146,11 +152,11 @@ async def service_odometer(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         if not math.isfinite(value) or value <= 0 or not value.is_integer():
             raise ValueError
     except (ValueError, TypeError):
-        await update.message.reply_text(get_text("invalid_odometer", lang))
+        await prompt(update, context, lang, get_text("invalid_odometer", lang))
         return ODOMETER
 
     context.user_data["service_odometer"] = str(int(value))
-    await update.message.reply_text(get_text("service_prompt_description", lang))
+    await prompt(update, context, lang, get_text("service_prompt_description", lang))
     return DESCRIPTION
 
 
@@ -162,12 +168,12 @@ async def service_description(update: Update, context: ContextTypes.DEFAULT_TYPE
     text = update.message.text.strip()
 
     if not text:
-        await update.message.reply_text(get_text("invalid_description", lang))
+        await prompt(update, context, lang, get_text("invalid_description", lang))
         return DESCRIPTION
 
     context.user_data["service_description"] = text
-    await update.message.reply_text(
-        get_text_with_units(context.bot_data, "service_prompt_cost", lang)
+    await prompt(
+        update, context, lang, get_text_with_units(context.bot_data, "service_prompt_cost", lang)
     )
     return COST
 
@@ -183,7 +189,7 @@ async def service_cost(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
         if not math.isfinite(cost_value) or cost_value < 0:
             raise ValueError
     except (ValueError, TypeError):
-        await update.message.reply_text(get_text("invalid_cost", lang))
+        await prompt(update, context, lang, get_text("invalid_cost", lang))
         return COST
 
     try:
@@ -234,11 +240,15 @@ def get_service_conversation_handler(
     """Create and return the ConversationHandler for /service."""
     return ConversationHandler(
         entry_points=[CommandHandler("service", service_command, filters=auth_filter)],
-        states={
-            ODOMETER: [MessageHandler(filters.TEXT & ~filters.COMMAND, service_odometer)],
-            DESCRIPTION: [MessageHandler(filters.TEXT & ~filters.COMMAND, service_description)],
-            COST: [MessageHandler(filters.TEXT & ~filters.COMMAND, service_cost)],
-        },
+        states=service_states(),
         fallbacks=[CommandHandler("cancel", service_cancel)],
         allow_reentry=True,
     )
+
+
+def service_states() -> dict[int, list[BaseHandler]]:
+    return {
+        ODOMETER: [MessageHandler(filters.TEXT & ~filters.COMMAND, service_odometer)],
+        DESCRIPTION: [MessageHandler(filters.TEXT & ~filters.COMMAND, service_description)],
+        COST: [MessageHandler(filters.TEXT & ~filters.COMMAND, service_cost)],
+    }

@@ -2,6 +2,7 @@
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatType, ParseMode
+from telegram.ext import ContextTypes
 
 from bot.i18n import get_text
 
@@ -26,6 +27,8 @@ async def show(
     *,
     html: bool = False,
     home: bool = False,
+    back: str | None = None,
+    edit: bool = False,
 ) -> None:
     """Edit a button screen in place or send a response to a slash command."""
     options = {}
@@ -39,12 +42,61 @@ async def show(
             reply_markup = InlineKeyboardMarkup(
                 [
                     *rows,
-                    [InlineKeyboardButton(get_text("menu_home", lang), callback_data="menu:home")],
+                    navigation(lang, back=back),
                 ]
             )
     if reply_markup:
         options["reply_markup"] = reply_markup
-    if update.message is None:
+    if edit or update.message is None:
         await update.callback_query.edit_message_text(text, **options)
     else:
         await update.message.reply_text(text, **options)
+
+
+def navigation(
+    lang: str, *, back: str | None = None, draft: bool = False
+) -> list[InlineKeyboardButton]:
+    buttons = []
+    if back:
+        buttons.append(
+            InlineKeyboardButton(get_text("menu_back", lang), callback_data="menu:" + back)
+        )
+    if draft:
+        buttons.append(
+            InlineKeyboardButton(get_text("menu_cancel", lang), callback_data="menu:cancel")
+        )
+    buttons.append(InlineKeyboardButton(get_text("menu_home", lang), callback_data="menu:home"))
+    return buttons
+
+
+async def prompt(
+    update: Update,
+    context: ContextTypes.DEFAULT_TYPE,
+    lang: str,
+    text: str,
+    reply_markup: InlineKeyboardMarkup | None = None,
+    *,
+    edit: bool = False,
+) -> None:
+    """Remember the latest prompt so earlier keyboards cannot answer a new draft."""
+    kwargs = {}
+    private = update.effective_chat.type == ChatType.PRIVATE
+    if private:
+        rows = list(reply_markup.inline_keyboard) if reply_markup else []
+        reply_markup = InlineKeyboardMarkup(
+            [*rows, navigation(lang, draft=True, back=context.user_data.get("draft_back"))]
+        )
+    if reply_markup:
+        kwargs["reply_markup"] = reply_markup
+    if edit or update.message is None:
+        await update.callback_query.edit_message_text(text, **kwargs)
+        message = update.callback_query.message
+    else:
+        message = await update.message.reply_text(text, **kwargs)
+    if private:
+        context.user_data["draft_prompt"] = message.message_id
+
+
+def clear_prompt(context: ContextTypes.DEFAULT_TYPE) -> None:
+    context.user_data.pop("draft_prompt", None)
+    context.user_data.pop("draft_back", None)

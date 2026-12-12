@@ -8,6 +8,7 @@ import re
 from pydantic import ValidationError
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Message, Update
 from telegram.ext import (
+    BaseHandler,
     CallbackQueryHandler,
     CommandHandler,
     ContextTypes,
@@ -20,6 +21,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.screens import clear_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import GasRecordPayload
 from bot.models.validators import GasRecordModel, record_today, validate_fuel_date
@@ -108,6 +110,7 @@ def _parse_yes_no(value: str) -> bool | None:
 
 def _clear_fuel_context(context: ContextTypes.DEFAULT_TYPE) -> None:
     """Remove temporary fuel conversation values."""
+    clear_prompt(context)
     for key in (
         "fuel_vehicle_id",
         "fuel_date",
@@ -196,7 +199,10 @@ async def fuel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
 
     if not args_text.strip():
         context.user_data["fuel_vehicle_id"] = vehicle_id
-        await update.message.reply_text(
+        await prompt(
+            update,
+            context,
+            lang,
             get_text("fuel_ask_date", lang),
             reply_markup=_fuel_date_keyboard(lang),
         )
@@ -242,7 +248,13 @@ async def fuel_today_date_step(update: Update, context: ContextTypes.DEFAULT_TYP
     lang = await config_store.get_language(user_id)
 
     context.user_data["fuel_date"] = record_today().isoformat()
-    await query.edit_message_text(get_text_with_units(context.bot_data, "fuel_ask_odometer", lang))
+    await prompt(
+        update,
+        context,
+        lang,
+        get_text_with_units(context.bot_data, "fuel_ask_odometer", lang),
+        edit=True,
+    )
     return ODOMETER
 
 
@@ -257,12 +269,12 @@ async def fuel_date_step(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     try:
         validated_date = validate_fuel_date(value)
     except ValueError:
-        await update.message.reply_text(get_text("invalid_date", lang))
+        await prompt(update, context, lang, get_text("invalid_date", lang))
         return DATE
 
     context.user_data["fuel_date"] = validated_date
-    await update.message.reply_text(
-        get_text_with_units(context.bot_data, "fuel_ask_odometer", lang)
+    await prompt(
+        update, context, lang, get_text_with_units(context.bot_data, "fuel_ask_odometer", lang)
     )
     return ODOMETER
 
@@ -275,11 +287,13 @@ async def fuel_odometer_step(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
     value = _parse_positive_integer(update.message.text.strip())
     if value is None:
-        await update.message.reply_text(get_text("invalid_odometer", lang))
+        await prompt(update, context, lang, get_text("invalid_odometer", lang))
         return ODOMETER
 
     context.user_data["fuel_odometer"] = value
-    await update.message.reply_text(get_text_with_units(context.bot_data, "fuel_ask_liters", lang))
+    await prompt(
+        update, context, lang, get_text_with_units(context.bot_data, "fuel_ask_liters", lang)
+    )
     return LITERS
 
 
@@ -294,11 +308,13 @@ async def fuel_liters_step(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         if not math.isfinite(value) or value <= 0:
             raise ValueError
     except (ValueError, TypeError):
-        await update.message.reply_text(get_text("invalid_liters", lang))
+        await prompt(update, context, lang, get_text("invalid_liters", lang))
         return LITERS
 
     context.user_data["fuel_liters"] = value
-    await update.message.reply_text(get_text_with_units(context.bot_data, "fuel_ask_cost", lang))
+    await prompt(
+        update, context, lang, get_text_with_units(context.bot_data, "fuel_ask_cost", lang)
+    )
     return COST
 
 
@@ -313,11 +329,14 @@ async def fuel_cost_step(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         if not math.isfinite(value) or value < 0:
             raise ValueError
     except (ValueError, TypeError):
-        await update.message.reply_text(get_text("invalid_cost", lang))
+        await prompt(update, context, lang, get_text("invalid_cost", lang))
         return COST
 
     context.user_data["fuel_cost"] = value
-    await update.message.reply_text(
+    await prompt(
+        update,
+        context,
+        lang,
         get_text("fuel_ask_full_tank", lang),
         reply_markup=_fuel_boolean_keyboard(
             lang,
@@ -336,7 +355,10 @@ async def fuel_full_tank_step(update: Update, context: ContextTypes.DEFAULT_TYPE
 
     is_fill_to_full = _parse_yes_no(update.message.text)
     if is_fill_to_full is None:
-        await update.message.reply_text(
+        await prompt(
+            update,
+            context,
+            lang,
             get_text("fuel_ask_full_tank", lang),
             reply_markup=_fuel_boolean_keyboard(
                 lang,
@@ -347,7 +369,10 @@ async def fuel_full_tank_step(update: Update, context: ContextTypes.DEFAULT_TYPE
         return FULL_TANK
 
     context.user_data["fuel_is_fill_to_full"] = is_fill_to_full
-    await update.message.reply_text(
+    await prompt(
+        update,
+        context,
+        lang,
         get_text("fuel_ask_missed", lang),
         reply_markup=_fuel_boolean_keyboard(
             lang,
@@ -368,13 +393,17 @@ async def fuel_full_tank_callback(update: Update, context: ContextTypes.DEFAULT_
     lang = await config_store.get_language(user_id)
 
     context.user_data["fuel_is_fill_to_full"] = query.data == FUEL_FULL_TANK_YES_CALLBACK
-    await query.edit_message_text(
+    await prompt(
+        update,
+        context,
+        lang,
         get_text("fuel_ask_missed", lang),
         reply_markup=_fuel_boolean_keyboard(
             lang,
             FUEL_MISSED_YES_CALLBACK,
             FUEL_MISSED_NO_CALLBACK,
         ),
+        edit=True,
     )
     return MISSED_FUEL_UP
 
@@ -424,7 +453,10 @@ async def fuel_missed_fuel_up_step(update: Update, context: ContextTypes.DEFAULT
 
     missed_fuel_up = _parse_yes_no(update.message.text)
     if missed_fuel_up is None:
-        await update.message.reply_text(
+        await prompt(
+            update,
+            context,
+            lang,
             get_text("fuel_ask_missed", lang),
             reply_markup=_fuel_boolean_keyboard(
                 lang,
@@ -487,32 +519,36 @@ def get_fuel_conversation_handler(
     """Build and return the ConversationHandler for /fuel."""
     return ConversationHandler(
         entry_points=[CommandHandler("fuel", fuel_command, filters=auth_filter)],
-        states={
-            DATE: [
-                CallbackQueryHandler(
-                    fuel_today_date_step,
-                    pattern=f"^{FUEL_DATE_TODAY_CALLBACK}$",
-                ),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_date_step),
-            ],
-            ODOMETER: [MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_odometer_step)],
-            LITERS: [MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_liters_step)],
-            COST: [MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_cost_step)],
-            FULL_TANK: [
-                CallbackQueryHandler(
-                    fuel_full_tank_callback,
-                    pattern=(f"^({FUEL_FULL_TANK_YES_CALLBACK}|{FUEL_FULL_TANK_NO_CALLBACK})$"),
-                ),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_full_tank_step),
-            ],
-            MISSED_FUEL_UP: [
-                CallbackQueryHandler(
-                    fuel_missed_fuel_up_callback,
-                    pattern=f"^({FUEL_MISSED_YES_CALLBACK}|{FUEL_MISSED_NO_CALLBACK})$",
-                ),
-                MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_missed_fuel_up_step),
-            ],
-        },
+        states=fuel_states(),
         fallbacks=[CommandHandler("cancel", cancel_command)],
         allow_reentry=True,
     )
+
+
+def fuel_states() -> dict[int, list[BaseHandler]]:
+    return {
+        DATE: [
+            CallbackQueryHandler(
+                fuel_today_date_step,
+                pattern=f"^{FUEL_DATE_TODAY_CALLBACK}$",
+            ),
+            MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_date_step),
+        ],
+        ODOMETER: [MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_odometer_step)],
+        LITERS: [MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_liters_step)],
+        COST: [MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_cost_step)],
+        FULL_TANK: [
+            CallbackQueryHandler(
+                fuel_full_tank_callback,
+                pattern=(f"^({FUEL_FULL_TANK_YES_CALLBACK}|{FUEL_FULL_TANK_NO_CALLBACK})$"),
+            ),
+            MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_full_tank_step),
+        ],
+        MISSED_FUEL_UP: [
+            CallbackQueryHandler(
+                fuel_missed_fuel_up_callback,
+                pattern=f"^({FUEL_MISSED_YES_CALLBACK}|{FUEL_MISSED_NO_CALLBACK})$",
+            ),
+            MessageHandler(filters.TEXT & ~filters.COMMAND, fuel_missed_fuel_up_step),
+        ],
+    }
