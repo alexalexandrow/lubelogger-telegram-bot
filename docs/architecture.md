@@ -73,9 +73,11 @@ image. Do not reset the revision to bypass the check.
 ### Rollback boundary
 
 The release job runs the [rollback probe](../.github/scripts/rollback_probe.py)
-with the pinned v1.1.14 AMD64 image and the scanned release candidate.
-Four isolated containers share one temporary directory. They create a legacy
-database, upgrade it, change preferences and enqueue a record with the old
+twice on AMD64. One run starts with the pinned v1.1.14 image. The other
+starts with the preceding release on the first-parent history, resolved by
+commit and digest. Each run uses its own temporary directory and four isolated
+containers. They seed a database, upgrade it with the scanned candidate,
+change preferences and enqueue a record with the old
 image, then reopen it with the candidate. Each step checks SQLite integrity,
 schema revision, payloads, delivery states and retry counts.
 

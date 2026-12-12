@@ -44,6 +44,11 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
 | Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.11) |
 
+The Compose templates pin a version for predictable upgrades. Keep your
+existing dataset and settings when updating. Stop the bot and back up the
+entire data directory first. TrueNAS and HexOS installations currently use
+the Custom App template.
+
 ## Quick start
 
 1. Download and extract **Source code** from [v1.2.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.11).
@@ -274,4 +279,5 @@ Push the matching Git tag (for example, `v1.2.11`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml)
 checks the tag, runs tests and scans, publishes both Docker architectures and
 creates the GitHub Release. To retry, run the workflow manually on the same tag.
-Published releases are skipped.
+Published releases are skipped. See [release recovery](docs/release-recovery.md)
+for digest verification, partial uploads and older release retries.

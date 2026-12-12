@@ -1,0 +1,62 @@
+# Recovering an interrupted release
+
+Use this procedure for the [release workflow](../.github/workflows/release.yml)
+from v1.2.11 onward. Earlier tags run the workflow stored in their own commit.
+These checks apply to this repository's publisher. They cannot prevent a
+separate registry writer from changing tags.
+
+## Inspect before retrying
+
+1. Open the failed run. Record the tag, commit SHA, failed step and any
+   published digests. Check that the tag still points to the intended commit.
+
+2. Run the following read-only checks from a checkout with the release tags
+   and Python 3.11 or later. Replace the example tag as needed.
+
+   ```bash
+   tag=v1.2.11
+   repo=alexalexandrow/lubelogger-telegram-bot
+   sha=$(git rev-parse "$tag^{commit}")
+   python3 -m scripts.registry "$repo" "$tag" "$sha"
+   gh release view "$tag" -R "$repo" --json isDraft,author,assets
+   ```
+
+3. Compare the output to the run. The registry command reads the public GHCR
+   package. It returns an AMD64 and ARM64 digest pair for a matching image,
+   or `{}` when the registry confirms the manifest is absent. Resolve lookup
+   errors before proceeding. Check the Releases page for drafts if the
+   GitHub command fails.
+
+## Choose the recovery path
+
+| Observed state | Action |
+| --- | --- |
+| Version tag absent and no GitHub release | Retry the same Git tag. A new build may produce different digests before the first index is published. |
+| Version tag matches and release is missing | Retry to rescan both original digests, run the NAS probes and export the same images. |
+| Only one moving alias advanced | Retry to finish promotion. Each alias is compared independently using numeric version order. |
+| Draft owned by `github-actions[bot]` | Retry to replace generated assets and verify downloads before publication. |
+| Unexpected draft owner, conflicting revision, incomplete index or digest mismatch | Stop and investigate. Keep the existing tags and draft intact. Publish corrections under a new patch version. |
+| GitHub release already public | Publication is skipped. Verify the downloaded files manually if the final check was interrupted. |
+
+## Run and verify
+
+Select **Run workflow** on the original release tag, or use the following
+command with the variables above. Run one release at a time.
+
+```bash
+gh workflow run release.yml -R "$repo" --ref "$tag"
+```
+
+After the run succeeds, check the published assets in a fresh directory.
+
+```bash
+dest=$(mktemp -d)
+gh release download "$tag" -R "$repo" --dir "$dest"
+(cd "$dest" && sha256sum --strict -c SHA256SUMS)
+python3 -m scripts.registry "$repo" "$tag" "$sha"
+```
+
+Compare the two platform digests with the original published pair. The archive
+checksums cover the downloaded files. The registry digests identify the image
+manifests. A newer release may already own `latest`, the major tag or GitHub
+Latest. Leave those pointers in place.

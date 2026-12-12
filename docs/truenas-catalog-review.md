@@ -9,7 +9,7 @@ This review compares the original v1.1.7 proposal with bot v1.1.14 and
 [truenas/apps at ca83c6a](https://github.com/truenas/apps/tree/ca83c6a5a95b0825d1431d02cde121bfaedeb645).
 No catalog entry, external issue or pull request has been submitted.
 
-## Release checks through v1.2.7
+## Release checks through v1.2.11
 
 The [AMD64 release check](../.github/scripts/test-truenas.sh) exercises
 568:568 and 10001:10001 on both a bind mount and a fresh Docker volume.
@@ -33,7 +33,7 @@ for the CI commands.
 | Build a dedicated CI command that refreshes the normal poll marker | Change. Simulated polling would make the operational health signal misleading. Use a separate diagnostic check only in the CI render. |
 | Assume UID 568 will work | Confirmed for a fresh writable volume in the AMD64 test below. Existing host paths need a separate permission check. |
 | Rely on additive columns for rollback | Insufficient. An old preferences writer reset an unknown column during a local rollback test. |
-| Require three-component published tags | Adopt for future stable releases. Preserve old tags and test fixtures. The existing parser also accepts a fourth component. |
+| Require three-component published tags | Enforced since v1.2.8. The changelog reader retains the three historical four-part versions. |
 | Mirror a full catalog checkout and block releases against upstream HEAD | Use a reviewed, pinned catalog revision for reproducible checks. Test current upstream separately to detect drift. |
 | Prepare assets and request inclusion after development | Discuss fit first. The existing PNG is 1254 × 1254. Supply a resized copy if requested and use synthetic data for screenshots. |
 
@@ -42,7 +42,7 @@ for the CI commands.
 - Rendered the proposed Jinja template with its sample YAML values and TrueNAS
   library 2.3.23 using both values of `ci`. Both outputs passed
   `docker compose config --quiet`. The CI render selected `bot.selfcheck`,
-  which is absent from the released image. The normal render selected `bot.main`.
+  which was absent from v1.1.14 and shipped in v1.2.4. The normal render selected `bot.main`.
   This exercise did not validate metadata, the questions schema or a live deployment.
 - Ran the published v1.1.14 Linux AMD64 image twice in rootless Podman with
   networking disabled, UID/GID 568, a read-only root, no capabilities, writable
@@ -137,14 +137,14 @@ alone cannot deliver new questions or migrate saved values. Changes to forms
 need a catalog PR. The [catalog publishing workflow](https://github.com/truenas/apps/blob/master/.github/workflows/update_catalog.yaml)
 runs after validation. Users still need to apply an available update.
 
-The [release workflow](../.github/workflows/release.yml) skips a published
-GitHub release, but a failure after registry publication can leave a tag
-without a final release. On retry, resolve the registry manifest first.
-If both architectures match the tagged commit, rescan their exact digests
-and resume archiving. Stop on mismatches or lookup errors. Only build when
-absence is confirmed. Never move `latest` or `v1` backwards on an old retry.
+The [release workflow](../.github/workflows/release.yml) now checks the
+version index, platform digests and revision before reusing published images.
+It serializes publication, preserves newer aliases and skips public releases.
+See [release recovery](release-recovery.md) for retry procedures. The
+[upgrade tests](architecture.md#rollback-boundary) cover both v1.1.14 and
+the preceding release.
 
-Before assigning public tags, run pinned catalog tests against the candidate
+**Remaining catalog work.** Before assigning public tags, run pinned catalog tests against the candidate
 digest in a separate job without publishing credentials. Keep a scheduled
 compatibility check against newer catalog revisions. After acceptance, use
 the upstream definition as the source of truth and retain only test fixtures
