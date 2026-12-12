@@ -19,11 +19,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
           version: "0.13.12"
           python-version: ${{ matrix.python }}
       - run: uv sync --locked
+      - name: Check for dependency downgrades
+        if: matrix.python == '3.15'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/* || -z "$BASE" || "$BASE" == 0000000000000000000000000000000000000000 ]]; then
+            BASE=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)
+          fi
+          git show "$BASE:uv.lock" > "$RUNNER_TEMP/base.lock"
+          uv run --locked python scripts/check_lock.py "$RUNNER_TEMP/base.lock"
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: uv run --locked pytest --cov=bot --cov-report=term-missing

@@ -10,7 +10,12 @@ updates:
     open-pull-requests-limit: 3
     labels: [dependencies]
     groups:
-      uv-minor-patch:
+      uv-development:
+        patterns: ["pytest*", "hypothesis", "ruff", "packaging"]
+        update-types: [minor, patch]
+      uv-runtime:
+        patterns: ["*"]
+        exclude-patterns: ["pytest*", "hypothesis", "ruff", "packaging"]
         update-types: [minor, patch]
   - package-ecosystem: "github-actions"
     directory: "/"

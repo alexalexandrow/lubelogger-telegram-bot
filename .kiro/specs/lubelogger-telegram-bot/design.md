@@ -75,13 +75,14 @@ Data flows unidirectionally from presentation → service → data, with the exc
 ```python
 from pydantic_settings import BaseSettings
 
+
 class BotConfig(BaseSettings):
     telegram_bot_token: str
-    lubelogger_url: str           # e.g. "http://lubelogger:8080"
+    lubelogger_url: str  # e.g. "http://lubelogger:8080"
     lubelogger_api_key: str
-    allowed_user_ids: list[int]   # comma-separated in env var
+    allowed_user_ids: list[int]  # comma-separated in env var
     queue_retry_interval: int = 300  # seconds (5 min)
-    http_timeout: int = 10          # seconds
+    http_timeout: int = 10  # seconds
     max_retry_attempts: int = 3
     db_path: str = "/data/bot.db"
 
@@ -123,8 +124,12 @@ class LubeLoggerClient:
     def __init__(self, base_url: str, api_key: str, timeout: int = 10) -> None: ...
 
     async def add_gas_record(self, vehicle_id: int, record: GasRecordPayload) -> ApiResponse: ...
-    async def add_service_record(self, vehicle_id: int, record: ServiceRecordPayload) -> ApiResponse: ...
-    async def add_odometer_record(self, vehicle_id: int, record: OdometerRecordPayload) -> ApiResponse: ...
+    async def add_service_record(
+        self, vehicle_id: int, record: ServiceRecordPayload
+    ) -> ApiResponse: ...
+    async def add_odometer_record(
+        self, vehicle_id: int, record: OdometerRecordPayload
+    ) -> ApiResponse: ...
     async def get_vehicles(self) -> list[Vehicle]: ...
     async def get_latest_odometer(self, vehicle_id: int) -> OdometerRecord | None: ...
     async def get_latest_gas_record(self, vehicle_id: int) -> GasRecord | None: ...
@@ -139,7 +144,9 @@ All methods raise `LubeLoggerUnreachableError` on connection/timeout failure, or
 class QueueService:
     def __init__(self, db_path: str) -> None: ...
 
-    async def enqueue(self, user_id: int, vehicle_id: int, record_type: str, payload: str) -> int: ...
+    async def enqueue(
+        self, user_id: int, vehicle_id: int, record_type: str, payload: str
+    ) -> int: ...
     async def get_pending(self) -> list[QueueItem]: ...
     async def mark_sent(self, item_id: int) -> None: ...
     async def mark_failed(self, item_id: int) -> None: ...
@@ -219,6 +226,7 @@ from pathlib import Path
 _LOCALES_DIR = Path(__file__).parent / "locales"
 _cache: dict[str, dict[str, str]] = {}
 
+
 def _load(lang: str) -> dict[str, str]:
     if lang not in _cache:
         path = _LOCALES_DIR / f"{lang}.json"
@@ -227,6 +235,7 @@ def _load(lang: str) -> dict[str, str]:
         else:
             _cache[lang] = _load("en")
     return _cache[lang]
+
 
 def get_text(key: str, lang: str = "en", **kwargs: Any) -> str:
     """Get localized message with fallback to English. Supports {placeholder} formatting."""
@@ -253,12 +262,14 @@ class FuelInput:
     is_fill_to_full: bool = True
     missed_fuel_up: bool = False
 
+
 @dataclass
 class ServiceInput:
     odometer: str
     description: str
     cost: str
     date: str | None = None
+
 
 @dataclass
 class OdometerInput:
@@ -273,6 +284,7 @@ These validate user input and produce typed, constrained values:
 ```python
 class GasRecordModel(BaseModel):
     """Validates fuel record input."""
+
     model_config = ConfigDict(strict=False)
 
     date: str = Field(default_factory=lambda: date.today().isoformat())
@@ -282,8 +294,10 @@ class GasRecordModel(BaseModel):
     is_fill_to_full: bool = True
     missed_fuel_up: bool = False
 
+
 class ServiceRecordModel(BaseModel):
     """Validates service record input."""
+
     model_config = ConfigDict(strict=False)
 
     date: str = Field(default_factory=lambda: date.today().isoformat())
@@ -298,8 +312,10 @@ class ServiceRecordModel(BaseModel):
             raise ValueError("Description cannot be empty or whitespace-only")
         return v.strip()
 
+
 class OdometerRecordModel(BaseModel):
     """Validates odometer record input."""
+
     model_config = ConfigDict(strict=False)
 
     date: str = Field(default_factory=lambda: date.today().isoformat())
@@ -313,12 +329,13 @@ These serialize validated data into the exact format LubeLogger expects:
 ```python
 class GasRecordPayload(BaseModel):
     """Matches LubeLogger GasRecordExportModel — all fields as strings."""
+
     date: str
     odometer: str
     fuelConsumed: str
     cost: str
-    isFillToFull: str   # "true" / "false"
-    missedFuelUp: str   # "true" / "false"
+    isFillToFull: str  # "true" / "false"
+    missedFuelUp: str  # "true" / "false"
     notes: str = ""
     tags: str = ""
 
@@ -333,8 +350,10 @@ class GasRecordPayload(BaseModel):
             missedFuelUp=str(record.missed_fuel_up).lower(),
         )
 
+
 class ServiceRecordPayload(BaseModel):
     """Matches LubeLogger GenericRecordExportModel — all fields as strings."""
+
     date: str
     odometer: str
     description: str
@@ -351,8 +370,10 @@ class ServiceRecordPayload(BaseModel):
             cost=str(record.cost),
         )
 
+
 class OdometerRecordPayload(BaseModel):
     """Matches LubeLogger OdometerRecordExportModel — all fields as strings."""
+
     date: str
     odometer: str
     notes: str = ""
@@ -374,6 +395,7 @@ class ApiResponse(BaseModel):
     message: str
     data: dict[str, Any] | None = None
 
+
 class Vehicle(BaseModel):
     id: int
     year: int | None = None
@@ -393,18 +415,21 @@ class Vehicle(BaseModel):
 ```python
 class QueueItem(BaseModel):
     """Represents a queued record in SQLite."""
+
     id: int
     user_id: int
     vehicle_id: int
-    record_type: str   # "gas" | "service" | "odometer"
-    payload: str       # JSON-serialized *Payload model
-    status: str        # "pending" | "sent" | "failed"
+    record_type: str  # "gas" | "service" | "odometer"
+    payload: str  # JSON-serialized *Payload model
+    status: str  # "pending" | "sent" | "failed"
     retry_count: int = 0
     created_at: str
     updated_at: str
 
+
 class UserConfig(BaseModel):
     """Represents user preferences in SQLite."""
+
     user_id: int
     active_vehicle_id: int | None = None
     language: str = "en"
@@ -620,24 +645,33 @@ sequenceDiagram
 ```python
 class BotError(Exception):
     """Base exception for all bot errors."""
+
     pass
+
 
 class ConfigurationError(BotError):
     """Raised when required configuration is missing or invalid."""
+
     pass
+
 
 class ParseError(BotError):
     """Raised when command arguments cannot be parsed."""
+
     def __init__(self, command: str, hint: str) -> None:
         self.command = command
         self.hint = hint
 
+
 class LubeLoggerUnreachableError(BotError):
     """Raised when LubeLogger cannot be reached (timeout or connection error)."""
+
     pass
+
 
 class LubeLoggerApiError(BotError):
     """Raised when LubeLogger returns a non-success response."""
+
     def __init__(self, status_code: int, message: str) -> None:
         self.status_code = status_code
         self.message = message

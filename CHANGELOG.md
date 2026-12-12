@@ -2,11 +2,28 @@
 
 This log covers the independent releases of LubeLogger Telegram Bot.
 It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-and [Semantic Versioning](https://semver.org/).
+and normally uses [Semantic Versioning](https://semver.org/).
 Major releases may break compatibility, minor releases add compatible features,
 and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
+
+## [1.1.6.1] - 2026-12-12
+
+### Fixed
+
+- Prevented the Telegram library downgrade proposed in #3 by requiring
+  python-telegram-bot 22.8 or newer and keeping HTTPX on 0.28.x.
+- CI compares locked registry versions with the base commit or previous release.
+
+### Changed
+
+- Updated pydantic-settings, pytest, pytest-asyncio, Hypothesis and Ruff.
+- Updated actions/checkout and setup-uv from #1 and #2. Dependabot now groups
+  development tools separately from runtime packages.
+- This one-off maintenance release uses a fourth version component before 1.1.7.
+
+[Compare with 1.1.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6...v1.1.6.1)
 
 ## [1.1.6] - 2026-12-12
 
@@ -102,7 +119,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.1...main
+[1.1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.1
 [1.1.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6
 [1.1.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.5
 [1.1.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.4
