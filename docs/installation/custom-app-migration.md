@@ -23,10 +23,11 @@ with the standard `/data/bot.db` location and the same LubeLogger server.
 
 From a Docker host with both directories available, replace the example
 paths with the original and the clone. The comparison image needs no secrets.
-Pull it before running the offline check.
+Use the unmodified TrueNAS YAML from the target release (v1.2.17 or newer)
+to select the matching comparison image.
 
 ```bash
-image=ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.2.17
+image=$(awk '$1 == "image:" {print $2}' docker-compose.truenas.yml)
 docker pull "$image"
 docker run --rm --network none --read-only --cap-drop ALL \
   --security-opt no-new-privileges --user 10001:10001 \

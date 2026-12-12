@@ -7,7 +7,7 @@ from bot.services.config_store import ConfigStore
 from bot.services.database import get_db, init_db
 from bot.services.queue_service import QueueService
 
-PATH = "/data/rollback-test.db"
+PATH = "/data/bot.db" if sys.argv[2:] == ["--app-db"] else "/data/rollback-test.db"
 PAYLOAD = '{"date":"2026-01-01","odometer":12345}'
 
 
@@ -24,6 +24,9 @@ async def probe(stage: str) -> None:
                 await queue.increment_retry(item)
             if retries == 0:
                 await queue.mark_sent(item)
+    elif stage == "verify":
+        assert await store.get_language(7) == "it"
+        assert await store.get_active_vehicle(7) == 42
     elif stage == "upgrade":
         assert await store.get_language(7) == "it"
         assert await store.get_active_vehicle(7) == 42

@@ -26,23 +26,16 @@ for file in "$work"/outputs/*.json; do
   echo "Validated ${file##*/}"
 done
 
-# Only the tag workflow starts a candidate, using disposable host storage.
+# Only the tag workflow starts a candidate, using disposable storage.
 if [[ -n ${CANDIDATE_DIGEST:-} ]]; then
   [[ $CANDIDATE_DIGEST =~ ^sha256:[a-f0-9]{64}$ ]]
   image="ghcr.io/$GITHUB_REPOSITORY@$CANDIDATE_DIGEST"
   docker pull --platform linux/amd64 "$image"
   docker image inspect "$image" | jq -e --arg sha "$GITHUB_SHA" \
     '.[0].Config.Labels["org.opencontainers.image.revision"] == $sha'
-  sudo install -d -o 10001 -g 10001 -m 0700 "$work/data"
-  jq --arg image "$image" --arg path "$work/data" '
-    .services["lubelogger-telegram-bot"] |= (.image = $image | .volumes[0].source = $path)
-  ' "$work/outputs/host-ci.json" > "$work/candidate.json"
-  compose=(docker compose --env-file /dev/null -p "catalog-$GITHUB_RUN_ID" -f "$work/candidate.json")
-  trap '"${compose[@]}" down || true; sudo rm -rf -- "$work"' EXIT
-  "${compose[@]}" up --pull never --wait --wait-timeout 90
-  "${compose[@]}" exec -T lubelogger-telegram-bot python -m bot.selfcheck --health
-  status=0
-  "${compose[@]}" exec -T lubelogger-telegram-bot python -m bot.health || status=$?
-  [[ $status == 1 ]]
-  echo "Candidate passed offline diagnostics without reporting production polling"
+  # v1.2.16 predates the migration command and represents the old Custom App.
+  previous=ghcr.io/alexalexandrow/lubelogger-telegram-bot@sha256:d83d8c93343cf58ecf8ae0ad9a0fa9c4b4256a1529819318754734dd6e8fd281
+  docker pull --platform linux/amd64 "$previous"
+  docker pull --platform linux/amd64 "$(jq -er '.services.permissions.image' "$work/outputs/api-ci.json")"
+  bash .github/scripts/test-platform.sh "$work/outputs" "$image" "$previous"
 fi

@@ -18,7 +18,7 @@ See the [catalog media](media/README.md) for the icon and sample conversations.
 | --- | --- |
 | [app.yaml](ix-dev/community/lubelogger-telegram-bot/app.yaml) | Application version, library hash, identity and catalog metadata |
 | [item.yaml](ix-dev/community/lubelogger-telegram-bot/item.yaml) | Listing generated from the application metadata |
-| [ix_values.yaml](ix-dev/community/lubelogger-telegram-bot/ix_values.yaml) | Pinned bot v1.2.11 and permissions helper images |
+| [ix_values.yaml](ix-dev/community/lubelogger-telegram-bot/ix_values.yaml) | Pinned bot v1.2.17 and permissions helper images |
 | [questions.yaml](ix-dev/community/lubelogger-telegram-bot/questions.yaml) | Settings form, private fields, authentication choices and storage |
 | [Compose template](ix-dev/community/lubelogger-telegram-bot/templates/docker-compose.yaml) | TrueNAS rendering rules for production and offline tests |
 
@@ -66,3 +66,6 @@ candidate using the rendered offline host path case. It requires a healthy
 diagnostic and a failing Telegram polling check. The production variants
 are validated without starting a poller. Real ixVolume provisioning, host
 ACLs and a live Telegram exchange remain on the [NAS checklist](../ROADMAP.md#v200--ready-for-integration-and-submission).
+
+See the [TrueNAS lab record](../docs/platform-regression.md) for the offline
+Host Path and ixVolume results and the remaining field checks.

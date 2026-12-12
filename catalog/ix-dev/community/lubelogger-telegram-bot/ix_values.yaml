@@ -1,7 +1,7 @@
 images:
   image:
     repository: ghcr.io/alexalexandrow/lubelogger-telegram-bot
-    tag: "v1.2.11@sha256:55bf74e7fbdb97f5637132dfd62951b2d662cc079cd55c53622fe390e10788ae"
+    tag: "v1.2.17@sha256:85b1b0376d5658aba694273359c96c6b7dcd4a660112e48983f36cdb6e89e343"
   container_utils_image:
     repository: ghcr.io/truenas/containers/container-utils
     tag: "1.1.2@sha256:6ddfdc314af9d18cfacb836ad266ef0ed91fecaa3686b20be72e464972860c08"
