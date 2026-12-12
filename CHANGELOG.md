@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.8] - 2026-12-12
+
+### Changed
+
+- Require canonical vMAJOR.MINOR.PATCH tags for publication. Preserve access to changelog entries for the three historical four-part releases.
+
+[Compare with 1.2.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.7...v1.2.8)
+
 ## [1.2.7] - 2026-12-12
 
 ### Added
@@ -307,7 +315,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.7...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.8...main
+[1.2.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.8
 [1.2.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7
 [1.2.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.6
 [1.2.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.5

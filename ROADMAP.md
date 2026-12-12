@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.2.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7).**
+**Released through [v1.2.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.8).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -41,7 +41,10 @@ See the [integration review](docs/truenas-catalog-review.md) for the test plan.
 | [1.2.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.5) · shipped | UID/GID compatibility | Verify persistence under 568 and 10001. |
 | [1.2.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.6) · shipped | Separate health checks | Reject missing or stale markers and isolate diagnostics from polling. |
 | [1.2.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7) · shipped | Storage checks | Exercise bind mounts, named volumes and read-only datasets. |
-| 1.2.8–1.2.11 | Three-part stable tags, immutable images, retry and upgrade tests | Resume an interrupted release using the original digests without moving newer tags backwards. |
+| [1.2.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.8) · shipped | Stable release tags | Enforce three canonical numeric components and preserve historical notes. |
+| 1.2.9 | Immutable version tags | Verify existing platform digests and revision before reusing a published image. |
+| 1.2.10 | Publication recovery | Resume a partial publication without moving newer aliases backwards. |
+| 1.2.11 | Upgrade and retry tests | Rehearse interrupted publication and upgrade from the previous stable release. |
 | 1.2.12–1.2.15 | Catalog metadata, settings form, Compose template and test suite | Render and test production and CI configurations with synthetic credentials. |
 | 1.2.16–1.2.18 | Assets, Custom App migration and platform regression tests | Verify migration and rollback on a disposable NAS. Prepare screenshots without private data. |
 
