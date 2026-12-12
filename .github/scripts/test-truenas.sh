@@ -16,7 +16,7 @@ docker pull --platform linux/amd64 "$1"
 docker tag "$1" "$image"
 docker image inspect "$image" | jq -e '.[0].Config.Healthcheck.Test == ["CMD","python","-m","bot.health"]'
 for mode in write read; do
-  "${compose[@]}" run --rm --no-deps --pull never -T telegram-bot python - "$mode" < .github/scripts/nas_probe.py
+  "${compose[@]}" run --rm --no-deps --pull never -T telegram-bot python - "$mode" 10001 < .github/scripts/nas_probe.py
 done
 
 # Keep the old image offline and isolated from real credentials and datasets.
@@ -30,8 +30,21 @@ for stage in seed upgrade rollback restore; do
     -v "$work/data:/data" "$ref" python - "$stage" < .github/scripts/rollback_probe.py
 done
 
-docker run --rm --network none --read-only --cap-drop ALL \
-  --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
-  -e TELEGRAM_BOT_TOKEN=test-token -e ALLOWED_USER_IDS=123456789 \
-  -e LUBELOGGER_URL=http://example.invalid -v "$work/data:/data" \
-  "$image" python -m bot.selfcheck --once
+offline=(--network none --read-only --cap-drop ALL --security-opt no-new-privileges
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m
+  -e TELEGRAM_BOT_TOKEN=test-token -e ALLOWED_USER_IDS=123456789
+  -e LUBELOGGER_URL=http://example.invalid)
+
+check_identity() {
+  local account=$1 mount=$2 mode
+  local options=("${offline[@]}" --user "$account:$account" --mount "$mount")
+  docker run --rm "${options[@]}" "$image" python -m bot.selfcheck --once
+  for mode in write read; do
+    docker run --rm -i "${options[@]}" "$image" python - "$mode" "$account" < .github/scripts/nas_probe.py
+  done
+}
+
+for account in 568 10001; do
+  sudo install -d -o "$account" -g "$account" -m 0700 "$work/$account"
+  check_identity "$account" "type=bind,src=$work/$account,dst=/data"
+done

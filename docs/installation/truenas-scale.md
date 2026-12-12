@@ -34,6 +34,18 @@ before proceeding. The bot uses an existing LubeLogger server.
    `bot.db-shm`, when present, are writable. SQLite must also be able to
    create and remove files in the directory. See [TrueNAS ACL configuration](https://www.truenas.com/docs/scale/datasets/permissions/configuringacls/).
 
+### Choosing the container identity
+
+The Custom App template defaults to `user: "10001:10001"`. For a dedicated
+dataset provisioned for the TrueNAS apps identity, you can instead set
+`user: "568:568"` and grant that identity the permissions above. Both pairs
+are tested with a read-only container root and writable `/tmp` and `/data`.
+Mount the dataset explicitly. The image directory alone belongs to 10001.
+
+Keep the current identity on upgrades. To change it, stop the bot, back up
+the dataset and verify directory and SQLite file access for the new identity
+before switching. The bot never changes ownership or repairs ACLs.
+
 ## Deploy the bot
 
 1. Set the following values in the private YAML copy. Keep strings quoted.
@@ -81,7 +93,7 @@ verify the same vehicle is still selected, even if it has no readings.
 | Symptom | First check |
 | --- | --- |
 | Missing bind source | Create the directory and match its exact host path. Compose will not create it. |
-| SQLite is read-only | Check identity 10001, directory access and existing database files. |
+| SQLite is read-only | Check the configured UID/GID, directory access and existing database files. |
 | Bot silent or polling conflict | Confirm the token, user allowlist and that only one instance is running. |
 | Healthy container but no records | Check the URL, DNS, TLS trust and API permissions with `/status`. |
 | Empty preferences after upgrade | Stop before adding records and check the old dataset path and `DB_PATH`. |

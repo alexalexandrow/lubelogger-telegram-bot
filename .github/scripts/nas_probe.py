@@ -20,7 +20,8 @@ def check_health(expected: int) -> None:
 
 
 async def probe() -> None:
-    assert os.getuid() == os.getgid() == 10001
+    account = int(sys.argv[2])
+    assert os.getuid() == os.getgid() == account
     config = BotConfig()
     assert config.allowed_user_ids == [123456789]
     assert config.db_path == "/data/bot.db"
@@ -30,6 +31,8 @@ async def probe() -> None:
         await store.set_active_vehicle(123456789, 42)
     else:
         assert await store.get_active_vehicle(123456789) == 42
+    info = os.stat(config.db_path)
+    assert info.st_uid == info.st_gid == account
     check_health(1)
     with patch.object(ExtBot, "get_updates", new=AsyncMock(return_value=())):
         await PollingBot("123456:test").get_updates()
@@ -37,6 +40,7 @@ async def probe() -> None:
     stale = time.time() - 120
     os.utime(HEARTBEAT, (stale, stale))
     check_health(1)
+    print(f"NAS {sys.argv[1]} passed for {account}:{account}")
 
 
 asyncio.run(probe())
