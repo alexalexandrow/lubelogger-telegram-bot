@@ -8,6 +8,16 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-12
+
+### Added
+
+- Configured weekly Dependabot checks for uv, GitHub Actions and Docker
+  on Mondays at 06:00 Europe/Riga. Minor and patch updates are grouped by
+  ecosystem. Major updates are reviewed separately. No automatic merging.
+
+[Compare with 1.1.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.3...v1.1.4)
+
 ## [1.1.3] - 2026-12-11
 
 ### Added
@@ -71,7 +81,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.3...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.4...main
+[1.1.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.4
 [1.1.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.3
 [1.1.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.2
 [1.1.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.1
