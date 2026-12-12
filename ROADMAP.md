@@ -31,7 +31,6 @@ remains the supported NAS installation path.
 
 Before submission, verify the graphical installation flow, NFSv4 ACLs and
 a live Telegram exchange with the release candidate. Track HexOS separately.
-The Telegram interface follows the platform work.
 
 | IDs | Work | Acceptance check |
 | --- | --- | --- |
@@ -57,6 +56,7 @@ The Telegram interface follows the platform work.
 
 ## v1.3.x · Telegram interface
 
+**Block A complete.** Next up is the active vehicle card in block B.
 Localization remains planned for [v2.5](#v25x--localization).
 
 ### A · Commands and navigation

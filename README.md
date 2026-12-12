@@ -73,11 +73,27 @@ before testing on a separate dataset.
 3. Run `docker compose up -d`. Open a private chat with your bot, send `/start`,
    choose a vehicle and check `/status`.
 
+## Private chat menu
+
+Send `/start` to choose a vehicle, check recent records, inspect connectivity
+and queued entries, switch languages or open help. **Back** reopens the
+selector after a choice. **Main menu** returns to the start screen.
+
+Send `/fuel`, `/service` or `/odo` without arguments for guided entry.
+Only one draft is active. Starting another command from the list, returning
+to the menu or choosing **Cancel** discards unfinished input. Saved and
+queued records are unaffected. Use the latest prompt for fuel answers.
+
+At startup the bot registers the same commands used by `/help`. Telegram
+uses its client language for the command list (Italian or English fallback).
+`/lang` controls the bot's replies and buttons separately. If registration
+fails, typed commands remain available.
+
 ## Commands Reference
 
 | Command | Description |
 |---------|-------------|
-| `/start` | Welcome message, prompts vehicle selection |
+| `/start` | Open the main menu in private chats |
 | `/help` | Show available commands and usage |
 | `/vehicle` | Select active vehicle via inline keyboard |
 | `/fuel <odo> <quantity> <cost> [options]` | Log a fuel fill-up; optional `--date YYYY-MM-DD` and `--missed` |
