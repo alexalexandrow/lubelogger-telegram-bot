@@ -1,0 +1,218 @@
+groups:
+  - name: Bot Configuration
+    description: Connect Telegram to your LubeLogger server
+  - name: User and Group Configuration
+    description: Set the numeric identity used for bot data
+  - name: Storage Configuration
+    description: Store SQLite preferences and the delivery queue
+  - name: Resources Configuration
+    description: Set container limits
+
+questions:
+  - variable: TZ
+    label: Timezone
+    group: Bot Configuration
+    description: Select the NAS timezone for local record dates.
+    schema:
+      type: string
+      default: Etc/UTC
+      required: true
+      $ref:
+        - definitions/timezone
+
+  - variable: bot
+    label: ""
+    group: Bot Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: token
+          label: Telegram Bot Token
+          description: Use a dedicated BotFather token. Stop any previous poller first.
+          schema:
+            type: string
+            required: true
+            private: true
+            default: ""
+        - variable: user_ids
+          label: Allowed Telegram User IDs
+          description: Enter positive numeric IDs separated by commas.
+          schema:
+            type: string
+            required: true
+            default: ""
+            valid_chars: '^[1-9][0-9]*( *, *[1-9][0-9]*)*$'
+            valid_chars_error: Enter one or more positive Telegram user IDs.
+        - variable: group_mode
+          label: Telegram Group Access
+          schema:
+            type: string
+            required: true
+            default: mention_only
+            enum:
+              - value: mention_only
+                description: Require commands addressed to this bot
+              - value: commands
+                description: Also accept commands without a mention
+              - value: disabled
+                description: Private chats only
+        - variable: chat_ids
+          label: Allowed Telegram Group IDs
+          description: Leave blank to allow authorized users in any group. Use negative IDs separated by commas to restrict groups.
+          schema:
+            type: string
+            default: ""
+            valid_chars: '^(-[1-9][0-9]*( *, *-[1-9][0-9]*)*)?$'
+            valid_chars_error: Use negative group IDs or leave blank.
+        - variable: url
+          label: LubeLogger Base URL
+          description: Use a reachable HTTP or HTTPS address without credentials.
+          schema:
+            type: string
+            required: true
+            default: ""
+            valid_chars: '^https?://[^/@?#\s]+(/[^?#\s]*)?$'
+            valid_chars_error: Enter the server URL starting with http:// or https://
+        - variable: auth
+          label: LubeLogger Authentication
+          schema:
+            type: string
+            required: true
+            default: api_key
+            enum:
+              - value: api_key
+                description: Editor API key
+              - value: basic
+                description: Basic authentication for older servers
+              - value: none
+                description: Private server with authentication disabled
+        - variable: api_key
+          label: LubeLogger API Key
+          schema:
+            type: string
+            show_if: [["auth", "=", "api_key"]]
+            required: true
+            private: true
+            default: ""
+        - variable: username
+          label: LubeLogger Username
+          schema:
+            type: string
+            show_if: [["auth", "=", "basic"]]
+            required: true
+            default: ""
+        - variable: password
+          label: LubeLogger Password
+          schema:
+            type: string
+            show_if: [["auth", "=", "basic"]]
+            required: true
+            private: true
+            default: ""
+        - variable: additional_envs
+          label: Additional Environment Variables
+          description: Optional display, timeout, retry and retention settings.
+          schema:
+            type: list
+            default: []
+            items:
+              - variable: env
+                label: Environment Variable
+                schema:
+                  type: dict
+                  attrs:
+                    - variable: name
+                      label: Name
+                      schema:
+                        type: string
+                        required: true
+                        enum:
+                          - {value: DISTANCE_UNIT, description: Distance label}
+                          - {value: VOLUME_UNIT, description: Volume label}
+                          - {value: CURRENCY_SYMBOL, description: Currency symbol}
+                          - {value: HTTP_TIMEOUT, description: HTTP timeout in seconds}
+                          - {value: QUEUE_RETRY_INTERVAL, description: Retry interval in seconds}
+                          - {value: MAX_RETRY_ATTEMPTS, description: Maximum retry attempts}
+                          - {value: SENT_RETENTION_DAYS, description: Sent record retention in days}
+                    - variable: value
+                      label: Value
+                      schema:
+                        type: string
+                        required: true
+
+  - variable: run_as
+    label: ""
+    group: User and Group Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: user
+          label: User ID
+          description: Retain 10001 when migrating a dataset owned by the Custom App.
+          schema: {type: int, min: 568, default: 568, required: true}
+        - variable: group
+          label: Group ID
+          schema: {type: int, min: 568, default: 568, required: true}
+
+  - variable: storage
+    label: ""
+    group: Storage Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: data
+          label: Bot Data
+          description: Use a dedicated writable directory for bot.db and its journals.
+          schema:
+            type: dict
+            attrs:
+              - variable: type
+                label: Storage Type
+                schema:
+                  type: string
+                  required: true
+                  default: ix_volume
+                  enum:
+                    - value: ix_volume
+                      description: Create an ixVolume
+                    - value: host_path
+                      description: Use an existing dataset
+              - variable: ix_volume_config
+                label: ixVolume Configuration
+                schema:
+                  type: dict
+                  show_if: [["type", "=", "ix_volume"]]
+                  $ref:
+                    - normalize/ix_volume
+                  attrs:
+                    - variable: dataset_name
+                      label: Dataset Name
+                      schema: {type: string, required: true, hidden: true, default: data}
+              - variable: host_path_config
+                label: Host Path Configuration
+                schema:
+                  type: dict
+                  show_if: [["type", "=", "host_path"]]
+                  attrs:
+                    - variable: path
+                      label: Host Path
+                      description: Grant directory and SQLite file access to the selected UID and GID before startup.
+                      schema: {type: hostpath, required: true}
+
+  - variable: resources
+    label: ""
+    group: Resources Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: limits
+          label: Limits
+          schema:
+            type: dict
+            attrs:
+              - variable: cpus
+                label: CPUs
+                schema: {type: int, min: 1, default: 1, required: true}
+              - variable: memory
+                label: Memory (in MB)
+                schema: {type: int, min: 128, default: 512, required: true}

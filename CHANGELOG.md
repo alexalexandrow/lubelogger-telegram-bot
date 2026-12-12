@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.13] - 2026-12-12
+
+### Added
+
+- Define private credentials and conditional authentication fields, Telegram access controls, numeric identity, storage and resource settings in the catalog draft. Limit extra variables to display, retention and retry options.
+
+[Compare with 1.2.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.12...v1.2.13)
+
 ## [1.2.12] - 2026-12-12
 
 ### Added
@@ -347,7 +355,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.12...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.13...main
+[1.2.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.13
 [1.2.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.12
 [1.2.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.11
 [1.2.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.10
