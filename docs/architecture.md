@@ -56,3 +56,16 @@ with the process stopped so SQLite sidecar files are included.
   credentials and mocked network calls in tests.
 - See [development commands](../README.md#contributing) and
   [the release process](../README.md#maintainer-releases).
+
+## SQLite upgrades
+
+Stop the old bot and back up the entire data directory before switching
+images. Starting with v1.2.0, startup records the schema revision in SQLite
+`PRAGMA user_version`. Revision 1 adopts the existing 1.1 tables without
+rewriting their rows. No manual SQL or new environment variable is needed.
+
+Startup obtains the SQLite write lock before reading the revision. All pending
+steps and revision changes share one transaction. Failure rolls back the
+transaction and prevents queue processing. If the revision is newer than the
+bot supports or expected tables are missing, check the selected dataset and
+image. Do not reset the revision to bypass the check.

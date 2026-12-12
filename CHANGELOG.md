@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-12
+
+### Upgrade
+
+Stop the old bot and back up the complete data directory. Startup now adopts
+the existing 1.1 SQLite schema as revision 1. Pending migrations run in a
+single transaction. Unsupported schema versions stop startup before delivery.
+
 ### Added
 
 - A project roadmap and a technical review of the proposed TrueNAS Community catalog integration.
@@ -19,6 +27,8 @@ and patches cover fixes, documentation and maintenance.
 
 - Added Docker Compose installation, update and rollback instructions,
   a troubleshooting guide and Telegram examples ready to copy.
+
+[Compare with 1.1.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.14...v1.2.0)
 
 ## [1.1.14] - 2026-12-12
 
@@ -237,7 +247,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.14...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.0...main
+[1.2.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.0
 [1.1.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.14
 [1.1.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.13
 [1.1.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12
