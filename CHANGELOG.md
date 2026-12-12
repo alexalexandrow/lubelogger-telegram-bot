@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.17] - 2026-12-12
+
+### Added
+
+- Guide migration on a stopped dataset clone and compare preferences, queue contents and retries on temporary SQLite copies. Support WAL recovery, reject unsupported schemas and keep record contents out of the report.
+
+[Compare with 1.2.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.16...v1.2.17)
+
 ## [1.2.16] - 2026-12-12
 
 ### Added
@@ -379,7 +387,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.16...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.17...main
+[1.2.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.17
 [1.2.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.16
 [1.2.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.15
 [1.2.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.14

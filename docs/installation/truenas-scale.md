@@ -97,3 +97,8 @@ verify the same vehicle is still selected, even if it has no readings.
 | Bot silent or polling conflict | Confirm the token, user allowlist and that only one instance is running. |
 | Healthy container but no records | Check the URL, DNS, TLS trust and API permissions with `/status`. |
 | Empty preferences after upgrade | Stop before adding records and check the old dataset path and `DB_PATH`. |
+
+## Future catalog migration
+
+Use the [Custom App migration guide](custom-app-migration.md) to rehearse
+a stopped-dataset clone, compare records offline and plan rollback.
