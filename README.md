@@ -49,7 +49,9 @@ existing dataset and settings when updating. Stop the bot and back up the
 entire data directory first. TrueNAS and HexOS installations currently use
 the Custom App template.
 The [TrueNAS catalog package](catalog/README.md) is in development and
-has not been submitted to the Community catalog.
+has not been submitted to the Community catalog. See the [offline NAS test results](docs/platform-regression.md)
+and [migration rehearsal guide](docs/installation/custom-app-migration.md)
+before testing on a separate dataset.
 
 ## Quick start
 

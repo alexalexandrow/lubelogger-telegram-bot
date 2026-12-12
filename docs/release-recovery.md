@@ -9,6 +9,8 @@ Since v1.2.15 the staging job builds or reuses the platform digests.
 A separate read-only job runs the [catalog checks](../catalog/README.md#reproduce-the-checks)
 on the AMD64 candidate before promotion. A failure there leaves public tags
 unchanged. Check the renderer logs and the offline health result before retrying.
+From v1.2.18, look for both storage recreation results and the final Custom
+App rollback result. See the [platform regression record](platform-regression.md).
 
 ## Inspect before retrying
 

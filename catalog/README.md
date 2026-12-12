@@ -62,10 +62,13 @@ production and CI modes, then rejects invalid credentials, IDs, storage,
 identity and environment overrides. All fixtures contain synthetic values.
 
 The [release workflow](../.github/workflows/release.yml) starts the AMD64
-candidate using the rendered offline host path case. It requires a healthy
-diagnostic and a failing Telegram polling check. The production variants
-are validated without starting a poller. Real ixVolume provisioning, host
-ACLs and a live Telegram exchange remain on the [NAS checklist](../ROADMAP.md#v200--ready-for-integration-and-submission).
+candidate with both rendered storage configurations in offline mode. It
+requires a healthy diagnostic and a failing Telegram polling check, recreates
+both containers and verifies the stored preferences and queue. A final
+comparison checks the stopped clone against the original before and after
+rollback. The production variants are validated without starting a poller.
 
-See the [TrueNAS lab record](../docs/platform-regression.md) for the offline
-Host Path and ixVolume results and the remaining field checks.
+See the [TrueNAS lab record](../docs/platform-regression.md) for middleware
+installation, actual ixVolume provisioning and the remaining field checks.
+See the [migration guide](../docs/installation/custom-app-migration.md)
+for dataset cloning and rollback.

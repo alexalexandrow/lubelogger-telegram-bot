@@ -9,7 +9,7 @@ This review compares the original v1.1.7 proposal with bot v1.1.14 and
 [truenas/apps at ca83c6a](https://github.com/truenas/apps/tree/ca83c6a5a95b0825d1431d02cde121bfaedeb645).
 No catalog entry, external issue or pull request has been submitted.
 
-## Release checks through v1.2.15
+## Release checks through v1.2.18
 
 The [staged package](../catalog/README.md) includes metadata, a settings form,
 the Compose template and synthetic test values. The package and a temporary
@@ -24,9 +24,12 @@ Only the disposable volume setup runs with ownership privileges. The bot
 runs without capabilities. Polling is mocked and the diagnostic heartbeat
 cannot satisfy the production health command.
 
-A Docker volume tests persistence independently of the host path. TrueNAS
-`ixVolume` provisioning, inherited ACLs and the platform permissions helper
-still need verification on a test NAS. See the [installation guide](installation/truenas-scale.md)
+The [v1.2.18 release checks](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49021049207)
+also cover recreation and rollback on populated datasets.
+In the [TrueNAS lab](platform-regression.md), middleware provisioned an
+ixVolume for a fresh installation and mounted a stopped ZFS clone during
+migration. The permissions helper ran for the ixVolume. NFSv4 ACL inheritance,
+the graphical flow and live Telegram delivery still need field verification. See the [installation guide](installation/truenas-scale.md)
 for existing datasets and [offline diagnostics](configuration.md#offline-diagnostics)
 for the CI commands.
 

@@ -1,6 +1,6 @@
 # Configuration compatibility
 
-Keep your existing v1.x settings when upgrading to v1.2.15. The
+Keep your existing v1.x settings when upgrading within v1.2.x. The
 [configuration table](../README.md#configuration) lists all 17 settings
 and their defaults. Use the [example](../.env.example) for a fresh install.
 Never copy the example over a working file.

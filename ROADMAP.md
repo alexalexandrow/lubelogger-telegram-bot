@@ -21,17 +21,17 @@ tables identify work items. Actual release tags may shift as fixes ship.
 | v1.1.9.1 | Narrow HTTPX compatibility exception for Dependabot |
 | v1.1.10–14 | TrueNAS and HexOS guides, documentation cleanup and checks, private security reporting |
 
-**Field verification still open.** The Compose tests exercise storage and health
-checks. A fresh installation, upgrade and rollback through the TrueNAS and
-HexOS interfaces still need confirmation on a test NAS.
-
 ## v1.2.x · Platform and TrueNAS preparation
 
-Blocks A–D are complete. The [catalog draft](catalog/README.md) is validated
-before image publication. Block E covers media, migration and verification
-on a disposable NAS. Keep the
-[Custom App](docs/installation/truenas-scale.md) available throughout.
-See the [integration review](docs/truenas-catalog-review.md) for the test plan.
+**Blocks A–E complete.** All 19 releases shipped. The [catalog draft](catalog/README.md)
+is validated before image publication. A [TrueNAS SCALE 25.10.8 lab](docs/platform-regression.md)
+confirmed offline installation, [Custom App migration](docs/installation/custom-app-migration.md),
+redeployment and rollback. The [Custom App](docs/installation/truenas-scale.md)
+remains the supported NAS installation path.
+
+Before submission, verify the graphical installation flow, NFSv4 ACLs and
+a live Telegram exchange with the release candidate. Track HexOS separately.
+Next up is the Telegram interface, starting with command registration (1.3.7).
 
 | IDs | Work | Acceptance check |
 | --- | --- | --- |
