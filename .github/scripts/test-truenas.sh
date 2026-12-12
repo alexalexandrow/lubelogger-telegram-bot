@@ -29,3 +29,9 @@ for stage in seed upgrade rollback restore; do
     --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
     -v "$work/data:/data" "$ref" python - "$stage" < .github/scripts/rollback_probe.py
 done
+
+docker run --rm --network none --read-only --cap-drop ALL \
+  --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
+  -e TELEGRAM_BOT_TOKEN=test-token -e ALLOWED_USER_IDS=123456789 \
+  -e LUBELOGGER_URL=http://example.invalid -v "$work/data:/data" \
+  "$image" python -m bot.selfcheck --once

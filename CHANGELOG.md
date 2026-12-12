@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-12
+
+### Added
+
+- Run python -m bot.selfcheck --once to validate settings and test a temporary SQLite database in the target directory. The release check disables networking and uses synthetic credentials.
+
+[Compare with 1.2.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.3...v1.2.4)
+
 ## [1.2.3] - 2026-12-12
 
 ### Added
@@ -275,7 +283,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.3...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.4...main
+[1.2.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.4
 [1.2.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.3
 [1.2.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.2
 [1.2.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.1

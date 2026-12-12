@@ -1,0 +1,57 @@
+"""Exercise the diagnostic without a Telegram or LubeLogger server."""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from bot import selfcheck
+
+
+def invoke(path: Path, **settings: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-m", "bot.selfcheck", "--once"],
+        env={
+            "DB_PATH": str(path),
+            "TELEGRAM_BOT_TOKEN": "dummy-private-value",
+            "ALLOWED_USER_IDS": "123",
+            "LUBELOGGER_URL": "http://example.invalid",
+            "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
+            **settings,
+        },
+        cwd=path.parents[1],
+        timeout=10,
+        capture_output=True,
+        text=True,
+    )
+
+
+async def test_offline_round_trip(tmp_path: Path) -> None:
+    database = tmp_path / "bot.db"
+    database.write_bytes(b"untouched")
+    with patch("socket.socket.connect", side_effect=AssertionError):
+        await selfcheck.check_storage(tmp_path)
+    assert database.read_bytes() == b"untouched"
+    assert list(tmp_path.iterdir()) == [database]
+
+
+async def test_cleanup_after_failure(tmp_path: Path) -> None:
+    with patch.object(selfcheck.ConfigStore, "get_active_vehicle", return_value=None):
+        with pytest.raises(OSError, match="round trip"):
+            await selfcheck.check_storage(tmp_path)
+    assert not os.listdir(tmp_path)
+
+
+def test_cli(tmp_path: Path) -> None:
+    path = tmp_path / "data" / "bot.db"
+    assert invoke(path).returncode == 1
+    assert not path.parent.exists()
+    path.parent.mkdir()
+    assert invoke(path).returncode == 0
+    assert not os.listdir(path.parent)
+    result = invoke(path, ALLOWED_USER_IDS="")
+    assert result.returncode == 2
+    assert "dummy-private-value" not in result.stderr + result.stdout

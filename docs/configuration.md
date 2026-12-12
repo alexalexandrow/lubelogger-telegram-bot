@@ -37,3 +37,16 @@ settings for a major release with migration instructions.
 Run `uv run --locked pytest tests/test_config_contract.py` when changing
 configuration. Keep the historical fixture intact and add a separate test
 for each supported transition.
+
+## Offline diagnostics
+
+With synthetic credentials and an existing writable data directory, run
+`python -m bot.selfcheck --once` inside the container. It loads the bot
+configuration, creates a private temporary directory beside `DB_PATH`,
+initializes SQLite, commits a preference and reads it through a new connection.
+It removes the scratch directory and exits with 0 for success, 1 for storage
+failure or 2 for invalid configuration. It never opens the configured database
+or contacts either service. Existing file permissions still need checking.
+
+Omit `--once` for repeated checks every 30 seconds in isolated CI containers.
+Production continues to run `python -m bot.main`.
