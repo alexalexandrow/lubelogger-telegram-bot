@@ -4,7 +4,13 @@ set -euo pipefail
 bash .github/scripts/check-truenas.sh
 work=$(mktemp -d)
 compose=(docker compose --env-file /dev/null -p "nas-$GITHUB_RUN_ID" -f "$work/compose.yml")
-trap '"${compose[@]}" down; sudo rm -rf -- "$work"' EXIT
+volumes=()
+cleanup() {
+  "${compose[@]}" down || true
+  for volume in "${volumes[@]}"; do docker volume rm "$volume" || true; done
+  sudo rm -rf -- "$work"
+}
+trap cleanup EXIT
 sed -e 's/REPLACE_WITH_USER_IDS/123456789/' \
     -e 's/REPLACE_WITH_BOT_TOKEN/test-token/' \
     -e 's/REPLACE_WITH_API_KEY/test-key/' \
@@ -36,15 +42,35 @@ offline=(--network none --read-only --cap-drop ALL --security-opt no-new-privile
   -e LUBELOGGER_URL=http://example.invalid)
 
 check_identity() {
-  local account=$1 mount=$2 mode
+  local account=$1 mount=$2 mode status=0 output
+  echo "Testing $account with ${mount%%,*}"
   local options=("${offline[@]}" --user "$account:$account" --mount "$mount")
   docker run --rm "${options[@]}" "$image" python -m bot.selfcheck --once
   for mode in write read; do
     docker run --rm -i "${options[@]}" "$image" python - "$mode" "$account" < .github/scripts/nas_probe.py
   done
+
+  # Fail for the intended storage error, not a Docker or configuration error.
+  output=$(docker run --rm "${offline[@]}" --user "$account:$account" \
+    --mount "$mount,readonly" "$image" python -m bot.selfcheck --once 2>&1) || status=$?
+  if [[ $status != 1 || $output != *"Storage check failed."* ]]; then
+    echo "Unexpected read-only result ($status) $output" >&2
+    return 1
+  fi
+  echo "Read-only storage rejected for $account with ${mount%%,*}"
 }
 
 for account in 568 10001; do
   sudo install -d -o "$account" -g "$account" -m 0700 "$work/$account"
   check_identity "$account" "type=bind,src=$work/$account,dst=/data"
+
+  # Use only a newly allocated Docker volume. Provision its root once before
+  # running the unprivileged application, without changing any host dataset.
+  volume=$(docker volume create)
+  volumes+=("$volume")
+  mount="type=volume,src=$volume,dst=/data,volume-nocopy"
+  docker run --rm --network none --read-only --user 0:0 --cap-drop ALL --cap-add CHOWN \
+    --security-opt no-new-privileges --mount "$mount" "$image" \
+    sh -ec 'chmod 0700 /data && chown "$1:$1" /data' sh "$account"
+  check_identity "$account" "$mount"
 done

@@ -9,6 +9,22 @@ This review compares the original v1.1.7 proposal with bot v1.1.14 and
 [truenas/apps at ca83c6a](https://github.com/truenas/apps/tree/ca83c6a5a95b0825d1431d02cde121bfaedeb645).
 No catalog entry, external issue or pull request has been submitted.
 
+## Release checks through v1.2.7
+
+The [AMD64 release check](../.github/scripts/test-truenas.sh) exercises
+568:568 and 10001:10001 on both a bind mount and a fresh Docker volume.
+Each combination runs offline diagnostics, writes and reads a preference
+across containers, checks the file owner and rejects a read-only mount.
+Only the disposable volume setup runs with ownership privileges. The bot
+runs without capabilities. Polling is mocked and the diagnostic heartbeat
+cannot satisfy the production health command.
+
+A Docker volume tests persistence independently of the host path. TrueNAS
+`ixVolume` provisioning, inherited ACLs and the platform permissions helper
+still need verification on a test NAS. See the [installation guide](installation/truenas-scale.md)
+for existing datasets and [offline diagnostics](configuration.md#offline-diagnostics)
+for the CI commands.
+
 ## Findings from the prototype
 
 | Original proposal | Review and evidence |

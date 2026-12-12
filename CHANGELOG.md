@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.7] - 2026-12-12
+
+### Added
+
+- Test bind mounts and fresh Docker volumes for both supported identities before publishing. Verify persistence across containers and require a specific storage error on read-only mounts.
+
+[Compare with 1.2.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.6...v1.2.7)
+
 ## [1.2.6] - 2026-12-12
 
 ### Added
@@ -299,7 +307,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.6...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.7...main
+[1.2.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7
 [1.2.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.6
 [1.2.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.5
 [1.2.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.4
