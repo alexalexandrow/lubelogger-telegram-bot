@@ -50,6 +50,7 @@ before proceeding. The bot uses an existing LubeLogger server.
 2. Keep the mount target at `/data` and the writable `/tmp` tmpfs. Set
    `GROUP_MODE` to `disabled` for private use. Otherwise review the
    [group allowlist](../../README.md#groups) before adding the bot to a group.
+
 3. Stop any previous instance using this token. In **Apps → Discover Apps**,
    open **⋮ → Install via YAML**. Name the app `lubelogger-telegram-bot`,
    paste the edited Compose file and save. Wait for the container to start.

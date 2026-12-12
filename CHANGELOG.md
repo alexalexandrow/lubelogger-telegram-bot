@@ -8,6 +8,16 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-12
+
+### Added
+
+- CI lints tracked Markdown and checks local links, heading anchors, images,
+  Compose tags and installation examples against the project version.
+- External links are checked separately every Tuesday and on manual runs.
+
+[Compare with 1.1.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.12...v1.1.13)
+
 ## [1.1.12] - 2026-12-12
 
 ### Changed
@@ -205,7 +215,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.12...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.13...main
+[1.1.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.13
 [1.1.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12
 [1.1.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.11
 [1.1.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.10

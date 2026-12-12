@@ -40,12 +40,13 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Docker with an existing LubeLogger server | [Quick start](#quick-start) |
 | Docker with a new LubeLogger server | [Full stack](docker-compose.full.yml) and [Compose instructions](#docker-compose) |
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
-| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12) |
+| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.13) |
 
 ## Quick start
 
-1. Download and extract **Source code** from [v1.1.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12).
+1. Download and extract **Source code** from [v1.1.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.13).
    In the extracted directory, run `cp .env.example .env`.
+
 2. Edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
    use your numeric Telegram user ID and enter a server address reachable from the container.
    For [authenticated servers](https://docs.lubelogger.com/Installation/Authentication/),
@@ -80,7 +81,7 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 
 ### Usage examples
 
-```
+```text
 /fuel 45000 42.5 78.90                         # Log today's fuel record
 /fuel 45000 42.5 78.90 --date 2026-08-25       # Log a past fuel record
 /fuel 45000 42.5 78.90 --date 2026-08-25 --missed # Mark previous fuel-up as missed
@@ -172,7 +173,7 @@ and the Linux archive for your NAS from the same release. Verify the checksum
 before importing the archive. The example uses AMD64. Substitute `arm64` for ARM64.
 
 ```bash
-archive=lubelogger-telegram-bot-v1.1.12-linux-amd64.tar.gz
+archive=lubelogger-telegram-bot-v1.1.13-linux-amd64.tar.gz
 grep -F "  $archive" SHA256SUMS | sha256sum -c - && docker load -i "$archive"
 ```
 
@@ -184,7 +185,7 @@ set the pull policy to **Never** on the offline host.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.12 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.13 .` from the source directory.
 
 ### Delivery and health
 
@@ -218,6 +219,9 @@ uv run --locked pytest
 # Lint & format
 uv run --locked ruff check .
 uv run --locked ruff format --check .
+
+# On Linux x86_64, lint tracked Markdown and check local links
+bash .github/scripts/check-docs.sh
 ```
 
 ### Adding a language
@@ -246,7 +250,7 @@ It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubel
 
 Update the project version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
-Push the matching Git tag (for example, `v1.1.12`) with the release commit.
+Push the matching Git tag (for example, `v1.1.13`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml)
 checks the tag, runs tests and scans, publishes both Docker architectures and
 creates the GitHub Release. To retry, run the workflow manually on the same tag.
