@@ -8,6 +8,16 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.11] - 2026-12-12
+
+### Added
+
+- A [HexOS guide](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.11/docs/installation/hexos.md)
+  for connecting to an existing LubeLogger server, migrating external group
+  rules, backing up SQLite and verifying an upgrade.
+
+[Compare with 1.1.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.10...v1.1.11)
+
 ## [1.1.10] - 2026-12-12
 
 ### Added
@@ -184,7 +194,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.10...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.11...main
+[1.1.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.11
 [1.1.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.10
 [1.1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9.1
 [1.1.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9
