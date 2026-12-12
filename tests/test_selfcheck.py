@@ -55,3 +55,21 @@ def test_cli(tmp_path: Path) -> None:
     result = invoke(path, ALLOWED_USER_IDS="")
     assert result.returncode == 2
     assert "dummy-private-value" not in result.stderr + result.stdout
+
+
+def test_independent_health(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from bot import health
+
+    marker = tmp_path / "diagnostic"
+    poll = tmp_path / "poll"
+    monkeypatch.setattr(health, "HEARTBEAT", poll)
+    monkeypatch.setattr(selfcheck, "DIAGNOSTIC", marker)
+    monkeypatch.setattr(sys, "argv", ["selfcheck", "--health"])
+    assert selfcheck.main() == 1
+    selfcheck.refresh(marker)
+    assert selfcheck.main() == 0
+    assert not health.healthy()
+    os.utime(marker, (1, 1))
+    health.refresh(poll)
+    assert health.healthy()
+    assert selfcheck.main() == 1

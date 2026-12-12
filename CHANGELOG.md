@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-12-12
+
+### Added
+
+- Check continuous offline diagnostics with python -m bot.selfcheck --health. Validate marker freshness and ownership, verify cleanup on termination and keep production polling health independent.
+
+[Compare with 1.2.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.5...v1.2.6)
+
 ## [1.2.5] - 2026-12-12
 
 ### Added
@@ -291,7 +299,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.5...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.6...main
+[1.2.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.6
 [1.2.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.5
 [1.2.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.4
 [1.2.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.3

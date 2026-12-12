@@ -45,3 +45,27 @@ def test_riga_midnight_and_dst(month: int, hour: int, monkeypatch: pytest.Monkey
         assert validators.validate_fuel_date(today) == today
         with pytest.raises(ValueError):
             validators.validate_fuel_date(f"2026-{month:02}-03")
+
+
+@pytest.mark.parametrize(("age", "expected"), [(-1, False), (0, True), (89, True), (90, False)])
+def test_marker_age(tmp_path: Path, age: int, expected: bool) -> None:
+    path = tmp_path / "marker"
+    health.refresh(path)
+    with patch("bot.heartbeat.time.time", return_value=path.stat().st_mtime + age):
+        assert health.fresh(path) is expected
+
+
+def test_reject_invalid_marker(tmp_path: Path) -> None:
+    target = tmp_path / "target"
+    target.touch()
+    marker = tmp_path / "marker"
+    marker.symlink_to(target)
+    assert not health.fresh(tmp_path)
+    assert not health.fresh(marker)
+    with pytest.raises(OSError):
+        health.refresh(marker)
+    marker.unlink()
+    marker.hardlink_to(target)
+    assert not health.fresh(marker)
+    with pytest.raises(OSError):
+        health.refresh(marker)

@@ -1,6 +1,6 @@
 services:
   telegram-bot:
-    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.2.5
+    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.2.6
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     read_only: true

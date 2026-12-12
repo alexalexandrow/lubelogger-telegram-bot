@@ -1,6 +1,6 @@
 [project]
 name = "lubelogger-telegram-bot"
-version = "1.2.5"
+version = "1.2.6"
 description = "Telegram bot interface for LubeLogger vehicle maintenance tracker"
 readme = "README.md"
 requires-python = ">=3.11"

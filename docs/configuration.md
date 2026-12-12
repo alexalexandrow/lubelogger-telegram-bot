@@ -50,3 +50,12 @@ or contacts either service. Existing file permissions still need checking.
 
 Omit `--once` for repeated checks every 30 seconds in isolated CI containers.
 Production continues to run `python -m bot.main`.
+
+For the continuous CI command, override the container health command with
+`python -m bot.selfcheck --health`. It checks `/tmp/lubelogger-selfcheck`,
+refreshed after a successful SQLite check and removed on graceful shutdown.
+One-shot checks leave no marker. Keep `/tmp` private to the container.
+
+The image default `python -m bot.health` reads only the Telegram polling
+marker. Both checks require a marker less than 90 seconds old and reject
+future timestamps, links and files owned by another user.
