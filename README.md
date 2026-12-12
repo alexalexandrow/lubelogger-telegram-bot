@@ -40,11 +40,11 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Docker with an existing LubeLogger server | [Quick start](#quick-start) |
 | Docker with a new LubeLogger server | [Full stack](docker-compose.full.yml) and [Compose instructions](#docker-compose) |
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
-| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.11) |
+| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12) |
 
 ## Quick start
 
-1. Download and extract **Source code** from [v1.1.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.11).
+1. Download and extract **Source code** from [v1.1.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12).
    In the extracted directory, run `cp .env.example .env`.
 2. Edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
    use your numeric Telegram user ID and enter a server address reachable from the container.
@@ -172,7 +172,7 @@ and the Linux archive for your NAS from the same release. Verify the checksum
 before importing the archive. The example uses AMD64. Substitute `arm64` for ARM64.
 
 ```bash
-archive=lubelogger-telegram-bot-v1.1.11-linux-amd64.tar.gz
+archive=lubelogger-telegram-bot-v1.1.12-linux-amd64.tar.gz
 grep -F "  $archive" SHA256SUMS | sha256sum -c - && docker load -i "$archive"
 ```
 
@@ -184,7 +184,7 @@ set the pull policy to **Never** on the offline host.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.11 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.12 .` from the source directory.
 
 ### Delivery and health
 
@@ -196,37 +196,10 @@ Docker checks for a successful Telegram poll within the last 90 seconds, includi
 
 ## Architecture
 
-```
-bot/
-├── main.py              # Entry point: config → DB init → handlers → polling
-├── config.py            # pydantic-settings config from env vars
-├── exceptions.py        # Custom exception hierarchy
-├── i18n.py              # Locale loader (JSON files, English fallback)
-├── command_catalog.py   # User-facing command metadata for generated help
-├── handlers/            # Telegram command & conversation handlers
-│   ├── fuel.py
-│   ├── help.py
-│   ├── service.py
-│   ├── odometer.py
-│   ├── vehicle.py
-│   ├── query.py
-│   └── settings.py
-├── services/            # Business logic
-│   ├── lubelogger_client.py   # httpx async client (x-api-key auth)
-│   ├── queue_service.py       # Offline queue with SQLite persistence
-│   ├── config_store.py        # Per-user preferences (vehicle, language)
-│   └── command_parser.py      # Argument parsing & decimal normalization
-├── models/              # Pydantic models for validation & serialization
-│   ├── inputs.py
-│   ├── validators.py
-│   ├── payloads.py
-│   └── responses.py
-├── middleware/          # User allowlist and group command guard
-└── locales/             # Translation JSON files (en.json, it.json)
-```
-
-**Data flow:** Command → Parser → Pydantic Validator → LubeLogger Client → API  
-**Unconfirmed writes:** Check history → Queue in SQLite → Verify again before retrying
+A single Telegram polling process validates commands, sends records to LubeLogger
+and keeps user preferences and unconfirmed writes in SQLite.
+See [how the bot handles a record](docs/architecture.md) for the delivery
+states, retry rules and relevant tests.
 
 ## Contributing
 
@@ -237,14 +210,14 @@ Issues are public. Remove credentials, private URLs and Telegram IDs before post
 # Clone and install
 git clone https://github.com/alexalexandrow/lubelogger-telegram-bot.git
 cd lubelogger-telegram-bot
-uv sync
+uv sync --locked
 
 # Run tests
-uv run pytest
+uv run --locked pytest
 
 # Lint & format
-uv run ruff check .
-uv run ruff format .
+uv run --locked ruff check .
+uv run --locked ruff format --check .
 ```
 
 ### Adding a language
@@ -254,7 +227,7 @@ Create a JSON file in `bot/locales/` with the same keys as `en.json`. Add the la
 ### Tech stack
 
 - Python 3.11+ with async/await
-- `python-telegram-bot` v20+ (polling mode)
+- `python-telegram-bot` 22.8+ (polling mode)
 - `httpx` for async HTTP
 - `pydantic` v2 for validation
 - `aiosqlite` for persistence
@@ -273,7 +246,7 @@ It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubel
 
 Update the project version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
-Push the matching Git tag (for example, `v1.1.11`) with the release commit.
+Push the matching Git tag (for example, `v1.1.12`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml)
 checks the tag, runs tests and scans, publishes both Docker architectures and
 creates the GitHub Release. To retry, run the workflow manually on the same tag.

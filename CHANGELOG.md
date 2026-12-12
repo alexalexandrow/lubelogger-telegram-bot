@@ -8,6 +8,17 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-12
+
+### Changed
+
+- Replaced inherited design drafts, completed task lists and tooling notes
+  with a current [architecture guide](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.12/docs/architecture.md).
+- Updated contributor commands to use the lockfile. Existing editor hooks,
+  upstream credits and the MIT license remain in place.
+
+[Compare with 1.1.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.11...v1.1.12)
+
 ## [1.1.11] - 2026-12-12
 
 ### Added
@@ -194,7 +205,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.11...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.12...main
+[1.1.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12
 [1.1.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.11
 [1.1.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.10
 [1.1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9.1

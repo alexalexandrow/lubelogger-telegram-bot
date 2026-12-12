@@ -1,0 +1,58 @@
+# How the bot handles a record
+
+The bot is a single polling process. Run one instance per Telegram token.
+It calls Telegram and LubeLogger over outbound connections and stores local
+state in SQLite. LubeLogger remains the source of vehicle history.
+
+## From Telegram to LubeLogger
+
+1. [Startup](../bot/main.py) loads [settings](../bot/config.py), initializes
+   SQLite and schedules queue retries and cleanup. The process uses the configured
+   time zone to interpret record dates.
+2. [GroupGuard](../bot/middleware/group_guard.py) runs before command handlers.
+   It checks the sender and chat restrictions for messages and callbacks.
+   In private chats, users can complete guided entry. In groups, submit a
+   complete command addressed to the bot.
+3. [Handlers](../bot/handlers/) read the user's selected vehicle and language
+   from [ConfigStore](../bot/services/config_store.py). The
+   [parser](../bot/services/command_parser.py) and [models](../bot/models/)
+   turn command arguments into a validated fuel, service or odometer payload.
+   Unit labels affect display only.
+4. [submit_record](../bot/services/queue_service.py) calls the
+   [API client](../bot/services/lubelogger_client.py). A confirmed write
+   succeeds immediately. A definite rejection returns an error to the user.
+   If the outcome is uncertain, the bot checks vehicle history before it
+   saves an unconfirmed payload to the local queue.
+
+## Delivery after an outage
+
+The [database](../bot/services/database.py) contains user preferences and a
+queue. Each queued payload retains the original user and vehicle IDs even if
+the user selects another vehicle later. Queue processing is serialized within
+the process. A retry checks history before sending another write.
+
+| Outcome | Local state |
+| --- | --- |
+| Matching record found or write confirmed | Mark the row sent |
+| Server unreachable | Stop the current pass and keep pending rows |
+| API or response error during retry | Count the attempt and mark failed at the limit |
+| Invalid stored payload | Mark failed immediately |
+
+History matching cannot distinguish every pair of identical entries. Review
+the vehicle history before manually resubmitting a pending or failed record.
+Retention removes only old sent rows. Back up the entire mounted directory
+with the process stopped so SQLite sidecar files are included.
+
+## Operations and maintenance
+
+- [Docker health](../bot/health.py) tracks successful Telegram polls through
+  a temporary file. Use `/status` for connectivity to LubeLogger.
+- Keep token, password and API key fields wrapped in `SecretStr`. Avoid
+  logging request URLs or settings. Redact overlapping credentials longest
+  first before including remote error messages in logs.
+- When changing a handler, exercise private and group paths. Check the
+  [group guard](../tests/test_group_guard.py), [queue](../tests/test_queue_service.py)
+  and [credential handling](../tests/test_security.py) tests. Use synthetic
+  credentials and mocked network calls in tests.
+- See [development commands](../README.md#contributing) and
+  [the release process](../README.md#maintainer-releases).
