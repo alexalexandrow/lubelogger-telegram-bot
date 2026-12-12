@@ -8,6 +8,15 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.10] - 2026-12-12
+
+### Added
+
+- A [TrueNAS SCALE installation guide](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.10/docs/installation/truenas-scale.md)
+  covering dataset permissions, deployment, verification, rollback and troubleshooting.
+
+[Compare with 1.1.9.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9.1...v1.1.10)
+
 ## [1.1.9.1] - 2026-12-12
 
 ### Fixed
@@ -175,7 +184,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.10...main
+[1.1.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.10
 [1.1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9.1
 [1.1.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9
 [1.1.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.8
