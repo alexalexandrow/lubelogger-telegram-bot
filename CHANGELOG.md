@@ -8,6 +8,17 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.7] - 2026-12-12
+
+### Added
+
+- Version tags now publish GitHub Releases from the matching changelog entry
+  after CI, Gitleaks, Trivy and the multi-platform Docker build succeed.
+- Manual runs accept a release tag. Re-running a published tag skips image
+  and release publication to preserve existing artifacts.
+
+[Compare with 1.1.6.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.2...v1.1.7)
+
 ## [1.1.6.2] - 2026-12-12
 
 ### Changed
@@ -130,7 +141,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.2...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.7...main
+[1.1.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.7
 [1.1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.2
 [1.1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.1
 [1.1.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6

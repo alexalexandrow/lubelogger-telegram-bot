@@ -40,11 +40,11 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Docker with an existing LubeLogger server | [Quick start](#quick-start) |
 | Docker with a new LubeLogger server | [Full stack](docker-compose.full.yml) and [Compose instructions](#docker-compose) |
 | TrueNAS SCALE or HexOS | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
-| Offline Linux AMD64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.2) |
+| Offline Linux AMD64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.7) |
 
 ## Quick start
 
-1. Download and extract **Source code** from [v1.1.6.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.2).
+1. Download and extract **Source code** from [v1.1.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.7).
    In the extracted directory, run `cp .env.example .env`.
 2. Edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
    use your numeric Telegram user ID and enter a server address reachable from the container.
@@ -160,14 +160,14 @@ The full-stack Compose file loads bot configuration from `.env`. It overrides on
 
 Open [the Custom App YAML](docker-compose.truenas.yml), replace the sample IDs, token, API key, server URL and dataset path locally, then paste the configuration into TrueNAS. Use the existing dataset path when upgrading. The host directory must exist. Keep the token and API key private.
 
-Use the image pinned in the YAML in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.1.6.2-linux-amd64.tar.gz` before starting Compose.
+Use the image pinned in the YAML in your Custom App. For offline installation, import the Linux AMD64 Docker archive from the release and select the imported image with the pull policy set to **Never**. For Docker CLI installations, load the archive with `docker load -i lubelogger-telegram-bot-v1.1.7-linux-amd64.tar.gz` before starting Compose.
 
 - Keep your environment variables, database path and persistent storage. Mount the SQLite dataset at `/data` with read/write access for UID/GID `10001:10001`. Grant access to the directory and existing database, WAL and SHM files. Back up the dataset before upgrading.
 - Stop the previous polling instance before starting v1 with the same Telegram token. Check `/status`, `/vehicle` and `/queue` after startup.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.6.2 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.7 .` from the source directory.
 
 ### Delivery and health
 
@@ -251,3 +251,13 @@ It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubel
 ## License
 
 [MIT](LICENSE)
+
+## Maintainer releases
+
+Update the project version, lockfile, Compose image tags and README examples.
+Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
+Push the matching Git tag (for example, `v1.1.7`) with the release commit.
+[Release Actions](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml)
+checks the tag, runs tests and scans, publishes both Docker architectures and
+creates the GitHub Release. To retry, run the workflow manually on the same tag.
+Published releases are skipped.
