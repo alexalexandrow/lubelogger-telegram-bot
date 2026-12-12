@@ -24,6 +24,9 @@ jobs:
         with:
           version: "0.13.12"
           python-version: ${{ matrix.python }}
+      - name: Validate TrueNAS template and version
+        if: matrix.python == '3.15'
+        run: bash .github/scripts/check-truenas.sh
       - run: uv sync --locked
       - name: Check for dependency downgrades
         if: matrix.python == '3.15'

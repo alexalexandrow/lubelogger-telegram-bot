@@ -1,6 +1,30 @@
+# TrueNAS SCALE / HexOS · Custom App · existing LubeLogger server
+# Edit the settings below in a private copy. Never share populated YAML.
 services:
   telegram-bot:
-    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.8
+    # 1. Required settings. Keep IDs quoted. Use $$ for a literal dollar sign.
+    environment:
+      TELEGRAM_BOT_TOKEN: "REPLACE_WITH_BOT_TOKEN"  # From BotFather
+      ALLOWED_USER_IDS: "REPLACE_WITH_USER_IDS"    # Numeric user IDs, comma-separated
+      LUBELOGGER_URL: "http://192.168.1.100:8080"   # Reachable from the container
+      LUBELOGGER_API_KEY: "REPLACE_WITH_API_KEY"   # Editor key, or "" if auth is off
+      # Optional. An empty chat list allows authorized users in any group.
+      GROUP_MODE: "mention_only"  # Use "disabled" for private chats only
+      ALLOWED_CHAT_IDS: ""        # Example "-1001234567890,-1009876543210"
+      TZ: "Europe/Riga"
+      SENT_RETENTION_DAYS: "30"   # 0 keeps confirmed entries indefinitely
+
+    # 2. Existing dataset. Grant UID/GID 10001 read/write and directory traversal.
+    # On upgrades, keep the same path. Back up the dataset before switching.
+    volumes:
+      - type: bind
+        source: /mnt/POOL/apps/lubelogger-telegram-bot
+        target: /data
+        bind:
+          create_host_path: false
+
+    # Container defaults. Health checks are inherited from the image.
+    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.1.9
     restart: unless-stopped
     user: "10001:10001"
     read_only: true
@@ -8,18 +32,3 @@ services:
     security_opt: ["no-new-privileges:true"]
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,size=16m
-    environment:
-      TELEGRAM_BOT_TOKEN: "REPLACE_WITH_BOT_TOKEN"
-      ALLOWED_USER_IDS: "123456789"
-      LUBELOGGER_URL: "http://192.168.1.100:8080"
-      LUBELOGGER_API_KEY: "REPLACE_WITH_API_KEY"
-      GROUP_MODE: "mention_only"
-      ALLOWED_CHAT_IDS: ""
-      TZ: "Europe/Riga"
-      SENT_RETENTION_DAYS: "30"
-    volumes:
-      - type: bind
-        source: /mnt/POOL/apps/lubelogger-telegram-bot
-        target: /data
-        bind:
-          create_host_path: false

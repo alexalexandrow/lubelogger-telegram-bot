@@ -88,6 +88,9 @@ jobs:
             bash .github/scripts/scan.sh "$arch" image --image-src remote --platform "linux/$arch" \
               --scanners vuln,secret "$ref"
             echo "$arch=$digest" >> "$GITHUB_OUTPUT"
+            if [[ "$arch" == amd64 ]]; then
+              bash .github/scripts/test-truenas.sh "$ref"
+            fi
             refs+=("$ref")
           done
           docker buildx imagetools create -t "$IMAGE:$GITHUB_REF_NAME" \

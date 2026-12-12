@@ -8,6 +8,18 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.9] - 2026-12-12
+
+### Changed
+
+- The TrueNAS Custom App template groups user settings and dataset instructions.
+  The user allowlist now requires explicit configuration instead of a sample ID.
+- CI checks the pinned image and storage settings. Before publishing, the AMD64
+  Compose test recreates the container with a temporary host directory, checks
+  SQLite persistence under UID/GID 10001 and exercises the polling health check.
+
+[Compare with 1.1.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.8...v1.1.9)
+
 ## [1.1.8] - 2026-12-12
 
 ### Added
@@ -152,7 +164,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.8...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9...main
+[1.1.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9
 [1.1.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.8
 [1.1.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.7
 [1.1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.2
