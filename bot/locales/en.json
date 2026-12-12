@@ -1,4 +1,12 @@
 {
+  "menu_vehicle": "Choose vehicle",
+  "menu_lang": "Language",
+  "menu_status": "Status",
+  "menu_queue": "Queue",
+  "menu_help": "Help",
+  "menu_fuel": "Last fuel",
+  "menu_odo": "Last mileage",
+  "menu_home": "Main menu",
   "welcome": "Welcome! Use /vehicle to select your car, then start logging fuel, service, and odometer records.",
   "help_title": "Available commands:",
   "help_section_general": "General",

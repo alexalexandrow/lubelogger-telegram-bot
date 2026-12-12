@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-12
+
+### Added
+
+- Open vehicle selection, recent fuel and odometer records, status, queue, language and help from the private /start keyboard in English and Italian.
+
+[Compare with 1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.0...v1.3.1)
+
 ## [1.3.0] - 2026-12-12
 
 ### Added
@@ -403,7 +411,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.0...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.1...main
+[1.3.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1
 [1.3.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0
 [1.2.18]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.18
 [1.2.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.17

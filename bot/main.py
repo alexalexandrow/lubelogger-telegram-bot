@@ -7,13 +7,20 @@ import sys
 
 from telegram import Bot, Update
 from telegram.error import InvalidToken, TelegramError
-from telegram.ext import Application, CommandHandler, ContextTypes, TypeHandler
+from telegram.ext import (
+    Application,
+    CallbackQueryHandler,
+    CommandHandler,
+    ContextTypes,
+    TypeHandler,
+)
 
 from bot.command_catalog import register_commands
 from bot.config import load_config
 from bot.exceptions import ConfigurationError
 from bot.handlers.fuel import get_fuel_conversation_handler
 from bot.handlers.help import help_command
+from bot.handlers.menu import menu_callback
 from bot.handlers.odometer import get_odometer_conversation_handler
 from bot.handlers.query import last_command, queue_command, status_command
 from bot.handlers.service import get_service_conversation_handler
@@ -187,6 +194,7 @@ def main() -> None:
     app.add_error_handler(error_handler)
 
     app.add_handler(TypeHandler(Update, GroupGuard(config)), group=-100)
+    app.add_handler(CallbackQueryHandler(menu_callback, pattern=r"^menu:"))
     app.add_handler(get_fuel_conversation_handler(auth_filter=auth))
     app.add_handler(get_service_conversation_handler(auth_filter=auth))
     app.add_handler(get_odometer_conversation_handler(auth_filter=auth))

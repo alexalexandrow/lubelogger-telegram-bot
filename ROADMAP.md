@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0).**
+**Released through [v1.3.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -64,7 +64,7 @@ Localization remains planned for [v2.5](#v25x--localization).
 | Release | Deliverable | Acceptance check |
 | --- | --- | --- |
 | [1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0) · shipped | Telegram commands | Register commands from the same catalog as help. |
-| 1.3.1 | Private chat menu | Open each main action without typing a command. |
+| [1.3.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1) · shipped | Private chat menu | Open each main action without typing a command. |
 | 1.3.2 | Navigation | Back and cancel leave no stale draft. |
 
 ### B · Vehicle and help
@@ -156,7 +156,7 @@ support continues throughout the earlier milestones.
 
 | Target | Original ID | Deliverable and check |
 | --- | --- | --- |
-| 2.5.0 | [1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0) · shipped | Shared language registry. Adding a locale updates selection and callback handling together. |
+| 2.5.0 | 1.3.0 | Shared language registry. Adding a locale updates selection and callback handling together. |
 | 2.5.1 | 1.3.1 | Russian. Complete guided entry with buttons and typed yes/no answers. |
 | 2.5.2 | 1.3.2 | Latvian. Verify guided entry, help and validation errors. |
 | 2.5.3 | 1.3.3 | Detect Telegram language on first use and preserve manual choices after restart. |

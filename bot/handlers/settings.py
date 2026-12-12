@@ -5,6 +5,7 @@ from __future__ import annotations
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, filters
 
+from bot.handlers.screens import show
 from bot.i18n import get_text
 from bot.services.config_store import ConfigStore
 
@@ -22,19 +23,22 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     vehicle = await config_store.get_active_vehicle(user_id)
 
     if vehicle is None:
-        await update.message.reply_text(get_text("start_no_vehicle", lang))
+        await show(update, get_text("start_no_vehicle", lang), lang, home=True)
     else:
-        await update.message.reply_text(get_text("welcome", lang))
+        await show(update, get_text("welcome", lang), lang, home=True)
 
 
 async def lang_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Handle /lang and show language selection keyboard."""
+    lang = await context.bot_data["config_store"].get_language(update.effective_user.id)
     keyboard = [
         [InlineKeyboardButton(name, callback_data=f"lang:{code}")]
         for code, name in SUPPORTED_LANGUAGES.items()
     ]
-    await update.message.reply_text(
+    await show(
+        update,
         "Select language / Seleziona lingua:",
+        lang,
         reply_markup=InlineKeyboardMarkup(keyboard),
     )
 

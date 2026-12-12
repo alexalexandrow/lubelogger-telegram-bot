@@ -6,6 +6,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, filters
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerUnreachableError
+from bot.handlers.screens import show
 from bot.i18n import get_text
 from bot.services.config_store import ConfigStore
 from bot.services.lubelogger_client import LubeLoggerClient
@@ -21,22 +22,21 @@ async def vehicle_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     try:
         vehicles = await client.get_vehicles()
     except LubeLoggerUnreachableError:
-        await update.message.reply_text(get_text("lubelogger_unreachable", lang))
+        await show(update, get_text("lubelogger_unreachable", lang), lang)
         return
     except LubeLoggerApiError:
-        await update.message.reply_text(get_text("lubelogger_error", lang))
+        await show(update, get_text("lubelogger_error", lang), lang)
         return
 
     if not vehicles:
-        await update.message.reply_text(get_text("no_vehicles", lang))
+        await show(update, get_text("no_vehicles", lang), lang)
         return
 
     keyboard = [
         [InlineKeyboardButton(v.display_name, callback_data=f"vehicle:{v.id}")] for v in vehicles
     ]
-    await update.message.reply_text(
-        get_text("vehicle_prompt", lang),
-        reply_markup=InlineKeyboardMarkup(keyboard),
+    await show(
+        update, get_text("vehicle_prompt", lang), lang, reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
 

@@ -1,4 +1,12 @@
 {
+  "menu_vehicle": "Scegli veicolo",
+  "menu_lang": "Lingua",
+  "menu_status": "Stato",
+  "menu_queue": "Coda",
+  "menu_help": "Aiuto",
+  "menu_fuel": "Ultimo rifornimento",
+  "menu_odo": "Ultimo chilometraggio",
+  "menu_home": "Menu principale",
   "welcome": "Benvenuto! Usa /vehicle per selezionare il tuo veicolo, poi inizia a registrare rifornimenti, tagliandi e letture odometro.",
   "help_title": "Comandi disponibili:",
   "help_section_general": "Generali",

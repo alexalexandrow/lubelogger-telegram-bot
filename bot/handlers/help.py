@@ -5,10 +5,10 @@ from __future__ import annotations
 from html import escape
 
 from telegram import Update
-from telegram.constants import ParseMode
 from telegram.ext import ContextTypes
 
 from bot.command_catalog import COMMAND_CATALOG
+from bot.handlers.screens import show
 from bot.i18n import get_text
 from bot.services.config_store import ConfigStore
 
@@ -53,4 +53,4 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     config_store: ConfigStore = context.bot_data["config_store"]
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
-    await update.message.reply_text(build_help_message(lang), parse_mode=ParseMode.HTML)
+    await show(update, build_help_message(lang), lang, html=True)
