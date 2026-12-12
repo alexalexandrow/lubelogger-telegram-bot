@@ -18,6 +18,7 @@
   <a href="#commands-reference">Commands</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#installation">Installation</a> ·
+  <a href="docs/troubleshooting.md">Troubleshooting</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
@@ -37,8 +38,8 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 
 | Environment | Where to start |
 | --- | --- |
-| Docker with an existing LubeLogger server | [Quick start](#quick-start) |
-| Docker with a new LubeLogger server | [Full stack](docker-compose.full.yml) and [Compose instructions](#docker-compose) |
+| Docker with an existing LubeLogger server | [Quick start](#quick-start) or [Docker installation and updates](docs/installation/docker.md) |
+| Docker with a new LubeLogger server | [Set up both services](docs/installation/docker.md#start-a-new-server-and-bot-together) |
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
 | Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.14) |
 
@@ -81,16 +82,18 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 
 ### Usage examples
 
-```text
-/fuel 45000 42.5 78.90                         # Log today's fuel record
-/fuel 45000 42.5 78.90 --date 2026-08-25       # Log a past fuel record
-/fuel 45000 42.5 78.90 --date 2026-08-25 --missed # Mark previous fuel-up as missed
-/fuel 45000 42,5 78,90                         # Comma decimals work too
-/service 45100 "Oil change" 89.00
-/odo 45200
-/last fuel
-/status
-```
+Send one command per message. The first four examples are alternative ways
+to record the same fill-up. Choose one and replace the sample values.
+
+| Task | Telegram message |
+| --- | --- |
+| Log today's fuel purchase | `/fuel 45000 42.5 78.90` |
+| Use comma decimals | `/fuel 45000 42,5 78,90` |
+| Enter a past date | `/fuel 45000 42.5 78.90 --date 2026-08-25` |
+| Mark a missed previous fill-up | `/fuel 45000 42.5 78.90 --date 2026-08-25 --missed` |
+| Log maintenance | `/service 45100 "Oil change" 89.00` |
+| Log mileage | `/odo 45200` |
+| Check the last fill-up | `/last fuel` |
 
 In private chats, all data-entry commands also work without arguments — the bot will guide you through a step-by-step conversation. During guided `/fuel`, tap the inline `📅 Today` button for the current date, or enter `YYYY-MM-DD` for a past date.
 
@@ -149,13 +152,16 @@ Set `LUBELOGGER_URL` in your `.env` to point to your LubeLogger instance (e.g., 
 
 ### Full stack (bot + LubeLogger)
 
-To spin up both LubeLogger and the bot together:
+The [full stack](docker-compose.full.yml) publishes LubeLogger on port 8080.
+Follow the [setup guide](docs/installation/docker.md#start-a-new-server-and-bot-together)
+to configure the server before starting the bot.
 
-```bash
-docker compose -f docker-compose.full.yml up -d
-```
+### Updating the bot
 
-The full-stack Compose file loads bot configuration from `.env`. It overrides only `LUBELOGGER_URL` inside the bot to `http://app:8080`, because `app` is the LubeLogger service name — no extra ports are exposed for the bot.
+[Update or roll back the bot](docs/installation/docker.md#update-only-the-bot)
+from the original Compose project directory to keep the same SQLite volume.
+See [troubleshooting](docs/troubleshooting.md) for connection errors, failed
+records and missing preferences.
 
 ### TrueNAS SCALE / HexOS
 

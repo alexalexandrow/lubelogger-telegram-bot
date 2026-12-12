@@ -8,6 +8,11 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+### Changed
+
+- Added Docker Compose installation, update and rollback instructions,
+  a troubleshooting guide and Telegram examples ready to copy.
+
 ## [1.1.14] - 2026-12-12
 
 ### Added
