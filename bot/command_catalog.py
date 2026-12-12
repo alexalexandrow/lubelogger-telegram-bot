@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
+
+from telegram import Bot, BotCommand
+from telegram.error import TelegramError
+
+from bot.i18n import get_text
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,3 +52,17 @@ COMMAND_CATALOG: tuple[CommandSpec, ...] = (
     CommandSpec("status", "help_status", section_key="help_section_status"),
     CommandSpec("queue", "help_queue", section_key="help_section_status"),
 )
+
+
+async def register_commands(bot: Bot) -> None:
+    """Publish English as the fallback and Italian for Italian Telegram clients."""
+    for lang in ("en", "it"):
+        commands = [
+            BotCommand(spec.name, get_text(spec.description_key, lang))
+            for spec in COMMAND_CATALOG
+            if spec.show_in_help
+        ]
+        try:
+            await bot.set_my_commands(commands, language_code=None if lang == "en" else lang)
+        except TelegramError:
+            logging.getLogger(__name__).warning("Could not register Telegram commands for %s", lang)

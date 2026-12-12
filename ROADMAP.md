@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.2.18](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.18).**
+**Released through [v1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -31,7 +31,7 @@ remains the supported NAS installation path.
 
 Before submission, verify the graphical installation flow, NFSv4 ACLs and
 a live Telegram exchange with the release candidate. Track HexOS separately.
-Next up is the Telegram interface, starting with command registration (1.3.7).
+The Telegram interface follows the platform work.
 
 | IDs | Work | Acceptance check |
 | --- | --- | --- |
@@ -57,19 +57,30 @@ Next up is the Telegram interface, starting with command registration (1.3.7).
 
 ## v1.3.x · Telegram interface
 
-Only block B stays in this series. The original interface IDs are retained
-for tracking. Block A moves to [v2.5](#v25x--localization).
+Localization remains planned for [v2.5](#v25x--localization).
 
-| ID | Deliverable | Acceptance check |
+### A · Commands and navigation
+
+| Release | Deliverable | Acceptance check |
 | --- | --- | --- |
-| 1.3.7 | Telegram commands | Register commands from the same catalog as help. |
-| 1.3.8 | Private chat menu | Open each main action without typing a command. |
-| 1.3.9 | Vehicle overview | Show the selected vehicle, last reading and fill-up, including empty states. |
-| 1.3.10 | Quick actions | Start fuel, service or mileage entry for the selected vehicle. |
-| 1.3.11 | Navigation | Back and cancel leave no stale draft. |
-| 1.3.12 | Interactive help | Reach examples for every supported command. |
-| 1.3.13 | Group interactions | Apply sender and chat restrictions to buttons as well as messages. |
-| 1.3.14 | Regression checks | Exercise English and Italian, guided entry, one-line commands and offline delivery. |
+| [1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0) · shipped | Telegram commands | Register commands from the same catalog as help. |
+| 1.3.1 | Private chat menu | Open each main action without typing a command. |
+| 1.3.2 | Navigation | Back and cancel leave no stale draft. |
+
+### B · Vehicle and help
+
+| Release | Deliverable | Acceptance check |
+| --- | --- | --- |
+| 1.3.3 | Vehicle overview | Show the selected vehicle, last reading and fill-up, including empty states. |
+| 1.3.4 | Quick actions | Start fuel, service or mileage entry for the selected vehicle. |
+| 1.3.5 | Interactive help | Reach examples for every supported command. |
+
+### C · Group safety and regression tests
+
+| Release | Deliverable | Acceptance check |
+| --- | --- | --- |
+| 1.3.6 | Group interactions | Apply sender and chat restrictions to buttons as well as messages. |
+| 1.3.7 | Regression checks | Exercise English and Italian, guided entry, one-line commands and offline delivery. |
 
 ## v1.4.x · Record entry
 
@@ -145,7 +156,7 @@ support continues throughout the earlier milestones.
 
 | Target | Original ID | Deliverable and check |
 | --- | --- | --- |
-| 2.5.0 | 1.3.0 | Shared language registry. Adding a locale updates selection and callback handling together. |
+| 2.5.0 | [1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0) · shipped | Shared language registry. Adding a locale updates selection and callback handling together. |
 | 2.5.1 | 1.3.1 | Russian. Complete guided entry with buttons and typed yes/no answers. |
 | 2.5.2 | 1.3.2 | Latvian. Verify guided entry, help and validation errors. |
 | 2.5.3 | 1.3.3 | Detect Telegram language on first use and preserve manual choices after restart. |

@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-12
+
+### Added
+
+- Register default English and Italian Telegram commands from the help catalog at startup. A Telegram registration failure leaves polling available.
+
+[Compare with 1.2.18](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.18...v1.3.0)
+
 ## [1.2.18] - 2026-12-12
 
 ### Added
@@ -395,7 +403,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.18...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.0...main
+[1.3.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0
 [1.2.18]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.18
 [1.2.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.17
 [1.2.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.16

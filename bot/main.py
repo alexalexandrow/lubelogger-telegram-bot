@@ -9,6 +9,7 @@ from telegram import Bot, Update
 from telegram.error import InvalidToken, TelegramError
 from telegram.ext import Application, CommandHandler, ContextTypes, TypeHandler
 
+from bot.command_catalog import register_commands
 from bot.config import load_config
 from bot.exceptions import ConfigurationError
 from bot.handlers.fuel import get_fuel_conversation_handler
@@ -173,6 +174,8 @@ def main() -> None:
                 interval=config.queue_retry_interval,
                 first=config.queue_retry_interval,
             )
+
+        await register_commands(application.bot)
 
     async def post_shutdown(application: Application) -> None:  # type: ignore[type-arg]
         client: LubeLoggerClient | None = application.bot_data.get("lubelogger_client")
