@@ -18,3 +18,14 @@ docker image inspect "$image" | jq -e '.[0].Config.Healthcheck.Test == ["CMD","p
 for mode in write read; do
   "${compose[@]}" run --rm --no-deps --pull never -T telegram-bot python - "$mode" < .github/scripts/nas_probe.py
 done
+
+# Keep the old image offline and isolated from real credentials and datasets.
+legacy=ghcr.io/alexalexandrow/lubelogger-telegram-bot@sha256:447def881680551d275d4f55396164e7b277c12e61723a99d9556613d95dcd56 # v1.1.14 AMD64
+docker pull --platform linux/amd64 "$legacy"
+for stage in seed upgrade rollback restore; do
+  ref=$image
+  if [[ $stage == seed || $stage == rollback ]]; then ref=$legacy; fi
+  docker run --rm -i --network none --read-only --cap-drop ALL \
+    --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
+    -v "$work/data:/data" "$ref" python - "$stage" < .github/scripts/rollback_probe.py
+done

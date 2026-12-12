@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.2.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.1).**
+**Released through [v1.2.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.2).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -35,7 +35,7 @@ See the [integration review](docs/truenas-catalog-review.md) for the test plan.
 | --- | --- | --- |
 | [1.2.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.0) · shipped | Versioned SQLite migrations | Upgrade twice and verify atomic rollback on failure. |
 | [1.2.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.1) · shipped | Targeted preference updates | Preserve unrelated fields when changing vehicle or language. |
-| 1.2.2 | Rollback compatibility | Run a 1.1 writer between two upgrades with a populated queue. |
+| [1.2.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.2) · shipped | Rollback compatibility | Run a 1.1 writer between two upgrades with a populated queue. |
 | 1.2.3 | Configuration compatibility | Test legacy settings and document defaults and deprecation rules. |
 | 1.2.4–1.2.7 | Offline diagnostics, UID/GID, health and storage | Exercise 568 and 10001, both storage modes and a read-only dataset. Diagnostics cannot mark production polling healthy. |
 | 1.2.8–1.2.11 | Three-part stable tags, immutable images, retry and upgrade tests | Resume an interrupted release using the original digests without moving newer tags backwards. |

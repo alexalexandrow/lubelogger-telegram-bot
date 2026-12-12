@@ -9,7 +9,7 @@ services:
       - 8080:8080
 
   telegram-bot:
-    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.2.1
+    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.2.2
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     read_only: true

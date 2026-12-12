@@ -8,6 +8,16 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-12
+
+### Added
+
+- Before publishing images, the release job now runs an offline SQLite round trip
+  between v1.1.14 and the AMD64 candidate. It checks user changes made during
+  rollback, queue states and retry counts, and database integrity at each step.
+
+[Compare with 1.2.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.1...v1.2.2)
+
 ## [1.2.1] - 2026-12-12
 
 ### Fixed
@@ -256,7 +266,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.2...main
+[1.2.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.2
 [1.2.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.1
 [1.2.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.0
 [1.1.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.14

@@ -69,3 +69,19 @@ steps and revision changes share one transaction. Failure rolls back the
 transaction and prevents queue processing. If the revision is newer than the
 bot supports or expected tables are missing, check the selected dataset and
 image. Do not reset the revision to bypass the check.
+
+### Rollback boundary
+
+The release job runs the [rollback probe](../.github/scripts/rollback_probe.py)
+with the pinned v1.1.14 AMD64 image and the scanned release candidate.
+Four isolated containers share one temporary directory. They create a legacy
+database, upgrade it, change preferences and enqueue a record with the old
+image, then reopen it with the candidate. Each step checks SQLite integrity,
+schema revision, payloads, delivery states and retry counts.
+
+This verifies the revision 1 layout. It does not downgrade arbitrary future
+schemas. The old writer replaces complete rows in `user_config`. Keep future
+preferences in a separate table if they must survive a rollback to 1.1.
+The probe exercises this design with a test-only table. Before a production
+rollback, preserve the current dataset and check pending entries against
+LubeLogger before restoring an older snapshot.
