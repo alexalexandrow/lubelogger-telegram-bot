@@ -51,9 +51,9 @@ leave acceptance to the maintainers. If declined, keep shipping Custom App YAML.
 
 ### 2. Protect the database before adding settings
 
-[ConfigStore](../bot/services/config_store.py) uses `INSERT OR REPLACE`.
-Change both writers to targeted `ON CONFLICT(user_id) DO UPDATE` statements
-that modify only the intended field. Older images still contain the original
+Through v1.2.0, preference updates used `INSERT OR REPLACE`. Since v1.2.1,
+[ConfigStore](../bot/services/config_store.py) updates only the selected field
+and its timestamp using `ON CONFLICT(user_id) DO UPDATE`. Older images still contain the original
 writers. Store new preferences in a separate table keyed by user ID so that
 an old writer cannot reset future columns. Avoid cascading deletes from the
 replaceable row. Test an actual old image writing to the upgraded database.

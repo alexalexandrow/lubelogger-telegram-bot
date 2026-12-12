@@ -34,18 +34,12 @@ class ConfigStore:
         now = datetime.now(UTC).isoformat()
         async with get_db(self._db_path) as db:
             await db.execute(
-                """INSERT OR REPLACE INTO user_config
-                (user_id, active_vehicle_id, language, updated_at)
-                VALUES (
-                    ?,
-                    ?,
-                    COALESCE(
-                        (SELECT language FROM user_config WHERE user_id = ?),
-                        'en'
-                    ),
-                    ?
-                )""",
-                (user_id, vehicle_id, user_id, now),
+                """INSERT INTO user_config (user_id, active_vehicle_id, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    active_vehicle_id = excluded.active_vehicle_id,
+                    updated_at = excluded.updated_at""",
+                (user_id, vehicle_id, now),
             )
             await db.commit()
 
@@ -66,14 +60,11 @@ class ConfigStore:
         now = datetime.now(UTC).isoformat()
         async with get_db(self._db_path) as db:
             await db.execute(
-                """INSERT OR REPLACE INTO user_config
-                (user_id, active_vehicle_id, language, updated_at)
-                VALUES (
-                    ?,
-                    (SELECT active_vehicle_id FROM user_config WHERE user_id = ?),
-                    ?,
-                    ?
-                )""",
-                (user_id, user_id, language, now),
+                """INSERT INTO user_config (user_id, language, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    language = excluded.language,
+                    updated_at = excluded.updated_at""",
+                (user_id, language, now),
             )
             await db.commit()
