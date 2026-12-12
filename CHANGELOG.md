@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-12
+
+### Added
+
+- Start guided fuel, service and odometer entry from My vehicle, pin the selected vehicle to the draft and reject actions from a previous selection.
+
+[Compare with 1.3.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.3...v1.3.4)
+
 ## [1.3.3] - 2026-12-12
 
 ### Added
@@ -427,7 +435,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.3...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.4...main
+[1.3.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4
 [1.3.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.3
 [1.3.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2
 [1.3.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1

@@ -180,6 +180,20 @@ async def _submit_fuel_record(
         await reply_message.reply_text(get_text("fuel_queued", lang))
 
 
+async def begin_fuel(
+    update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str, vehicle_id: int
+) -> int:
+    context.user_data["fuel_vehicle_id"] = vehicle_id
+    await prompt(
+        update,
+        context,
+        lang,
+        get_text("fuel_ask_date", lang),
+        reply_markup=_fuel_date_keyboard(lang),
+    )
+    return DATE
+
+
 async def fuel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """Handle /fuel with inline args or start the guided conversation."""
     config_store: ConfigStore = context.bot_data["config_store"]
@@ -198,15 +212,7 @@ async def fuel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
         return ConversationHandler.END
 
     if not args_text.strip():
-        context.user_data["fuel_vehicle_id"] = vehicle_id
-        await prompt(
-            update,
-            context,
-            lang,
-            get_text("fuel_ask_date", lang),
-            reply_markup=_fuel_date_keyboard(lang),
-        )
-        return DATE
+        return await begin_fuel(update, context, lang, vehicle_id)
 
     try:
         fuel_input = CommandParser.parse_fuel(args_text)

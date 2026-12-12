@@ -1,4 +1,8 @@
 {
+  "add_fuel": "Rifornimento",
+  "add_service": "Manutenzione",
+  "add_odo": "Chilometraggio",
+  "card_changed": "Veicolo cambiato. Riapri Il mio veicolo.",
   "menu_card": "Il mio veicolo",
   "card_title": "Veicolo attivo · {name}",
   "menu_back": "Indietro",

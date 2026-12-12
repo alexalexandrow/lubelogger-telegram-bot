@@ -160,4 +160,10 @@ async def vehicle_card(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             *(latest_record(context, lang, vehicle_id, kind) for kind in ("odo", "fuel"))
         )
         text = "\n\n".join([get_text("card_title", lang, name=vehicle.display_name), *history])
-    await show(update, text, lang, choose)
+    actions = [
+        InlineKeyboardButton(
+            get_text("add_" + kind, lang), callback_data=f"add:{kind}:{vehicle_id}"
+        )
+        for kind in ("fuel", "service", "odo")
+    ]
+    await show(update, text, lang, InlineKeyboardMarkup([actions, *choose.inline_keyboard]))

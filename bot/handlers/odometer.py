@@ -106,6 +106,16 @@ async def _submit_odometer(
         await update.message.reply_text(get_text("odometer_queued", lang))
 
 
+async def begin_odo(
+    update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str, vehicle_id: int
+) -> int:
+    context.user_data["odo_vehicle_override"] = vehicle_id
+    await prompt(
+        update, context, lang, get_text_with_units(context.bot_data, "prompt_odometer", lang)
+    )
+    return ODOMETER
+
+
 async def odo_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """Handle /odo with inline args or start the guided conversation."""
     config_store: ConfigStore = context.bot_data["config_store"]
@@ -119,15 +129,11 @@ async def odo_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int
 
     if not remaining_args.strip():
         if vehicle_override is None:
-            active_vehicle = await config_store.get_active_vehicle(user_id)
-            if active_vehicle is None:
+            vehicle_override = await config_store.get_active_vehicle(user_id)
+            if vehicle_override is None:
                 await update.message.reply_text(get_text("no_vehicle", lang))
                 return ConversationHandler.END
-        context.user_data["odo_vehicle_override"] = vehicle_override
-        await prompt(
-            update, context, lang, get_text_with_units(context.bot_data, "prompt_odometer", lang)
-        )
-        return ODOMETER
+        return await begin_odo(update, context, lang, vehicle_override)
 
     try:
         parsed = CommandParser.parse_odometer(remaining_args)

@@ -1,4 +1,8 @@
 {
+  "add_fuel": "Add fuel",
+  "add_service": "Add service",
+  "add_odo": "Add mileage",
+  "card_changed": "Vehicle selection changed. Open My vehicle again.",
   "menu_card": "My vehicle",
   "card_title": "Active vehicle · {name}",
   "menu_back": "Back",

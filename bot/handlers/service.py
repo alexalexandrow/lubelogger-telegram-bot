@@ -97,6 +97,19 @@ async def _submit_service_record(
         await update.message.reply_text(get_text("service_queued", lang))
 
 
+async def begin_service(
+    update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str, vehicle_id: int
+) -> int:
+    context.user_data["service_vehicle_id"] = vehicle_id
+    await prompt(
+        update,
+        context,
+        lang,
+        get_text_with_units(context.bot_data, "service_prompt_odometer", lang),
+    )
+    return ODOMETER
+
+
 async def service_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     """Handle /service with inline args or start the guided conversation."""
     config_store: ConfigStore = context.bot_data["config_store"]
@@ -112,14 +125,7 @@ async def service_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         return ConversationHandler.END
 
     if not remaining_args:
-        context.user_data["service_vehicle_id"] = vehicle_id
-        await prompt(
-            update,
-            context,
-            lang,
-            get_text_with_units(context.bot_data, "service_prompt_odometer", lang),
-        )
-        return ODOMETER
+        return await begin_service(update, context, lang, vehicle_id)
 
     try:
         service_input = CommandParser.parse_service(remaining_args)

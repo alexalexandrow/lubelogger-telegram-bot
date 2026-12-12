@@ -154,3 +154,34 @@ async def test_missing_vehicle_skips_history(app: Application, vehicle: int | No
     assert "menu:vehicle" in str(card["reply_markup"])
     client.get_latest_odometer.assert_not_awaited()
     client.get_latest_gas_record.assert_not_awaited()
+
+
+@pytest.mark.parametrize(
+    ("kind", "field"),
+    [
+        ("odo", "odo_vehicle_override"),
+        ("service", "service_vehicle_id"),
+        ("fuel", "fuel_vehicle_id"),
+    ],
+)
+async def test_quick_entry_and_back(app: Application, kind: str, field: str) -> None:
+    from bot.models.responses import Vehicle
+
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = [Vehicle(id=5)]
+    client.get_latest_gas_record.return_value = None
+    client.get_latest_odometer.return_value = None
+    card = await send(app, "menu:card", button=True)
+    data = f"add:{kind}:5"
+    assert data in str(card["reply_markup"])
+    prompt = await send(app, data, button=True)
+    assert app.user_data[10][field] == 5
+    assert "menu:card" in str(prompt["reply_markup"])
+    await send(app, "menu:card", button=True)
+    assert not app.user_data[10]
+
+
+async def test_quick_action_from_previous_vehicle(app: Application) -> None:
+    result = await send(app, "add:odo:4", button=True)
+    assert "changed" in result["text"]
+    assert not app.user_data[10]

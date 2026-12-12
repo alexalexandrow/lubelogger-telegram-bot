@@ -11,10 +11,10 @@ from telegram.ext import (
     filters,
 )
 
-from bot.handlers.fuel import fuel_command, fuel_states
-from bot.handlers.odometer import odo_command, odometer_states
+from bot.handlers.fuel import begin_fuel, fuel_command, fuel_states
+from bot.handlers.odometer import begin_odo, odo_command, odometer_states
 from bot.handlers.screens import show
-from bot.handlers.service import service_command, service_states
+from bot.handlers.service import begin_service, service_command, service_states
 from bot.i18n import get_text
 
 WRITES = {"fuel": fuel_command, "service": service_command, "odo": odo_command}
@@ -50,13 +50,37 @@ async def guard_prompt(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         raise ApplicationHandlerStop
 
 
+async def quick_entry(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int | None:
+    query = update.callback_query
+    await query.answer()
+    user = update.effective_user.id
+    if update.effective_chat.type != ChatType.PRIVATE or user not in context.bot_data.get(
+        "allowed_user_ids", ()
+    ):
+        return None
+    _, action, vehicle = query.data.split(":")
+    store = context.bot_data["config_store"]
+    lang = await store.get_language(user)
+    active = await store.get_active_vehicle(user)
+    if active != int(vehicle):
+        await show(update, get_text("card_changed", lang), lang, back="card")
+        return None
+    clear_draft(context)
+    context.user_data["draft_back"] = "card"
+    begin = {"fuel": begin_fuel, "service": begin_service, "odo": begin_odo}
+    return await begin[action](update, context, lang, active)
+
+
 def records(auth: filters.BaseFilter) -> ConversationHandler:
     fuel = fuel_states()
     service = service_states()
     odo = odometer_states()
     # States are keyed by user and chat. Navigation continues in group 0.
     return ConversationHandler(
-        entry_points=[CommandHandler(list(WRITES), start_record, filters=auth)],
+        entry_points=[
+            CommandHandler(list(WRITES), start_record, filters=auth),
+            CallbackQueryHandler(quick_entry, pattern=r"^add:(fuel|service|odo):[1-9][0-9]*$"),
+        ],
         states={**fuel, **service, **odo},
         fallbacks=[
             CommandHandler(
