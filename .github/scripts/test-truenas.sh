@@ -28,13 +28,27 @@ done
 # Keep the old image offline and isolated from real credentials and datasets.
 legacy=ghcr.io/alexalexandrow/lubelogger-telegram-bot@sha256:447def881680551d275d4f55396164e7b277c12e61723a99d9556613d95dcd56 # v1.1.14 AMD64
 docker pull --platform linux/amd64 "$legacy"
-for stage in seed upgrade rollback restore; do
-  ref=$image
-  if [[ $stage == seed || $stage == rollback ]]; then ref=$legacy; fi
-  docker run --rm -i --network none --read-only --cap-drop ALL \
-    --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
-    -v "$work/data:/data" "$ref" python - "$stage" < .github/scripts/rollback_probe.py
-done
+round_trip() {
+  local old=$1 first=$2 data=$3 stage ref
+  for stage in "$first" upgrade rollback restore; do
+    ref=$image
+    if [[ $stage == "$first" || $stage == rollback ]]; then ref=$old; fi
+    docker run --rm -i --network none --read-only --cap-drop ALL \
+      --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
+      -v "$data:/data" "$ref" python - "$stage" < .github/scripts/rollback_probe.py
+  done
+}
+round_trip "$legacy" seed "$work/data"
+
+# Resolve the previous release from this commit's history, even on a later retry.
+previous=$(git describe --tags --abbrev=0 --first-parent --match 'v[0-9]*' HEAD^)
+revision=$(git rev-parse "$previous^{commit}")
+digest=$(python3 -m scripts.registry "$GITHUB_REPOSITORY" "$previous" "$revision" | jq -er .amd64)
+prior="ghcr.io/$GITHUB_REPOSITORY@$digest"
+echo "Checking upgrade and rollback with $previous ($digest)"
+docker pull --platform linux/amd64 "$prior"
+sudo install -d -o 10001 -g 10001 -m 0700 "$work/previous"
+round_trip "$prior" previous "$work/previous"
 
 offline=(--network none --read-only --cap-drop ALL --security-opt no-new-privileges
   --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m

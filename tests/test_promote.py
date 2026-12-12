@@ -41,3 +41,31 @@ def test_recheck_published_platforms(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("scripts.promote.Registry", lambda repo: registry)
     with pytest.raises(ValueError, match="scanned candidate"):
         promote("repo", "v1.2.10", "sha", {"amd64": "a", "arm64": "other"})
+
+
+def test_resume_after_first_alias(monkeypatch: pytest.MonkeyPatch) -> None:
+    target = image("v1.2.11", "new")
+    state = {"v1.2.11": target, "latest": image("v1.2.10"), "v1": image("v1.2.10")}
+    registry = Mock()
+    registry.resolve.side_effect = state.get
+    monkeypatch.setattr("scripts.promote.Registry", lambda repo: registry)
+    writes = []
+
+    def publish(command: list[str], check: bool) -> None:
+        assert check and command[-1] == "ghcr.io/repo@new"
+        alias = command[-2].split(":")[-1]
+        assert alias in ("v1", "latest")
+        if writes == ["v1"]:
+            writes.append("interrupted")
+            raise TimeoutError
+        state[alias] = target
+        writes.append(alias)
+
+    monkeypatch.setattr("scripts.promote.subprocess.run", publish)
+    with pytest.raises(TimeoutError):
+        promote("repo", "v1.2.11", "sha", target.platforms)
+    assert state["v1"] == target and state["latest"] != target
+    promote("repo", "v1.2.11", "sha", target.platforms)
+    promote("repo", "v1.2.11", "sha", target.platforms)
+    assert writes == ["v1", "interrupted", "latest"]
+    assert state["latest"] == target

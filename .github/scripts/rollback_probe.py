@@ -15,7 +15,7 @@ async def probe(stage: str) -> None:
     await init_db(PATH)
     store = ConfigStore(PATH)
     queue = QueueService(PATH, max_retries=2)
-    if stage == "seed":
+    if stage in ("seed", "previous"):
         await store.set_active_vehicle(7, 42)
         await store.set_language(7, "it")
         for retries in range(3):
