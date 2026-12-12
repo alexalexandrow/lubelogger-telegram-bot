@@ -1,0 +1,37 @@
+app_version: v1.2.11
+capabilities: []
+categories:
+- productivity
+changelog_url: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases
+date_added: '2026-12-12'
+description: Record fuel, service and mileage in LubeLogger from Telegram.
+home: https://github.com/alexalexandrow/lubelogger-telegram-bot
+host_mounts: []
+icon: https://media.sys.truenas.net/apps/lubelogger-telegram-bot/icons/icon.png
+keywords:
+- vehicle
+- maintenance
+- fuel
+- telegram
+lib_version: 2.3.23
+lib_version_hash: 949ebc23c5cae2ee0782dd88c4a4c7dd41de0f423a298b05806ac925954e07ce
+maintainers:
+- email: dev@truenas.com
+  name: truenas
+  url: https://www.truenas.com/
+name: lubelogger-telegram-bot
+risks: []
+run_as_context:
+- description: Container [lubelogger-telegram-bot] can run as any non-root user and
+    group.
+  gid: 568
+  group_name: Host group is [apps]
+  uid: 568
+  user_name: Host user is [apps]
+screenshots: []
+sources:
+- https://apps.truenas.com/catalog/lubelogger-telegram-bot_community/
+- https://github.com/alexalexandrow/lubelogger-telegram-bot
+title: LubeLogger Telegram Bot
+train: community
+version: 1.0.0

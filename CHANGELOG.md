@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.12] - 2026-12-12
+
+### Added
+
+- Stage the catalog package with a pinned TrueNAS library, generated listing and verified multi-platform v1.2.11 image. Custom App remains the supported installation path.
+
+[Compare with 1.2.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.11...v1.2.12)
+
 ## [1.2.11] - 2026-12-12
 
 ### Changed
@@ -339,7 +347,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.11...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.12...main
+[1.2.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.12
 [1.2.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.11
 [1.2.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.10
 [1.2.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.9
