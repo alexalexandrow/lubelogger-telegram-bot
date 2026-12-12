@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.2.16] - 2026-12-12
+
+### Added
+
+- Prepare the project icon and two illustrated conversations for catalog review. Generate examples from English message templates with fictional mileage and costs.
+
+[Compare with 1.2.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.15...v1.2.16)
+
 ## [1.2.15] - 2026-12-12
 
 ### Added
@@ -371,7 +379,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.15...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.16...main
+[1.2.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.16
 [1.2.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.15
 [1.2.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.14
 [1.2.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.13

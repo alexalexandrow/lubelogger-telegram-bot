@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.2.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.15).**
+**Released through [v1.2.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.16).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -51,7 +51,9 @@ See the [integration review](docs/truenas-catalog-review.md) for the test plan.
 | [1.2.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.13) · shipped | Settings form | Validate credentials, authorization, identity and storage settings. |
 | [1.2.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.14) · shipped | Compose template | Separate production polling and CI diagnostics with synthetic credentials. |
 | [1.2.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.15) · shipped | Catalog tests | Verify metadata, settings and rendered Compose before publishing images. |
-| 1.2.16–1.2.18 | Assets, Custom App migration and platform regression tests | Verify migration and rollback on a disposable NAS. Prepare screenshots without private data. |
+| [1.2.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.16) · shipped | Catalog media | Prepare the icon and [illustrated examples](catalog/media/README.md) using synthetic data. |
+| 1.2.17 | Custom App migration | Preserve identity, settings, preferences and queued records through rollback. |
+| 1.2.18 | Platform regression tests | Exercise storage, migration, recreation and recovery on disposable infrastructure. |
 
 ## v1.3.x · Telegram interface
 

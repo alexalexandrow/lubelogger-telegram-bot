@@ -10,6 +10,8 @@ selects the upstream metadata tools and library. Catalog URLs, maintainer
 fields and the icon path follow the upstream format for a future submission.
 Refresh the digest, media and date before submitting the package.
 
+See the [catalog media](media/README.md) for the icon and sample conversations.
+
 ## Package layout
 
 | File | Purpose |
