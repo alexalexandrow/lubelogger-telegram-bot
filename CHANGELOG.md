@@ -8,6 +8,16 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-12
+
+### Added
+
+- Enabled private vulnerability reporting on GitHub and linked it from the
+  README and issue chooser. The [security policy](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.14/SECURITY.md)
+  covers supported versions, credential exposure and deployment settings.
+
+[Compare with 1.1.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.13...v1.1.14)
+
 ## [1.1.13] - 2026-12-12
 
 ### Added
@@ -215,7 +225,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.13...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.14...main
+[1.1.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.14
 [1.1.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.13
 [1.1.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12
 [1.1.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.11

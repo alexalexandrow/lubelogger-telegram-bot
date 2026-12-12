@@ -1,0 +1,4 @@
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/alexalexandrow/lubelogger-telegram-bot/security/advisories/new
+    about: Sign in to GitHub to contact the maintainer privately. Omit credentials and personal data.
