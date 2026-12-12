@@ -50,6 +50,9 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      amd64: ${{ steps.images.outputs.amd64 }}
+      arm64: ${{ steps.images.outputs.arm64 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -69,6 +72,7 @@ jobs:
       - name: Install verified Trivy
         run: bash .github/scripts/install-trivy.sh
       - name: Build and scan both architectures before publishing any tags
+        id: images
         env:
           IMAGE: ghcr.io/${{ github.repository }}
         run: |
@@ -83,6 +87,7 @@ jobs:
             ref="$IMAGE@$digest"
             bash .github/scripts/scan.sh "$arch" image --image-src remote --platform "linux/$arch" \
               --scanners vuln,secret "$ref"
+            echo "$arch=$digest" >> "$GITHUB_OUTPUT"
             refs+=("$ref")
           done
           docker buildx imagetools create -t "$IMAGE:$GITHUB_REF_NAME" \
@@ -97,12 +102,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Publish changelog entry
+      - name: Export and reload scanned Docker images
+        env:
+          AMD64_DIGEST: ${{ needs.publish.outputs.amd64 }}
+          ARM64_DIGEST: ${{ needs.publish.outputs.arm64 }}
+        run: bash .github/scripts/archive-images.sh
+      - name: Verify release downloads before and after publication
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 scripts/release_notes.py "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
-          gh release create "$GITHUB_REF_NAME" --verify-tag \
-            --title "LubeLogger Telegram Bot $GITHUB_REF_NAME" \
-            --notes-file "$RUNNER_TEMP/notes.md"
+        run: bash .github/scripts/publish-release.sh

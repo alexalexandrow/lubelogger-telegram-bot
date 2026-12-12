@@ -8,6 +8,17 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-12-12
+
+### Added
+
+- GitHub Releases include Docker archives for Linux AMD64 and ARM64, both
+  Compose templates and SHA256SUMS. Archives use the exact scanned manifests.
+- The release job reloads each archive with Docker and verifies the architecture,
+  image ID and source revision. It checks downloaded files before and after publication.
+
+[Compare with 1.1.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.7...v1.1.8)
+
 ## [1.1.7] - 2026-12-12
 
 ### Added
@@ -141,7 +152,8 @@ and patches cover fixes, documentation and maintenance.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.7...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.8...main
+[1.1.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.8
 [1.1.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.7
 [1.1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.2
 [1.1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.1
