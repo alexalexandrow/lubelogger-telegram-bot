@@ -150,6 +150,7 @@ or forbidden favorite is rejected.
 | `/last odo` | Show latest odometer record |
 | `/history [fuel, service or odo] [page]` | Browse private vehicle history |
 | `/export csv` or `/export pdf` | Private fuel and maintenance exports |
+| `/reminders` | List the active vehicle’s reminders privately |
 | `/report` | Private spending and consumption report |
 | `/status` | Check LubeLogger connectivity and queue status |
 | `/queue` | Show your pending records and failures requiring review |
@@ -233,6 +234,13 @@ summary with monthly bars. Omit the period for all available dates. Exports
 include fuel and service data. They are built in memory and sent as protected
 Telegram documents in your private chat. Keep downloaded copies private.
 Use a shorter period if a file exceeds the export limit.
+
+### Reminders
+
+Send `/reminders` in private to see current LubeLogger reminders for your
+active vehicle. A filled circle indicates a due date or mileage threshold
+has been reached. A hollow circle indicates an upcoming reminder. Manage
+completion in LubeLogger. See the [API assessment](docs/reminder-api.md).
 
 ### Groups
 

@@ -177,6 +177,8 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.7.x · Reminders and notifications
 
+**Block A complete.** See the [API review](docs/reminder-api.md).
+
 ### A · Reminder API
 
 | Release | Acceptance check |
