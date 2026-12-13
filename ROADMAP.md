@@ -58,7 +58,6 @@ a live Telegram exchange with the release candidate. Track HexOS separately.
 
 **Blocks A–C complete.** All eight releases shipped. The [private menu](README.md#private-chat-menu)
 and [group controls](README.md#groups) are covered by [dispatcher tests](tests/test_dispatch.py).
-Record review follows in v1.4.
 Localization remains planned for [v2.5](#v25x--localization).
 
 ### A · Commands and navigation
@@ -86,7 +85,8 @@ Localization remains planned for [v2.5](#v25x--localization).
 
 ## v1.4.x · Record entry
 
-**Blocks A and B complete.** Recovery and submitted record checks follow in block C.
+**Blocks A–C complete.** All eleven releases shipped. See [draft recovery](README.md#recovering-a-draft)
+and [corrections after submission](docs/record-corrections.md). Personal settings follow in v1.5.
 
 ### A · Review before saving
 

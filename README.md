@@ -116,6 +116,7 @@ fails, typed commands remain available.
 | `/queue` | Show your pending records and failures requiring review |
 | `/lang` | Change bot language (English / Italian) |
 | `/cancel` | Cancel active conversation |
+| `/resume` | Recover your private draft after a restart |
 
 ### Review before saving
 
@@ -135,6 +136,19 @@ meters before confirming. If a check times out, you can still queue the entry.
 Fuel previews show the price per volume unit to three decimal places. Enter
 the **total** paid. For a partial fill-up use `/fuel 45000 20 35 --partial`.
 Add `--missed` separately if you skipped recording the previous purchase.
+
+### Recovering a draft
+
+After a restart, send `/resume` first in your private chat. It restores the
+next guided question or issues a fresh preview for the original vehicle.
+Unconfirmed edits revert to the last validated value. A new command,
+navigation or `/cancel` clears the draft. One draft per user stays in SQLite
+until discarded, replaced or claimed for delivery. Protect the data directory
+and its backups as you would your service history.
+
+After confirmation, check LubeLogger and `/queue` before retrying an interrupted
+write. The bot consumes the draft before sending it. See [record corrections](docs/record-corrections.md)
+for handling saved entries.
 
 ### Usage examples
 
