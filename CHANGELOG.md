@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-13
+
+### Added
+
+- Edit numbers, dates and descriptions or toggle fuel flags. Each successful edit replaces the review token so previous confirmations cannot submit the draft.
+
+[Compare with 1.4.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.2...v1.4.3)
+
 ## [1.4.2] - 2026-12-13
 
 ### Added
@@ -483,7 +491,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.2...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.3...main
+[1.4.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.3
 [1.4.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.2
 [1.4.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.1
 [1.4.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.0

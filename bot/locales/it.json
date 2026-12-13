@@ -1,4 +1,7 @@
 {
+  "review_edit": "Inserisci un nuovo valore per {field}. Usa /cancel per annullare.",
+  "review_invalid": "Valore non valido. Riprova o usa /cancel.",
+  "review_long": "Accorcia la descrizione prima di salvare.",
   "review_save": "Conferma e salva",
   "review_expired": "Questo riepilogo non è più attivo.",
   "review_ready": "Dati del rifornimento inseriti.",

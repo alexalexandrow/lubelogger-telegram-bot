@@ -1,4 +1,7 @@
 {
+  "review_edit": "Enter a new value for {field}. Use /cancel to discard.",
+  "review_invalid": "Invalid value. Try again or use /cancel.",
+  "review_long": "Shorten the description before saving.",
   "review_save": "Confirm and save",
   "review_expired": "This review is no longer active.",
   "review_ready": "Fuel details entered.",

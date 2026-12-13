@@ -12,7 +12,9 @@ from telegram.ext import (
     CallbackQueryHandler,
     CommandHandler,
     ContextTypes,
+    MessageHandler,
     TypeHandler,
+    filters,
 )
 
 from bot.command_catalog import register_commands
@@ -22,7 +24,7 @@ from bot.handlers.help import help_command
 from bot.handlers.menu import menu_callback
 from bot.handlers.query import last_command, queue_command, status_command
 from bot.handlers.records import cancel_record, guard_prompt, records
-from bot.handlers.review import invalidate, review_action
+from bot.handlers.review import edit_text, invalidate, review_action
 from bot.handlers.settings import get_settings_handlers
 from bot.handlers.vehicle import get_vehicle_handlers
 from bot.health import PollingBot
@@ -129,7 +131,10 @@ def register_handlers(app: Application, config: BotConfig) -> None:
     app.add_handler(TypeHandler(Update, GroupGuard(config)), group=-100)
     app.add_handler(CallbackQueryHandler(guard_prompt, pattern=r"^fuel_"), group=-2)
     app.add_handler(TypeHandler(Update, invalidate), group=-4)
-    app.add_handler(CallbackQueryHandler(review_action, pattern=r"^review:[^:]+:(save|cancel)$"))
+    app.add_handler(
+        CallbackQueryHandler(review_action, pattern=r"^review:[^:]+:(save|cancel|edit:[a-z_]+)$")
+    )
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, edit_text))
     app.add_handler(records(auth), group=-1)
     app.add_handler(CommandHandler("cancel", cancel_record, filters=auth))
     app.add_handler(CallbackQueryHandler(menu_callback, pattern=r"^menu:"))

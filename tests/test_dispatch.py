@@ -410,3 +410,24 @@ async def test_review_scope_and_replay(app: Application) -> None:
     await confirm(app, "cancel")
     write.assert_awaited_once()
     assert not app.user_data[10]
+
+
+async def test_edit_validation_and_old_confirmation(app: Application) -> None:
+    await send(app, "/fuel 120 10 30")
+    draft, mid = app.user_data[10]["review"]
+    await confirm(app, "edit:liters")
+    await send(app, "-1")
+    assert app.user_data[10]["editing"] == "liters"
+    await send(app, "12,5")
+    await send(app, f"review:{draft.token}:save", button=True, message_id=mid)
+    await confirm(app, "edit:is_fill_to_full")
+    await confirm(app, "edit:date")
+    await send(app, "2099-01-01")
+    await send(app, "2024-01-01")
+    write = app.bot_data["lubelogger_client"].add_gas_record
+    write.assert_not_awaited()
+    await confirm(app)
+    write.assert_awaited_once()
+    vehicle, payload = write.await_args.args
+    assert vehicle == 5 and payload.fuel_consumed == 12.5 and payload.cost == 30
+    assert not payload.is_fill_to_full and payload.date == "2024-01-01"

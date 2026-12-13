@@ -30,14 +30,21 @@ def preview(draft: Draft, lang: str, units: DisplayUnits) -> str:
 
 
 def controls(draft: Draft, lang: str) -> InlineKeyboardMarkup:
+    edits = [
+        InlineKeyboardButton(
+            "✎ " + get_text("field_" + key, lang), callback_data=f"review:{draft.token}:edit:{key}"
+        )
+        for key in draft.fields
+    ]
     return InlineKeyboardMarkup(
         [
+            *[edits[i : i + 2] for i in range(0, len(edits), 2)],
             [
                 InlineKeyboardButton(
                     get_text(label, lang), callback_data=f"review:{draft.token}:{action}"
                 )
                 for label, action in (("review_save", "save"), ("menu_cancel", "cancel"))
-            ]
+            ],
         ]
     )
 
@@ -46,6 +53,9 @@ async def issue(
     message: Message, context: ContextTypes.DEFAULT_TYPE, draft: Draft, lang: str
 ) -> None:
     text = preview(draft, lang, get_display_units(context.bot_data))
+    if len(text.encode("utf-16-le")) > 8192:
+        await message.reply_text(get_text("review_long", lang))
+        return
     sent = await message.reply_text(text, reply_markup=controls(draft, lang))
     context.user_data["review"] = (draft, sent.message_id)
 
@@ -73,6 +83,7 @@ async def invalidate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         query and (query.data or "").startswith(("menu:", "lang:", "vehicle:", "add:"))
     ):
         context.user_data.pop("review", None)
+        context.user_data.pop("editing", None)
 
 
 async def review_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -88,8 +99,23 @@ async def review_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     ):
         await query.answer(get_text("review_expired", lang))
         return
-    draft, _ = context.user_data.pop("review")
+    draft, _ = current
     await query.answer()
+    if action.startswith("edit:"):
+        key = action[5:]
+        if key not in draft.fields:
+            return
+        if isinstance(draft.fields[key], bool):
+            await replace_field(query.message, context, draft, key, not draft.fields[key], lang)
+        else:
+            context.user_data["editing"] = key
+            await query.edit_message_text(
+                get_text("review_edit", lang, field=get_text("field_" + key, lang))
+            )
+        return
+    if context.user_data.get("editing"):
+        return
+    context.user_data.pop("review")
     if action != "save":
         await query.edit_message_text(get_text("conversation_cancelled", lang))
         return
@@ -111,3 +137,35 @@ async def review_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
             else get_text(kind + "_queued", lang)
         )
     await query.edit_message_text(text)
+
+
+async def replace_field(
+    message: Message,
+    context: ContextTypes.DEFAULT_TYPE,
+    draft: Draft,
+    key: str,
+    value: str | bool,
+    lang: str,
+) -> None:
+    fields = {**draft.fields, key: value}
+    try:
+        model = type(draft.record())
+        updated = Draft.create(draft.owner, draft.chat, draft.vehicle, model.model_validate(fields))
+    except ValueError:
+        await message.reply_text(get_text("review_invalid", lang))
+        return
+    await issue(message, context, updated, lang)
+    if context.user_data["review"][0].token == updated.token:
+        context.user_data.pop("editing", None)
+
+
+async def edit_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    key = context.user_data.get("editing")
+    if not key or update.effective_chat.type != ChatType.PRIVATE:
+        return
+    draft, _ = context.user_data["review"]
+    lang = await context.bot_data["config_store"].get_language(draft.owner)
+    value = update.message.text.strip()
+    if key in ("cost", "liters"):
+        value = value.replace(",", ".")
+    await replace_field(update.message, context, draft, key, value, lang)
