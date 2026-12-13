@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.4] - 2026-12-13
+
+### Changed
+
+- Provide German messages and typed ja and nein. Exercise private and group language changes with separate SQLite profiles and check button lengths.
+
+[Compare with 1.12.3](https://github.com/alexalexandrow/odobot/compare/v1.12.3...v1.12.4)
+
 ## [1.12.3] - 2026-12-13
 
 ### Changed
@@ -1085,7 +1093,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.3...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.4...main
+[1.12.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.4
 [1.12.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.3
 [1.12.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.2
 [1.12.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.1

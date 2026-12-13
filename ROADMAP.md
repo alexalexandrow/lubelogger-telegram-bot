@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.12.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.3).**
+**Released through [v1.12.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.4).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization expands in
@@ -371,7 +371,7 @@ Use `/lang` to change the language for your account.
 
 | Target | Acceptance check |
 | --- | --- |
-| 1.12.4 | German (de). Verify long labels and typed ja and nein. |
+| [1.12.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.4) · shipped | German (de). Verify long labels and typed ja and nein. |
 | 1.12.5 | Polish (pl). Verify diacritics and typed tak and nie. |
 | 1.12.6 | Spanish (es). Verify accents and typed sí and no. |
 | 1.12.7 | French (fr). Verify apostrophes and typed oui and non. |

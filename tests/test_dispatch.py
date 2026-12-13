@@ -1059,3 +1059,24 @@ async def test_release_links(app: Application, lang: str, label: str) -> None:
         assert label in text and project["license"] in text
         assert f"{repo}/blob/{tag}/LICENSE" in text
         assert f"{repo}/releases/download/{tag}/odobot-{tag}-source.tar.gz" in text
+
+
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+async def test_language_scope(app: Application, tmp_path: Path, lang: str) -> None:
+    from bot.i18n import get_text
+    from bot.services.database import init_db
+
+    path = str(tmp_path / "users.db")
+    await init_db(path)
+    store = ConfigStore(path)
+    app.bot_data["config_store"] = store
+    other = "it" if lang == "en" else "en"
+    await store.set_language(11, other)
+    for chat, prefix, suffix in [(10, "", ""), (-100, "group:", "@log_bot")]:
+        result = await send(app, "/lang" + suffix, chat=chat)
+        data = f"{prefix}lang:{lang}"
+        assert data in str(result["reply_markup"])
+        changed = await send(app, data, chat=chat, button=True)
+        assert changed["text"] == get_text("lang_changed", lang, language=SUPPORTED_LANGUAGES[lang])
+        assert await store.get_language(10) == lang
+        assert await store.get_language(11) == other

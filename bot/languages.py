@@ -5,4 +5,5 @@ SUPPORTED_LANGUAGES = {
     "it": "Italiano",
     "ru": "Русский",
     "lv": "Latviešu",
+    "de": "Deutsch",
 }

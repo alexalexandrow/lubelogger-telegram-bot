@@ -63,3 +63,10 @@ def test_typed_answers(lang: str) -> None:
 
     for key, expected in [("fuel_yes_button", True), ("fuel_no_button", False)]:
         assert _parse_yes_no(get_text(key, lang).split()[-1].upper(), lang) is expected
+
+
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+def test_button_labels(lang: str) -> None:
+    for key, label in _load(lang).items():
+        if key.startswith(("menu_", "add_")) or key.endswith("_button"):
+            assert len(label) <= 32, key
