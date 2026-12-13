@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.12.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.0).**
+**Released through [v1.12.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.1).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization expands in
@@ -356,7 +356,7 @@ Russian and Latvian come first for the existing installation in Latvia.
 | Target | Acceptance check |
 | --- | --- |
 | [1.12.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.0) · shipped | Use one language registry for the selector, private and group callbacks, Telegram command descriptions and settings backups. Keep existing English and Italian choices valid. |
-| 1.12.1 | Run CI for every registered locale. Reject missing, extra, empty or duplicate keys and incompatible placeholders. Verify English fallback. |
+| [1.12.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.1) · shipped | Run CI for every registered locale. Reject missing, extra, empty or duplicate keys and incompatible placeholders. Verify English fallback. |
 
 ### B · Russian and Latvian
 

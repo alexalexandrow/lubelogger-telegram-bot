@@ -7,6 +7,7 @@ from string import Formatter
 import pytest
 
 from bot.i18n import _cache, _load, get_text, get_text_with_units
+from bot.languages import SUPPORTED_LANGUAGES
 from bot.units import DISPLAY_UNITS_KEY, DisplayUnits
 
 UNIT_KEYS = [
@@ -77,7 +78,7 @@ class TestGetText:
         )
         assert result == "✓ Fuel record saved: 12.5 gal @ $45.90, odo 45000 mi"
 
-    @pytest.mark.parametrize("lang", ["en", "it"])
+    @pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
     @pytest.mark.parametrize("key", UNIT_KEYS)
     def test_unit_keys_use_unit_placeholders(self, key: str, lang: str) -> None:
         placeholders = _placeholders(_load(lang)[key])
@@ -89,11 +90,11 @@ class TestGetText:
         for key, template in english.items():
             assert _placeholders(template) == _placeholders(italian[key]), key
 
-    @pytest.mark.parametrize("lang", ["en", "it"])
+    @pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
     def test_locales_have_no_hardcoded_currency(self, lang: str) -> None:
         assert not [key for key, text in _load(lang).items() if "€" in text]
 
-    @pytest.mark.parametrize("lang", ["en", "it"])
+    @pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
     def test_locales_no_longer_mention_km(self, lang: str) -> None:
         assert not [key for key, text in _load(lang).items() if "km" in key or "km" in text]
 
