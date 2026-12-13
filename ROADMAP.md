@@ -243,7 +243,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.10.x · Quality and test coverage
 
-**Complete through block C (v1.10.13).** See [test results](docs/testing.md).
+**Complete through block D (v1.10.18).** See [test results](docs/testing.md).
 
 ### A · Runtime and diagnostics
 

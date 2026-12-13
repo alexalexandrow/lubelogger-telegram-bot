@@ -38,3 +38,14 @@ revoked access, delivery conflicts and damaged SQLite state. Run
 `bash .github/scripts/check-legacy.sh` to repeat both legacy round trips.
 
 Local Python 3.15 results with 559 passing tests covered 97.86% of lines, 93.98% of branches and 97.07% combined.
+
+### Block D · v1.10.18
+
+Generated examples check exact costs by currency, charge intervals and CSV
+escaping. Boundary tests exercise leap dates, DST, document limits, long
+messages, restart prompts and command-line exits. Both downloaded reports
+from [CI](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49129916833)
+show zero missed statements and branches. The four baseline exclusions are
+unchanged. Python 3.11 counts 3,250 statements and 3.15 counts 3,226.
+
+Local Python 3.15 results with 595 passing tests covered 100.00% of lines, 100.00% of branches and 100.00% combined.
