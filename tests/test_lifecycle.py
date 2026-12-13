@@ -59,3 +59,48 @@ def test_startup_errors(application: MagicMock) -> None:
             main.main()
     assert exc.value.code == 1
     application.run_polling.assert_called_once()
+
+
+@pytest.mark.parametrize("retention", [None, 0, 7])
+async def test_jobs(application: MagicMock, retention: int | None) -> None:
+    from types import SimpleNamespace
+
+    config = main.load_config()
+    config.sent_retention_days = retention or 0
+    if retention is None:
+        application.job_queue = None
+    main.main()
+    with patch.object(main, "LubeLoggerClient", return_value=AsyncMock()):
+        await application.post_init(application)
+    if retention is None:
+        assert application.bot_data["default_zone"] == config.tz
+        return
+    jobs = {c.args[0].__name__: c for c in application.job_queue.run_repeating.call_args_list}
+    assert jobs["notify"].kwargs == {"interval": 900, "first": 90}
+    assert jobs["retry_queue_job"].kwargs["interval"] == config.queue_retry_interval
+    assert ("cleanup" in jobs) == bool(retention)
+    if retention:
+        queue = AsyncMock()
+        await jobs["cleanup"].args[0](SimpleNamespace(bot_data={"queue_service": queue}))
+        queue.prune_sent.assert_awaited_once_with(retention)
+
+
+async def test_telegram_failure_isolation() -> None:
+    from types import SimpleNamespace
+
+    from telegram.error import TelegramError
+
+    bot = AsyncMock()
+    bot.send_message.side_effect = [TelegramError("offline"), None]
+    store = AsyncMock()
+    store.get_language.return_value = "en"
+    items = [SimpleNamespace(user_id=i) for i in (10, 11)]
+    await main._notify_users(bot, store, items, "queue_synced", "queue_synced_multi")
+    assert [c.kwargs["chat_id"] for c in bot.send_message.await_args_list] == [10, 11]
+    await main.error_handler(None, SimpleNamespace(error=None))
+    message = AsyncMock()
+    message.reply_text.side_effect = TelegramError("offline")
+    await main.error_handler(
+        SimpleNamespace(effective_message=message), SimpleNamespace(error=ValueError("private"))
+    )
+    assert "private" not in message.reply_text.await_args.args[0]
