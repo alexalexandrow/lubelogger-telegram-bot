@@ -30,3 +30,11 @@ They exercise retries, invalid drafts, cancellations, unavailable vehicles,
 time zone selection and removal of inaccessible favorites from backups.
 
 Local Python 3.15 results with 530 passing tests covered 95.90% of lines, 89.35% of branches and 94.56% combined.
+
+### Block C · v1.10.13
+
+Failure tests cover malformed API data, retries after uncertain writes,
+revoked access, delivery conflicts and damaged SQLite state. Run
+`bash .github/scripts/check-legacy.sh` to repeat both legacy round trips.
+
+Local Python 3.15 results with 559 passing tests covered 97.86% of lines, 93.98% of branches and 97.07% combined.

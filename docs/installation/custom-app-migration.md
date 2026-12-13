@@ -40,7 +40,9 @@ docker run --rm --network none --read-only --cap-drop ALL \
 Match the numeric identity to your dataset. Allow enough scratch space for
 one complete database and its journals. The command checks SQLite integrity
 and schema on temporary copies. It reports preference and queue counts and
-a SHA256 fingerprint of both tables. Treat the output as private. It never
+a SHA256 fingerprint covering user configuration, queue, preferences, drafts
+and subscriptions. Compare both copies with the same bot version because
+v1.10.13 extended the fingerprint. Treat the output as private. It never
 prints messages, credentials, IDs or payloads. Exit 0 means matching data,
 1 means different data and 2 means validation could not finish. Stop on any
 nonzero result. Compare before starting the new app because normal delivery
