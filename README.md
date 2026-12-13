@@ -79,7 +79,18 @@ Send `/start` to choose a vehicle, check recent records, inspect connectivity
 and queued entries, switch languages or open help. **Back** reopens the
 selector after a choice. **Main menu** returns to the start screen.
 
-Send `/fuel`, `/service` or `/odo` without arguments for guided entry.
+Choose **My vehicle** for the latest odometer reading and fill-up. If
+LubeLogger is offline, the card shows the saved vehicle ID. If the vehicle
+was removed, use **Choose vehicle** to select another one.
+
+Tap **Add fuel**, **Add service** or **Add mileage** to start guided entry.
+**Back** discards the draft and reopens the card. If you have switched
+vehicles since opening a card, reopen **My vehicle** to get current buttons.
+
+Open **Help** and tap a command for a copyable example. Viewing an example
+does not send it. Replace the sample values before submitting it.
+
+You can also send `/fuel`, `/service` or `/odo` without arguments for guided entry.
 Only one draft is active. Starting another command from the list, returning
 to the menu or choosing **Cancel** discards unfinished input. Saved and
 queued records are unaffected. Use the latest prompt for fuel answers.
@@ -94,7 +105,7 @@ fails, typed commands remain available.
 | Command | Description |
 |---------|-------------|
 | `/start` | Open the main menu in private chats |
-| `/help` | Show available commands and usage |
+| `/help` | Browse commands and examples in private chats |
 | `/vehicle` | Select active vehicle via inline keyboard |
 | `/fuel <odo> <quantity> <cost> [options]` | Log a fuel fill-up; optional `--date YYYY-MM-DD` and `--missed` |
 | `/service <odo> "<desc>" <cost>` | Log a maintenance record |

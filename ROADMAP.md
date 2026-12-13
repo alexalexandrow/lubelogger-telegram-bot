@@ -56,7 +56,7 @@ a live Telegram exchange with the release candidate. Track HexOS separately.
 
 ## v1.3.x · Telegram interface
 
-**Block A complete.** Next up is the active vehicle card in block B.
+**Blocks A and B complete.** Group button restrictions and regression tests follow in block C.
 Localization remains planned for [v2.5](#v25x--localization).
 
 ### A · Commands and navigation
