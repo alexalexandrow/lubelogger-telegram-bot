@@ -295,6 +295,8 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.11.x · OdoBot
 
+**Blocks A–D complete.** The next milestone is [localization](#v112x--localization).
+
 [1.11.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0)
 introduces the OdoBot name across GitHub, GHCR, Telegram messages, PDF
 reports and the TrueNAS package. See the [upgrade notes](README.md#updating-the-bot).
@@ -331,6 +333,9 @@ for the retained upstream branch and rollback images.
 
 ### D · Contribution and independence
 
+**Block D complete.** The [contribution guide](CONTRIBUTING.md) and [release verification](docs/release-readiness.md#independent-release-verification)
+cover the tagged build, source, image comparison and rollback checks.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.11.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.7) · shipped | Document architecture, contributions and release checks. |
@@ -342,7 +347,7 @@ The rename preserved the existing repository and history.
 ## v1.12.x · Localization
 
 This brings the former v2.5 plan forward. English and Italian are available
-today through `/lang`. Each has 198 message keys in v1.11.0. English is
+today through `/lang`. Each has 203 message keys in v1.11.8. English is
 the fallback. The six new languages below are proposed in delivery order.
 Russian and Latvian come first for the existing installation in Latvia.
 

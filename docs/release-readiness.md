@@ -111,3 +111,18 @@ this project. A running installation needs Telegram and LubeLogger.
 5. Keep live Telegram, HexOS and TrueNAS installation checks separate.
    See the [platform test record](platform-regression.md) for what has
    been exercised on an actual appliance.
+
+### 1.11.8 verification record
+
+On 2026-12-13 the release passed both architecture comparisons. Public
+downloads of both images, both Compose files and the source archive matched
+SHA256SUMS. A clean local build from the tag imported the application
+offline with a read-only root filesystem. With Podman, use
+`podman build --format docker -t odobot:local .` to preserve the Docker
+health check. The default OCI build omitted that instruction in this test.
+
+The local suite passed 602 tests with 3,236 measured statements and 830
+branch outcomes covered. The TrueNAS library 2.3.23 at revision
+`ca83c6a5a95b0825d1431d02cde121bfaedeb645` rendered eight valid Compose
+variants and rejected 21 invalid inputs. Live Telegram and NAS installations
+were outside this run.

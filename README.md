@@ -495,6 +495,9 @@ and [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components.
 
 ## Maintainer releases
 
+See [independent release verification](docs/release-readiness.md#independent-release-verification)
+for source comparison, Podman builds and installation checks.
+
 Update the [roadmap](ROADMAP.md) when a milestone changes. Update the project
 version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
