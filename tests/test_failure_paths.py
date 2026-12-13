@@ -1,13 +1,25 @@
 """API, delivery and storage failures with synthetic records."""
 
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import httpx
 import pytest
 
-from bot.exceptions import LubeLoggerResponseError, LubeLoggerUnreachableError
+from bot.exceptions import LubeLoggerApiError, LubeLoggerResponseError, LubeLoggerUnreachableError
+from bot.main import retry_queue_job
+from bot.models.payloads import (
+    GasRecordPayload,
+    OdometerRecordPayload,
+    ServiceRecordPayload,
+    complete_record,
+    record_matches,
+)
 from bot.services.assistance import last_mileage
+from bot.services.database import init_db
 from bot.services.lubelogger_client import LubeLoggerClient, _decode_api_response
+from bot.services.queue_service import QueueService, submit_record
 
 
 @pytest.mark.parametrize("body", [b"private", b"[]", b'{"success":[]}'])
@@ -53,3 +65,65 @@ async def test_bad_history_reading(reading: str) -> None:
     client = AsyncMock()
     client.get_latest_odometer.return_value = row
     assert await last_mileage(client, 5) is None
+
+
+async def test_uncertain_write_reconciles_once(tmp_path: Path) -> None:
+    path = str(tmp_path / "data.db")
+    await init_db(path)
+    queue = QueueService(path)
+    client = AsyncMock()
+    client.add_odometer_record.side_effect = LubeLoggerUnreachableError("timeout")
+    client.odometer_record_exists.side_effect = [LubeLoggerApiError(503, "offline"), True]
+    payload = OdometerRecordPayload(date="2026-01-01", odometer=21)
+    assert not await submit_record(client, queue, 10, 5, payload)
+    assert await queue.has_pending(10, 5, payload)
+    assert not await queue.has_pending(11, 5, payload)
+    assert not await queue.has_pending(10, 5, payload.model_copy(update={"odometer": 22}))
+    result = await queue.flush(client)
+    assert (result.sent, result.failed, result.remaining) == (1, 0, 0)
+    client.add_odometer_record.assert_awaited_once()
+
+
+async def test_invalid_payload_notifies_owner(tmp_path: Path) -> None:
+    path = str(tmp_path / "queue.db")
+    await init_db(path)
+    queue = QueueService(path)
+    await queue.enqueue(10, 5, "odometer", "broken")
+    assert not await queue.has_pending(10, 5, OdometerRecordPayload(date="2026-01-01", odometer=1))
+    store = AsyncMock()
+    store.get_language.return_value = "en"
+    client = AsyncMock()
+    ctx = SimpleNamespace(
+        bot=AsyncMock(),
+        bot_data=dict(queue_service=queue, config_store=store, lubelogger_client=client),
+    )
+    await retry_queue_job(ctx)
+    await retry_queue_job(ctx)
+    assert await queue.get_failed_count(10) == 1
+    assert not client.mock_calls
+    ctx.bot.send_message.assert_awaited_once()
+    assert ctx.bot.send_message.await_args.kwargs["chat_id"] == 10
+
+
+def test_record_fingerprints() -> None:
+    row = dict(date="2026-01-01", odometer=10)
+    service = ServiceRecordPayload(**row, description="Oil", cost=5)
+    assert not complete_record(service, row)
+    assert not record_matches(
+        service, {**row, "date": "2025-01-01", "description": "Oil", "cost": 5}
+    )
+    assert not record_matches(service, {**row, "odometer": 11, "description": "Oil", "cost": 5})
+    gas = GasRecordPayload(**row, fuelConsumed=1, cost=5)
+    row.update(fuelConsumed="1,0", cost="5")
+    assert complete_record(gas, row) and record_matches(gas, row)
+    for field, value in [
+        ("missedFuelUp", "maybe"),
+        ("odometer", None),
+        ("cost", True),
+        ("fuelConsumed", "bad"),
+    ]:
+        changed = {**row, field: value}
+        assert not complete_record(gas, changed)
+        assert not record_matches(gas, changed)
+    assert complete_record(gas, {**row, "isFillToFull": False})
+    assert not record_matches(gas, {**row, "isFillToFull": False})
