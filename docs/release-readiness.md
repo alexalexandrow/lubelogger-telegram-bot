@@ -84,3 +84,30 @@ used v1.2.16 and v1.2.17. It does not establish a live v1.9.2 installation.
   from evidence and keep real credentials out of screenshots.
 - [ ] Check duplicate requests, then follow the [submission sequence](../ROADMAP.md#v200--ready-for-integration-and-submission).
   Record the App Request and review links when available.
+
+## Independent release verification
+
+A release starts from the OdoBot tag. It needs no checkout, credentials
+or image from the original author. It still uses GitHub, GHCR, the
+Python and Alpine registries, uv, PyPI, the TrueNAS validator and
+[historical images](release-recovery.md#historical-references) owned by
+this project. A running installation needs Telegram and LubeLogger.
+
+1. Check out the tag, run the [contribution checks](../CONTRIBUTING.md)
+   and validate the installation template with
+   `bash .github/scripts/check-truenas.sh`.
+2. Run `bash .github/scripts/check-legacy.sh` with historical tags available.
+   Compare the pinned catalog with `bash .github/scripts/check-catalog.sh --upstream`
+   on a disposable runner. This checks templates only.
+3. Review both scanned manifests and the offline candidate tests. The
+   [archive job](../.github/scripts/archive-images.sh) reloads each image,
+   checks its architecture, revision and license, then compares the app,
+   notices and dependency metadata to the source tarball without starting
+   either container.
+4. Download the source, image archives, both YAML files and SHA256SUMS
+   as an anonymous user. Run `sha256sum --strict -c SHA256SUMS`. Check
+   that the source commit matches the tag and both OCI revisions.
+   Confirm that the stable aliases point at the release index.
+5. Keep live Telegram, HexOS and TrueNAS installation checks separate.
+   See the [platform test record](platform-regression.md) for what has
+   been exercised on an actual appliance.
