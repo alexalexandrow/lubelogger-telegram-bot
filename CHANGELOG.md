@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.18] - 2026-12-13
+
+### Added
+
+- Exercise CLI exits, recovery prompts, ownership checks, safe menu fallbacks, long messages and heartbeat failures. Verify full line and branch coverage on Python 3.11 and 3.15.
+
+[Compare with 1.10.17](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.17...v1.10.18)
+
 ## [1.10.17] - 2026-12-13
 
 ### Added
@@ -931,7 +939,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.17...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.18...main
+[1.10.18]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.18
 [1.10.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.17
 [1.10.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.16
 [1.10.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.15
