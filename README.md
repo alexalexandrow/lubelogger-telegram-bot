@@ -445,7 +445,14 @@ These tests require no bot token or live NAS.
 
 ### Adding a language
 
-Create a JSON file in `bot/locales/` with the same keys as `en.json`. Add the language to `SUPPORTED_LANGUAGES` and the callback pattern in `bot/handlers/settings.py`.
+English and Italian are available through `/lang`. The
+[v1.12.x localization plan](ROADMAP.md#v112x--localization) lists proposed languages.
+
+For the current implementation, match the keys and placeholders in
+`bot/locales/en.json`. Update the selector and callback pattern in
+`bot/handlers/settings.py`, command descriptions in `bot/command_catalog.py`,
+backup validation in `bot/models/preferences.py` and typed answers in
+`bot/handlers/fuel.py`. Extend the locale and dispatch tests.
 
 ### Tech stack
 

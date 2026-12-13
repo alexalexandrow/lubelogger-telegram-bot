@@ -3,8 +3,8 @@
 **Released through [v1.11.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
-and target v2.0.1 for the first catalog listing. Localization is planned
-for v2.5 and AI-assisted receipt entry for v2.8.
+and target v2.0.1 for the first catalog listing. Localization expands in
+[v1.12.x](#v112x--localization) and AI-assisted receipt entry for v2.8.
 
 The [changelog](CHANGELOG.md) records shipped changes. Numbers in the planning
 tables identify work items. Actual release tags may shift as fixes ship.
@@ -58,7 +58,7 @@ a live Telegram exchange with the release candidate. Track HexOS separately.
 
 **Blocks A–C complete.** All eight releases shipped. The [private menu](README.md#private-chat-menu)
 and [group controls](README.md#groups) are covered by [dispatcher tests](tests/test_dispatch.py).
-Localization remains planned for [v2.5](#v25x--localization).
+Localization moved to [v1.12.x](#v112x--localization).
 
 ### A · Commands and navigation
 
@@ -299,6 +299,66 @@ and [corrections after submission](docs/record-corrections.md).
 introduces the OdoBot name across GitHub, GHCR, Telegram messages, PDF
 reports and the TrueNAS package. See the [upgrade notes](README.md#updating-the-bot).
 
+The original independence proposal also covered the following work.
+These items are proposed and do not block localization.
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.11.1 | Review license notices and upstream attribution across source, images and releases. |
+| 1.11.2 | Review merged branches and stale references. Preserve the branch backing upstream PR #15 while it is open. |
+| 1.11.3 | Review inherited files and remove obsolete setup instructions after checking active references. |
+| 1.11.4 | Reconcile the architecture guide with current modules and document contribution and release checks. |
+| 1.11.5 | Verify independent builds, registry access, rollback images and installation links. Document remaining dependencies. |
+
+Leaving the GitHub fork network requires a separate owner decision.
+The rename preserved the existing repository and history.
+
+## v1.12.x · Localization
+
+This brings the former v2.5 plan forward. English and Italian are available
+today through `/lang`. Each has 198 message keys in v1.11.0. English is
+the fallback. The six new languages below are proposed in delivery order.
+Russian and Latvian come first for the existing installation in Latvia.
+
+### A · Language infrastructure
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.12.0 | Use one language registry for the selector, private and group callbacks, Telegram command descriptions and settings backups. Keep existing English and Italian choices valid. |
+| 1.12.1 | Run CI for every registered locale. Reject missing, extra, empty or duplicate keys and incompatible placeholders. Verify English fallback. |
+
+### B · Russian and Latvian
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.12.2 | Russian (ru). Test Cyrillic text, guided input, typed да and нет, and private reports. |
+| 1.12.3 | Latvian (lv). Test diacritics, guided input, typed jā and nē, and private reports. |
+
+### C · Additional languages
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.12.4 | German (de). Verify long labels and typed ja and nein. |
+| 1.12.5 | Polish (pl). Verify diacritics and typed tak and nie. |
+| 1.12.6 | Spanish (es). Verify accents and typed sí and no. |
+| 1.12.7 | French (fr). Verify apostrophes and typed oui and non. |
+
+Each language release must pass the shared translation checks. Exercise
+`/start`, `/help`, `/lang`, guided records, validation errors, confirmation,
+notifications and PDF glyphs. Verify that changing one user's language
+leaves another user's settings intact. Keep command names stable.
+
+### D · Detection and regional formats
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.12.8 | Initialize new users from Telegram language codes, including regional variants. Fall back to English. Preserve manual choices and existing profiles across restarts. |
+| 1.12.9 | Localize displayed dates in messages and reports. Keep ISO dates in commands, storage, CSV and API requests. |
+| 1.12.10 | Format displayed numbers and currency amounts by locale. Preserve configured units, currency, precision and machine-readable values. |
+| 1.12.11 | Run the eight-language regression suite, including backup round trips and offline delivery. Publish the language matrix and contributor instructions. |
+
+Check Dependabot after each block and update the documentation when clear.
+
 ## v2.0.x · TrueNAS Community catalog
 
 These are bot versions. TrueNAS assigns a separate catalog package version.
@@ -320,21 +380,6 @@ Acceptance and timing depend on the catalog maintainers.
 - [ ] Mark inclusion complete only after merge, catalog publication and a
   successful installation from Discover Apps. Until then, keep the status
   pending and continue supporting Custom App installs. Verify HexOS separately.
-
-## v2.5.x · Localization
-
-Planned work from the original v1.3 block A. Existing English and Italian
-support continues throughout the earlier milestones.
-
-| Target | Original ID | Deliverable and check |
-| --- | --- | --- |
-| 2.5.0 | 1.3.0 | Shared language registry. Adding a locale updates selection and callback handling together. |
-| 2.5.1 | 1.3.1 | Russian. Complete guided entry with buttons and typed yes/no answers. |
-| 2.5.2 | 1.3.2 | Latvian. Verify guided entry, help and validation errors. |
-| 2.5.3 | 1.3.3 | Detect Telegram language on first use and preserve manual choices after restart. |
-| 2.5.4 | 1.3.4 | Display regional dates while preserving stored dates. |
-| 2.5.5 | 1.3.5 | Format regional numbers and currencies without changing amounts or units. |
-| 2.5.6 | 1.3.6 | Fail CI on missing translations or mismatched placeholders across all four languages. |
 
 ## v2.8.x · AI and automation
 
