@@ -3,8 +3,8 @@
 **Released through [v1.12.11](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
-and target v2.0.1 for the first catalog listing. Localization expands in
-[v1.12.x](#v112x--localization) and AI-assisted receipt entry for v2.8.
+and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
+AI-assisted receipt entry remains planned for v2.8.
 
 The [changelog](CHANGELOG.md) records shipped changes. Numbers in the planning
 tables identify work items. Actual release tags may shift as fixes ship.
@@ -295,7 +295,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.11.x · OdoBot
 
-**Blocks A–D complete.** The next milestone is [localization](#v112x--localization).
+**Blocks A–D complete.** [Localization](#v112x--localization) followed in v1.12.x.
 
 [1.11.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0)
 introduces the OdoBot name across GitHub, GHCR, Telegram messages, PDF
@@ -346,7 +346,8 @@ The rename preserved the existing repository and history.
 
 ## v1.12.x · Localization
 
-English is the fallback. Russian and Latvian joined Italian and English in block B.
+**Blocks A–D complete.** The [language matrix](docs/localization.md) covers all eight languages.
+English is the fallback for unsupported Telegram language codes.
 Use `/lang` to change the language for your account.
 
 ### A · Language infrastructure
@@ -385,6 +386,9 @@ leaves another user's settings intact. Keep command names stable.
 
 ### D · Detection and regional formats
 
+**Block D complete.** The final suite passed 823 tests, including private and group delivery,
+backup restores, reports and localized validation.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.12.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.8) · shipped | Initialize new users from Telegram language codes, including regional variants. Fall back to English. Preserve manual choices and existing profiles across restarts. |
@@ -392,7 +396,7 @@ leaves another user's settings intact. Keep command names stable.
 | [1.12.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.10) · shipped | Format displayed numbers and currency amounts by locale. Preserve configured units, currency, precision and machine-readable values. |
 | [1.12.11](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11) · shipped | Run the eight-language regression suite, including backup round trips and offline delivery. Publish the language matrix and contributor instructions. |
 
-Check Dependabot after each block and update the documentation when clear.
+Dependabot checks after all four blocks found no new alerts, pull requests or comments.
 
 ## v2.0.x · TrueNAS Community catalog
 

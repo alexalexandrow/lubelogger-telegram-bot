@@ -98,8 +98,11 @@ queued records are unaffected. Use the latest prompt for fuel answers.
 
 At startup the bot registers the same commands used by `/help`. Telegram
 uses its client language for the command list (English fallback).
-`/lang` controls the bot's replies and buttons separately. If registration
-fails, typed commands remain available.
+On first contact, new profiles use the Telegram language when supported.
+Existing profiles keep their saved language after an upgrade. Use `/lang`
+to change replies, buttons, reports and display formats. If registration
+fails, typed commands remain available. See the [language matrix](docs/localization.md)
+for examples. Keep dates in commands in `YYYY-MM-DD` format.
 
 ## Personal settings
 
