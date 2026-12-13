@@ -116,7 +116,9 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.5.x · Personal settings
 
-**Blocks A and B complete.** Family access and preference portability follow in block C.
+**Blocks A–C complete.** All ten releases shipped. See [personal settings](README.md#personal-settings),
+[family access](docs/configuration.md#family-and-vehicle-access) and
+[preference backups](README.md#export-and-restore). Next up is read-only history in v1.6.
 
 ### A · Personal settings
 

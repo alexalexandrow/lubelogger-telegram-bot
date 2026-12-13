@@ -8,7 +8,7 @@ state in SQLite. LubeLogger remains the source of vehicle history.
 
 1. [Startup](../bot/main.py) loads [settings](../bot/config.py), initializes
    SQLite and schedules queue retries and cleanup. The process uses the configured
-   time zone to interpret record dates.
+   time zone unless the sender has a personal override for that update.
 2. [GroupGuard](../bot/middleware/group_guard.py) runs before command handlers.
    It checks the sender and chat restrictions for messages and callbacks.
    In private chats, users can complete guided entry. In groups, submit a
@@ -18,7 +18,12 @@ state in SQLite. LubeLogger remains the source of vehicle history.
    [parser](../bot/services/command_parser.py) and [models](../bot/models/)
    turn command arguments into a validated fuel, service or odometer payload.
    Unit labels affect display only.
-4. [submit_record](../bot/services/queue_service.py) calls the
+4. The [private review](../bot/handlers/review.py) checks mileage and duplicates.
+   Confirmation consumes the matching SQLite token before sending. A crash
+   between that transaction and delivery requires checking the vehicle and queue.
+   [Recovery](../bot/handlers/recovery.py) recreates an unfinished prompt or
+   issues a fresh preview without submitting it.
+5. [submit_record](../bot/services/queue_service.py) calls the
    [API client](../bot/services/lubelogger_client.py). A confirmed write
    succeeds immediately. A definite rejection returns an error to the user.
    If the outcome is uncertain, the bot checks vehicle history before it
@@ -36,6 +41,7 @@ the process. A retry checks history before sending another write.
 | Matching record found or write confirmed | Mark the row sent |
 | Server unreachable | Stop the current pass and keep pending rows |
 | API or response error during retry | Count the attempt and mark failed at the limit |
+| User or vehicle access revoked | Keep pending without contacting the server |
 | Invalid stored payload | Mark failed immediately |
 
 History matching cannot distinguish every pair of identical entries. Review
@@ -62,7 +68,9 @@ with the process stopped so SQLite sidecar files are included.
 Stop the old bot and back up the entire data directory before switching
 images. Starting with v1.2.0, startup records the schema revision in SQLite
 `PRAGMA user_version`. Revision 1 adopts the existing 1.1 tables without
-rewriting their rows. No manual SQL or new environment variable is needed.
+rewriting their rows. Two independent extension tables, `entry_drafts_v1`
+and `preferences_v1`, keep drafts and personal choices separate from legacy
+writes. Their creation is idempotent and preserves the revision 1 core layout. No manual SQL or new environment variable is needed.
 
 Startup obtains the SQLite write lock before reading the revision. All pending
 steps and revision changes share one transaction. Failure rolls back the

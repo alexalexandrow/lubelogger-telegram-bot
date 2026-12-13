@@ -45,8 +45,8 @@ version, include that version in the report even if you cannot test an upgrade.
 - Use only the required LubeLogger permissions. Use HTTPS with a trusted
   certificate when crossing networks. Telegram polling needs no inbound port.
 - Use explicit `ALLOWED_USER_IDS`. For private use set `GROUP_MODE=disabled`.
-  For shared use restrict `ALLOWED_CHAT_IDS`. An empty list permits authorized
-  users in any group, and other members can see replies.
+  For shared use restrict `ALLOWED_CHAT_IDS` and review [family and vehicle rules](docs/configuration.md#family-and-vehicle-access).
+  Anyone in a group can see replies. Protect local drafts, exports and backups.
 - Keep the non-root container, read-only root filesystem and temporary
   writable `/tmp`. Restrict access to `/data`, which contains user preferences
   and queued vehicle records. Back up the entire dataset before upgrades.

@@ -1,7 +1,7 @@
 # Configuration compatibility
 
-Keep your existing v1.x settings when upgrading within v1.2.x. The
-[configuration table](../README.md#configuration) lists all 17 settings
+Keep your existing v1.x settings when upgrading to v1.5.x. The
+[configuration table](../README.md#configuration) lists the supported settings
 and their defaults. Use the [example](../.env.example) for a fresh install.
 Never copy the example over a working file.
 
@@ -25,6 +25,40 @@ Process environment variables take precedence over a local `.env` read by
 the bot. With Docker, check the values passed to the container by Compose
 or Custom App. Keep `BOT_HEALTHCHECK=1` in the image environment.
 It controls the container heartbeat and belongs outside the bot settings file.
+
+## Family and vehicle access
+
+Both JSON maps are optional and default to `{}`. Supply them through the
+container environment. This example uses a Compose `.env` file.
+
+```dotenv
+ALLOWED_USER_IDS=123456789,987654321
+ALLOWED_CHAT_IDS=-1001,-1002
+GROUP_MODE=mention_only
+FAMILY_GROUPS='{"-1001":{"members":[123456789,987654321]},"-1002":{"members":[123456789],"read_only":false}}'
+VEHICLE_ACCESS='{"123456789":[1,2],"987654321":[2]}'
+```
+
+- In group `-1001` both members can query records. Read-only mode blocks
+  fuel, service and mileage writes. In `-1002` only the first member can
+  use the bot and record entries. Both groups still require mentions.
+- A nonempty family map excludes unlisted groups. It cannot grant access
+  beyond the user and chat allowlists or override disabled group mode.
+- The second user can only access vehicle 2, including in private chats.
+  With a nonempty vehicle map, omitted users and empty vehicle lists grant
+  no vehicle access. Use LubeLogger vehicle IDs. The bot still uses a shared
+  server credential. Restrict its permissions independently.
+- Revoking a user or vehicle pauses matching queued entries without using
+  retries. Restoring access allows retries again. A change to group rules
+  alone does not revoke a user's vehicle access or suspend prior entries.
+- For TrueNAS Custom App, put each mapping in a quoted YAML string under
+  `environment` as shown in the [template](../docker-compose.truenas.yml).
+  Recreate the container for changed environment values to take effect.
+
+Before upgrading, stop the bot and back up the mounted data directory.
+Private records now use [review and confirmation](../README.md#review-before-saving)
+by default. Older releases do not enforce the new access maps. Before a
+rollback restrict the old deployment to trusted users and check queued writes.
 
 ## Changing settings in future releases
 

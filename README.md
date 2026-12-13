@@ -123,6 +123,19 @@ Under **Favorite actions**, tap actions in the order you want them to appear.
 Tap again to remove one. Open `/start` with a vehicle selected to see the
 shortcuts and vehicle ID. Reopen the menu after changing vehicles.
 
+### Export and restore
+
+In a private chat, choose **Settings → Export settings**. Save the resulting
+`/settings import` command privately. Send it back to preview the language,
+favorite vehicle ID, labels, time zone, shortcuts and confirmation mode.
+Check the ID on the target server and tap **Apply settings** to replace those
+preferences. The active vehicle stays unchanged.
+
+An export excludes credentials, access rules, drafts, history and queued
+records. It contains personal choices and may include a vehicle ID. Avoid
+sharing it in a group. A backup with an unsupported version, unknown field
+or forbidden favorite is rejected.
+
 ## Commands Reference
 
 | Command | Description |
@@ -195,12 +208,20 @@ In private chats, all data-entry commands also work without arguments — the bo
 
 By default, use `/status@your_bot` or `/odo@your_bot 45200` in a group. Replace `your_bot` with the actual username. Matching ignores case. Ordinary messages and commands for other bots are ignored. Enter fuel, service and odometer records in a single message. Use a private chat for guided entry.
 
-`ALLOWED_USER_IDS` applies to messages and buttons in every chat. `ALLOWED_CHAT_IDS` optionally restricts groups and supergroups. An empty list permits authorized users in any group. Group members can read replies. Set `GROUP_MODE=disabled` for private use.
+`ALLOWED_USER_IDS` applies to messages and buttons in every chat. `ALLOWED_CHAT_IDS` optionally restricts groups and supergroups. By default, an empty list permits authorized users in any group unless family rules restrict it. Group members can read replies. Set `GROUP_MODE=disabled` for private use.
 
 Only the sender of `/vehicle@your_bot` or `/lang@your_bot` can use its
 buttons in the original group message. A selection works once and expires
 after 15 minutes. Each chat retains up to 32 pending prompts in memory.
 After a restart, upgrade or expired selection, send the command again.
+
+### Family and vehicle access
+
+For shared installations, the operator can restrict which users can use
+each group and which vehicles they can access. See the [configuration
+examples](docs/configuration.md#family-and-vehicle-access). These rules
+also apply to vehicle overrides and restored drafts. Group replies remain
+visible to all members, including people who cannot use the bot.
 
 ## Configuration
 
