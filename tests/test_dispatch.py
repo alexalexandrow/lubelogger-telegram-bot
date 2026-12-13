@@ -745,8 +745,9 @@ async def test_revoked_entries_stay_pending_without_retries(tmp_path: Path) -> N
     assert all(item.retry_count == 0 for item in await queue.get_pending())
 
 
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
 async def test_export_import_requires_confirmation_and_preserves_identity(
-    app: Application, tmp_path: Path
+    app: Application, tmp_path: Path, lang: str
 ) -> None:
     from html import unescape
 
@@ -758,11 +759,11 @@ async def test_export_import_requires_confirmation_and_preserves_identity(
         confirm=False,
         volume="imp gal",
     )
-    await store.save_preferences(10, prefs, language="it")
+    await store.save_preferences(10, prefs, language=lang)
     page = await send(app, "menu:pref:export", button=True)
     command = unescape(page["text"].split("<code>")[1].split("</code>")[0])
     assert "user_id" not in command and "token" not in command
-    await store.save_preferences(10, Preferences(), language="en")
+    await store.save_preferences(10, Preferences(), language="en" if lang != "en" else "it")
     await send(app, command)
     token, mid, _ = app.user_data[10]["restore"]
     data = "menu:pref:apply:" + token
@@ -771,7 +772,7 @@ async def test_export_import_requires_confirmation_and_preserves_identity(
     assert await store.preferences(10) == Preferences()
     await send(app, data, button=True, message_id=mid)
     assert await store.preferences(10) == prefs
-    assert await store.get_language(10) == "it"
+    assert await store.get_language(10) == lang
     assert await store.get_active_vehicle(10) == 5
     await store.save_preferences(10, Preferences())
     await send(app, data, button=True, message_id=mid)
@@ -1113,3 +1114,18 @@ async def test_first_telegram_language(
     await store.save_preferences(11, Preferences())
     await send(app, "/start", user=11, chat=11)
     assert await store.get_language(11) == "en"
+
+
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+async def test_localized_validation(app: Application, lang: str) -> None:
+    from bot.i18n import get_text
+
+    app.bot_data["config_store"].get_language.return_value = lang
+    await send(app, "/fuel")
+    result = await send(app, "2024-02-31")
+    assert get_text("invalid_date", lang) in result["text"]
+    await send(app, "2024-02-29")
+    result = await send(app, "-1")
+    assert get_text("invalid_odometer", lang) in result["text"]
+    assert app.user_data[10]["fuel_date"] == "2024-02-29"
+    app.bot_data["lubelogger_client"].add_gas_record.assert_not_awaited()

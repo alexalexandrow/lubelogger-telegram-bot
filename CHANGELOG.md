@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.11] - 2026-12-13
+
+### Changed
+
+- Test settings restore, invalid guided input, localized reports and machine-readable CSV across all eight languages. Document the language matrix and translation workflow.
+
+[Compare with 1.12.10](https://github.com/alexalexandrow/odobot/compare/v1.12.10...v1.12.11)
+
 ## [1.12.10] - 2026-12-13
 
 ### Changed
@@ -1141,7 +1149,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.10...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.11...main
+[1.12.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11
 [1.12.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.10
 [1.12.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.9
 [1.12.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.8

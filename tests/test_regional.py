@@ -1,6 +1,7 @@
 import pytest
 
 from bot.i18n import get_text
+from bot.languages import SUPPORTED_LANGUAGES
 from bot.regional import display_date
 
 
@@ -42,3 +43,24 @@ def test_currency(lang: str, expected: str) -> None:
     assert str(value) == "12345.6700"
     assert number("N/A", lang) == "N/A"
     assert number("-0,05", "ru") == "-0,05"
+
+
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+def test_csv_independent_of_report_language(lang: str) -> None:
+    from bot.handlers.export import csv_file
+    from bot.handlers.history import line
+    from bot.handlers.report import summary
+    from bot.regional import number
+    from bot.services.analytics import parse_entry
+    from bot.units import DisplayUnits
+
+    row = parse_entry(
+        {"date": "2024-02-29", "cost": "12345.67", "odometer": 45000, "fuelConsumed": "2.5"},
+        "fuel",
+        DisplayUnits(currency="CHF"),
+    )
+    assert display_date("2024-02-29", lang) in line(row, lang)
+    assert number("12345.67", lang) in summary([row], lang)[0]
+    assert "CHF" in summary([row], lang)[0]
+    csv = csv_file([row])
+    assert b"2024-02-29" in csv and b"12345.67" in csv
