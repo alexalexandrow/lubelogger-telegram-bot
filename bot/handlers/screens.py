@@ -4,8 +4,9 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatType, ParseMode
 from telegram.ext import ContextTypes
 
-from bot.i18n import get_text
+from bot.i18n import get_text, get_text_with_units
 from bot.middleware.group_guard import group_choice
+from bot.services.assistance import last_mileage
 
 
 def menu_keyboard(lang: str) -> InlineKeyboardMarkup:
@@ -99,6 +100,7 @@ async def prompt(
 
 
 def clear_prompt(context: ContextTypes.DEFAULT_TYPE) -> None:
+    context.user_data.pop("draft_mileage", None)
     context.user_data.pop("draft_prompt", None)
     context.user_data.pop("draft_back", None)
 
@@ -114,3 +116,28 @@ async def selector(
         await group_choice(update, context, text, keyboard)
     else:
         await show(update, text, lang, keyboard)
+
+
+async def mileage_prompt(
+    update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str, text: str, *, edit: bool = False
+) -> None:
+    if update.effective_chat.type == ChatType.PRIVATE:
+        vehicle = next(
+            context.user_data[k]
+            for k in ("fuel_vehicle_id", "service_vehicle_id", "odo_vehicle_override")
+            if k in context.user_data
+        )
+        latest = await last_mileage(context.bot_data["lubelogger_client"], vehicle)
+        if latest:
+            context.user_data["draft_mileage"] = latest
+            text += "\n" + get_text_with_units(
+                context.bot_data, "reuse_mileage", lang, reading=latest
+            )
+    await prompt(update, context, lang, text, edit=edit)
+
+
+def mileage_input(update: Update, context: ContextTypes.DEFAULT_TYPE) -> str:
+    text = update.message.text.strip()
+    if text == "=":
+        return str(context.user_data.get("draft_mileage", ""))
+    return text

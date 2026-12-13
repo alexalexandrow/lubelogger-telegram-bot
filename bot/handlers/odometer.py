@@ -21,7 +21,7 @@ from bot.exceptions import (
     ParseError,
 )
 from bot.handlers.review import stage
-from bot.handlers.screens import clear_prompt, prompt
+from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import OdometerRecordPayload
 from bot.models.validators import OdometerRecordModel
@@ -113,7 +113,7 @@ async def begin_odo(
     update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str, vehicle_id: int
 ) -> int:
     context.user_data["odo_vehicle_override"] = vehicle_id
-    await prompt(
+    await mileage_prompt(
         update, context, lang, get_text_with_units(context.bot_data, "prompt_odometer", lang)
     )
     return ODOMETER
@@ -153,7 +153,7 @@ async def odometer_received(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     config_store: ConfigStore = context.bot_data["config_store"]
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
-    value = _parse_positive_integer(update.message.text.strip())
+    value = _parse_positive_integer(mileage_input(update, context))
 
     if value is None:
         await prompt(update, context, lang, get_text("invalid_odometer", lang))

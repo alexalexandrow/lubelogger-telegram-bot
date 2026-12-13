@@ -465,3 +465,21 @@ async def test_duplicate_warning_scope(app: Application, tmp_path: Path) -> None
     assert "already in your queue" in (await send(app, "/odo 123"))["text"]
     await confirm(app, "cancel")
     client.add_odometer_record.assert_not_awaited()
+
+
+@pytest.mark.parametrize("kind", ["fuel", "service", "odo"])
+async def test_mileage_requires_opt_in(app: Application, kind: str) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.get_latest_odometer.return_value = {"odometer": 199}
+    question = await send(app, "/" + kind + " --vehicle 8")
+    if kind == "fuel":
+        question = await send(app, "fuel_date_today", button=True)
+    assert "199 km" in question["text"]
+    client.get_latest_odometer.assert_awaited_with(8)
+    await send(app, "=")
+    if kind == "odo":
+        assert app.user_data[10]["review"][0].record().odometer == 199
+    else:
+        assert int(app.user_data[10][kind + "_odometer"]) == 199
+    await send(app, "/cancel")
+    assert not app.user_data[10]

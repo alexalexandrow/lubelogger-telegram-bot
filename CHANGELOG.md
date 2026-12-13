@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.6] - 2026-12-13
+
+### Added
+
+- Show the latest reading for the selected or overridden vehicle in all three guided flows. Reuse it only on an explicit equals sign response.
+
+[Compare with 1.4.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.5...v1.4.6)
+
 ## [1.4.5] - 2026-12-13
 
 ### Added
@@ -507,7 +515,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.5...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.6...main
+[1.4.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.6
 [1.4.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.5
 [1.4.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.4
 [1.4.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.3

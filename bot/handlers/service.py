@@ -21,7 +21,7 @@ from bot.exceptions import (
     ParseError,
 )
 from bot.handlers.review import stage
-from bot.handlers.screens import clear_prompt, prompt
+from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import ServiceRecordPayload
 from bot.models.validators import ServiceRecordModel
@@ -104,7 +104,7 @@ async def begin_service(
     update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str, vehicle_id: int
 ) -> int:
     context.user_data["service_vehicle_id"] = vehicle_id
-    await prompt(
+    await mileage_prompt(
         update,
         context,
         lang,
@@ -157,7 +157,7 @@ async def service_odometer(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     lang = await config_store.get_language(user_id)
 
     try:
-        value = float(CommandParser.normalize_decimal(update.message.text.strip()))
+        value = float(CommandParser.normalize_decimal(mileage_input(update, context)))
         if not math.isfinite(value) or value <= 0 or not value.is_integer():
             raise ValueError
     except (ValueError, TypeError):

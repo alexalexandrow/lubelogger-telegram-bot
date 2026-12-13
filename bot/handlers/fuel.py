@@ -22,7 +22,7 @@ from bot.exceptions import (
     ParseError,
 )
 from bot.handlers.review import stage
-from bot.handlers.screens import clear_prompt, prompt
+from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import GasRecordPayload
 from bot.models.validators import GasRecordModel, record_today, validate_fuel_date
@@ -257,7 +257,7 @@ async def fuel_today_date_step(update: Update, context: ContextTypes.DEFAULT_TYP
     lang = await config_store.get_language(user_id)
 
     context.user_data["fuel_date"] = record_today().isoformat()
-    await prompt(
+    await mileage_prompt(
         update,
         context,
         lang,
@@ -282,7 +282,7 @@ async def fuel_date_step(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         return DATE
 
     context.user_data["fuel_date"] = validated_date
-    await prompt(
+    await mileage_prompt(
         update, context, lang, get_text_with_units(context.bot_data, "fuel_ask_odometer", lang)
     )
     return ODOMETER
@@ -294,7 +294,7 @@ async def fuel_odometer_step(update: Update, context: ContextTypes.DEFAULT_TYPE)
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
 
-    value = _parse_positive_integer(update.message.text.strip())
+    value = _parse_positive_integer(mileage_input(update, context))
     if value is None:
         await prompt(update, context, lang, get_text("invalid_odometer", lang))
         return ODOMETER

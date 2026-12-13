@@ -1,4 +1,5 @@
 {
+  "reuse_mileage": "Ultima lettura · {reading} {distance_unit}. Invia = per riutilizzarla o inserisci un nuovo valore.",
   "duplicate_remote": "⚠ Una voce identica è già presente in LubeLogger.",
   "duplicate_pending": "⚠ Una voce identica è già nella tua coda.",
   "duplicate_unknown": "Controllo duplicati non disponibile.",
