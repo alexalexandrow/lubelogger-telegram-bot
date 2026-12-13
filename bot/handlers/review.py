@@ -171,6 +171,10 @@ async def review_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
             if saved
             else get_text(kind + "_queued", lang)
         )
+        if saved:
+            text += "\n" + get_text(
+                "saved_correction", lang, vehicle=draft.vehicle, date=draft.record().date
+            )
     await query.edit_message_text(text)
 
 

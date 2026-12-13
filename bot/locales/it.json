@@ -1,4 +1,5 @@
 {
+  "saved_correction": "Per le correzioni, apri il veicolo n. {vehicle} in LubeLogger e controlla la data {date}.",
   "help_resume": "Riprendi una registrazione privata",
   "help_hint_resume": "Ripristina l’ultimo passaggio o il riepilogo dopo un riavvio.",
   "no_draft": "Nessuna bozza da riprendere.",

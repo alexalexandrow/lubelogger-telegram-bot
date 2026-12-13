@@ -1,4 +1,5 @@
 {
+  "saved_correction": "For corrections, open vehicle #{vehicle} in LubeLogger and check {date}.",
   "help_resume": "Resume an unfinished private record",
   "help_hint_resume": "Restore the last step or preview after a restart.",
   "no_draft": "No private draft to resume.",

@@ -536,3 +536,25 @@ async def test_cancel_removes_persisted_draft(app: Application, tmp_path: Path) 
     assert app.user_data[10]["fuel_odometer"] == 1200
     await send(app, "/cancel")
     assert await store.get_draft(10) is None
+
+
+@pytest.mark.parametrize("uncertain", [True, False])
+async def test_correction_after_submission_is_read_only(app: Application, uncertain: bool) -> None:
+    from bot.exceptions import LubeLoggerUnreachableError
+
+    client = app.bot_data["lubelogger_client"]
+    client.odometer_record_exists.return_value = False
+    await send(app, "/odo 123")
+    draft, mid = app.user_data[10]["review"]
+    if uncertain:
+        client.add_odometer_record.side_effect = LubeLoggerUnreachableError()
+        client.odometer_record_exists.return_value = True
+    saved = await confirm(app)
+    assert "vehicle #5" in saved["text"] and draft.record().date in saved["text"]
+    assert not saved.get("reply_markup")
+    before = list(client.mock_calls)
+    for action in ("edit:odometer", "cancel", "save"):
+        await send(app, f"review:{draft.token}:{action}", button=True, message_id=mid)
+    await send(app, "/cancel")
+    assert client.mock_calls == before
+    app.bot_data["queue_service"].enqueue.assert_not_awaited()

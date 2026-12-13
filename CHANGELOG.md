@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.10] - 2026-12-13
+
+### Added
+
+- Include a vehicle and date in private receipts. Keep remote edits and undo disabled without verified ownership and test stale buttons after successful and reconciled writes.
+
+[Compare with 1.4.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.9...v1.4.10)
+
 ## [1.4.9] - 2026-12-13
 
 ### Added
@@ -539,7 +547,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.9...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.10...main
+[1.4.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.10
 [1.4.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.9
 [1.4.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8
 [1.4.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7
