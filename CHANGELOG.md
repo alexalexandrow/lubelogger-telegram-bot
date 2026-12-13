@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-13
+
+### Added
+
+- Browse the active vehicle with /history fuel, service or odo and an optional page number. Enforce vehicle permissions before loading data.
+
+[Compare with 1.5.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.9...v1.6.0)
+
 ## [1.5.9] - 2026-12-13
 
 ### Added
@@ -627,7 +635,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.9...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.0...main
+[1.6.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.0
 [1.5.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9
 [1.5.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.8
 [1.5.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.7

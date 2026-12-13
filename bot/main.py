@@ -21,6 +21,7 @@ from bot.command_catalog import register_commands
 from bot.config import BotConfig, load_config
 from bot.exceptions import ConfigurationError
 from bot.handlers.help import help_command
+from bot.handlers.history import history_command
 from bot.handlers.menu import menu_callback
 from bot.handlers.personal import PersonalApplication, load_personal
 from bot.handlers.preferences import settings_command
@@ -144,6 +145,9 @@ def register_handlers(app: Application, config: BotConfig) -> None:
     app.add_handler(CallbackQueryHandler(menu_callback, pattern=r"^menu:"))
     app.add_handler(
         CommandHandler("settings", settings_command, filters=auth & filters.ChatType.PRIVATE)
+    )
+    app.add_handler(
+        CommandHandler("history", history_command, filters=auth & filters.ChatType.PRIVATE)
     )
     app.add_handler(CommandHandler("help", help_command, filters=auth))
 

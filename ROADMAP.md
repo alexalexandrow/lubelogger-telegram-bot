@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.5.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9).**
+**Released through [v1.6.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -118,7 +118,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 **Blocks A–C complete.** All ten releases shipped. See [personal settings](README.md#personal-settings),
 [family access](docs/configuration.md#family-and-vehicle-access) and
-[preference backups](README.md#export-and-restore). Next up is read-only history in v1.6.
+[preference backups](README.md#export-and-restore).
 
 ### A · Personal settings
 
@@ -147,11 +147,31 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.6.x · History and analytics
 
-- [ ] **1.6.0–1.6.4** Start with read-only history, fuel and maintenance
-  costs, consumption and cost per distance. Test missed and partial fill-ups.
-- [ ] **1.6.5–1.6.10** Add monthly and annual reports, charts, vehicle
-  comparisons and private CSV and PDF exports. Keep incompatible currencies
-  and units separate.
+### A · History and costs
+
+| Release | Acceptance check |
+| --- | --- |
+| [1.6.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.0) · shipped | Browse authorized fuel, service and mileage history privately. |
+| 1.6.1 | Total fuel purchases without mixing currencies. |
+| 1.6.2 | Show maintenance costs separately. |
+| 1.6.3 | Measure consumption between full tanks, accounting for partial and missed entries. |
+| 1.6.4 | Calculate fuel cost per recorded distance over valid intervals. |
+
+### B · Reporting
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.6.5 | Select a calendar month. |
+| 1.6.6 | Select a calendar year. |
+| 1.6.7 | Plot monthly spending by category. |
+| 1.6.8 | Compare authorized vehicles without combining incompatible units. |
+
+### C · Private exports
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.6.9 | Export spreadsheet-safe CSV by period. |
+| 1.6.10 | Export a PDF summary with monthly breakdown and verify file delivery. |
 
 ## v1.7.x · Reminders and notifications
 

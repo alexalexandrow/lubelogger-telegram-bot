@@ -1,4 +1,12 @@
 {
+  "help_history": "Consulta lo storico privato",
+  "help_hint_history": "Scegli fuel, service o odo e un numero di pagina facoltativo.",
+  "hist_empty": "Nessun dato in questa pagina.",
+  "hist_use": "Usa /history fuel, /history service o /history odo con un numero di pagina facoltativo.",
+  "hist_fuel": "Carburante",
+  "hist_service": "Manutenzione",
+  "hist_odo": "Chilometraggio",
+  "hist_title": "Veicolo n. {vehicle} · Pagina {page}",
   "pref_export": "Esporta impostazioni",
   "pref_copy": "Copia questo comando per ripristinare le impostazioni in una chat privata. Non condividerlo.",
   "pref_import": "Sostituire impostazioni personali e lingua? Verifica il veicolo e la modalità di conferma.",

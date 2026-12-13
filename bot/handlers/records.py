@@ -89,6 +89,7 @@ def records(auth: filters.BaseFilter) -> ConversationHandler:
         fallbacks=[
             CommandHandler(
                 [
+                    "history",
                     "settings",
                     "cancel",
                     "start",

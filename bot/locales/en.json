@@ -1,4 +1,12 @@
 {
+  "help_history": "Browse private vehicle history",
+  "help_hint_history": "Choose fuel, service or odo and an optional page number.",
+  "hist_empty": "No records on this page.",
+  "hist_use": "Use /history fuel, /history service or /history odo, optionally followed by a page number.",
+  "hist_fuel": "Fuel",
+  "hist_service": "Maintenance",
+  "hist_odo": "Mileage",
+  "hist_title": "Vehicle #{vehicle} · Page {page}",
   "pref_export": "Export settings",
   "pref_copy": "Copy this command to restore your settings in a private chat. Keep it private.",
   "pref_import": "Replace your personal settings and language? Check the vehicle ID and confirmation mode.",

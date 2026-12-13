@@ -219,6 +219,10 @@ class LubeLoggerClient:
             return None
         return max(records, key=self._record_sort_key)
 
+    async def history(self, vehicle_id: int, kind: str) -> list[dict[str, object]]:
+        endpoint = {"fuel": "gas", "service": "service", "odo": "odometer"}[kind]
+        return await self._records(vehicle_id, endpoint)
+
     async def get_gas_records(self, vehicle_id: int) -> list[dict[str, object]]:
         """Fetch all gas records for a vehicle for reconciliation and display."""
         return await self._records(vehicle_id, "gas")

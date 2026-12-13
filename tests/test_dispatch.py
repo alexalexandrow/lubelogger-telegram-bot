@@ -811,3 +811,16 @@ async def test_restore_rechecks_access_and_cancel(app: Application, tmp_path: Pa
         await send(app, "menu:pref:apply:" + token, button=True, message_id=mid)
         assert await store.preferences(10) == Preferences()
         assert await store.get_language(10) == "en"
+
+
+async def test_history_private_pages(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.return_value = [
+        {"date": "2026-01-01", "odometer": n, "description": f"work-{n}"} for n in range(1, 11)
+    ]
+    assert "work-10" in (await send(app, "/history service"))["text"]
+    assert "work-1" in (await send(app, "/history service 2"))["text"]
+    await send(app, "/history@log_bot service", chat=-101)
+    app.bot_data["vehicle_access"] = {10: [8]}
+    await send(app, "/history")
+    assert client.history.await_count == 2
