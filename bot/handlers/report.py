@@ -6,7 +6,7 @@ from telegram import Update
 from telegram.ext import ContextTypes
 
 from bot.exceptions import BotError
-from bot.handlers.access import active_vehicle
+from bot.handlers.access import active_vehicle, permitted
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
@@ -71,18 +71,36 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         await show(update, get_text("no_vehicle", lang), lang)
         return
     args = context.args or []
+    vehicles = [vehicle]
+    if args[:1] == ["compare"]:
+        other = args[1] if len(args) > 1 else ""
+        if (
+            not other.isascii()
+            or not other.isdigit()
+            or len(other) > 18
+            or int(other) <= 0
+            or int(other) == vehicle
+            or not permitted(context, user, int(other))
+        ):
+            await show(update, get_text("vehicle_not_found", lang), lang)
+            return
+        vehicles.append(int(other))
+        args = args[2:]
     plot = args[:1] == ["chart"]
     key = period_key((args[1:] or [str(record_today().year)]) if plot else args)
     if key is None:
         await show(update, get_text("report_use", lang), lang)
         return
     try:
-        rows = select_period(await load_rows(context, vehicle), key)
-        title = get_text(
-            "report_title", lang, vehicle=vehicle, period=key or get_text("report_all", lang)
-        )
-        lines = chart(rows, lang) if plot else summary(rows, lang)
-        text = "\n".join([title, *lines])
+        sections = []
+        for target in vehicles:
+            rows = select_period(await load_rows(context, target), key)
+            title = get_text(
+                "report_title", lang, vehicle=target, period=key or get_text("report_all", lang)
+            )
+            lines = chart(rows, lang) if plot else summary(rows, lang)
+            sections.append("\n".join([title, *lines]))
+        text = "\n\n".join(sections)
     except (ValueError, BotError):
         text = get_text("lubelogger_error", lang)
     while len(text) > 2000:

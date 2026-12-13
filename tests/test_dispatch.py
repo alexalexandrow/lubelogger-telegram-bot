@@ -859,3 +859,16 @@ async def test_chart_zero_and_two_months(app: Application) -> None:
     text = (await send(app, "/report chart 2024"))["text"]
     assert "2024-01  ·  0.00" in text
     assert text.count("█" * 12) == 2
+
+
+async def test_compare_access_before_history(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    app.bot_data["vehicle_access"] = {10: [5, 9]}
+    await send(app, "/report compare 8")
+    client.history.assert_not_awaited()
+    client.history.side_effect = lambda vehicle, kind: [
+        {"date": "2026-01-02", "cost": vehicle, "currency": "€" if vehicle == 5 else "$"}
+    ]
+    text = (await send(app, "/report compare 9 2026"))["text"]
+    assert "#5" in text and "#9" in text and "$ 9.00" in text and "€ 5.00" in text
+    assert "14.00" not in text
