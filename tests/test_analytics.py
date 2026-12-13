@@ -83,3 +83,12 @@ def test_pdf_export() -> None:
     data = pdf_report(rows, 8, "", "it", summary(rows, "it"))
     assert data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
     assert data.count(b"/Type /Page\n") >= 2
+
+
+def test_energy_isolation() -> None:
+    from bot.services.analytics import consumption
+
+    start = entry(0, volumeUnit="kWh")
+    end = entry(50, volumeUnit="kWh")
+    assert consumption([start, end]) == {DisplayUnits(volume="kWh"): 20}
+    assert consumption([start, entry(25), end]) == {}

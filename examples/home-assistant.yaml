@@ -1,0 +1,9 @@
+# Merge this entry into configuration.yaml. Replace the sample host.
+rest:
+  - resource: https://lubelogger.example.org/health
+    scan_interval: 300
+    timeout: 10
+    sensor:
+      - name: LubeLogger server health
+        unique_id: lubelogger_server_health
+        value_template: "{{ value_json.status | default(value_json.Status) | default('unknown') }}"

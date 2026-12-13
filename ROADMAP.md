@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.8.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.0).**
+**Released through [v1.8.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.1).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -211,7 +211,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| 1.8.1 | Assess multiple servers, EV charging and Home Assistant, with a reproducible isolation check. |
+| [1.8.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.1) · shipped | Assess multiple servers, EV charging and Home Assistant, with a reproducible isolation check. |
 
 ### C · Interaction and priorities
 
