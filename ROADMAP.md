@@ -221,6 +221,8 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.9.x · Release preparation
 
+**Block A complete.** See [pre-submission checks](docs/release-readiness.md).
+
 ### A · Security and performance
 
 | Release | Acceptance check |
