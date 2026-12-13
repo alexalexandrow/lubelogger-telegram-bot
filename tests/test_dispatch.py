@@ -824,3 +824,14 @@ async def test_history_private_pages(app: Application) -> None:
     app.bot_data["vehicle_access"] = {10: [8]}
     await send(app, "/history")
     assert client.history.await_count == 2
+
+
+async def test_report_costs_are_separate(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.side_effect = lambda vehicle, kind: [
+        {"date": "2026-01-02", "cost": 32 if kind == "service" else 12}
+    ]
+    text = (await send(app, "/report"))["text"]
+    assert "Maintenance · € 32.00" in text
+    assert "Fuel · € 12.00" in text
+    assert client.history.await_count == 2

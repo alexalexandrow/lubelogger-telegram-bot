@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-13
+
+### Added
+
+- Include maintenance records in private reports with separate category and currency totals.
+
+[Compare with 1.6.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.1...v1.6.2)
+
 ## [1.6.1] - 2026-12-13
 
 ### Added
@@ -643,7 +651,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.2...main
+[1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.2
 [1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.1
 [1.6.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.0
 [1.5.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9

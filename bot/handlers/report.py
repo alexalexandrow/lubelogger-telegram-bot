@@ -13,7 +13,7 @@ from bot.i18n import get_text
 from bot.services.analytics import Entry, history, totals
 from bot.units import get_display_units
 
-KINDS = ("fuel",)
+KINDS = ("fuel", "service")
 
 
 def summary(rows: list[Entry], lang: str) -> list[str]:
