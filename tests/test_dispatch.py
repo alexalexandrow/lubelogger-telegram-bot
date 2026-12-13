@@ -13,6 +13,7 @@ from telegram.request import BaseRequest, RequestData
 
 from bot.config import BotConfig
 from bot.handlers.personal import PersonalApplication
+from bot.languages import SUPPORTED_LANGUAGES
 from bot.main import register_handlers
 from bot.models.preferences import Preferences
 from bot.services.config_store import ConfigStore
@@ -211,7 +212,7 @@ async def test_quick_action_from_previous_vehicle(app: Application) -> None:
     assert not app.user_data[10]
 
 
-@pytest.mark.parametrize("lang", ["en", "it"])
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
 async def test_all_help_examples_are_read_only(app: Application, lang: str) -> None:
     from bot.command_catalog import COMMAND_CATALOG
     from bot.i18n import get_text
@@ -271,7 +272,7 @@ async def test_group_selector_timeout(app: Application, monkeypatch: pytest.Monk
     app.bot_data["config_store"].set_language.assert_not_awaited()
 
 
-@pytest.mark.parametrize("lang", ["en", "it"])
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
 @pytest.mark.parametrize(
     ("command", "kind", "args"),
     [
@@ -315,9 +316,9 @@ async def test_offline_round_trip(
         if command == "fuel":
             await send(app, "42.5")
             await send(app, "78.90")
-            if lang == "it":
-                await send(app, "sì")
-                reply = await send(app, "no")
+            if lang != "en":
+                await send(app, get_text("fuel_yes_button", lang).split()[-1].lower())
+                reply = await send(app, get_text("fuel_no_button", lang).split()[-1].lower())
             else:
                 await send(app, "fuel_full_tank_yes", button=True)
                 reply = await send(app, "fuel_missed_no", button=True)
@@ -356,7 +357,7 @@ async def test_offline_round_trip(
     assert notification["text"] == get_text("queue_synced", lang)
 
 
-@pytest.mark.parametrize("lang", ["en", "it"])
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
 async def test_real_menu_to_online_record_and_stale_prompt(app: Application, lang: str) -> None:
     from bot.i18n import get_text
     from bot.models.responses import Vehicle

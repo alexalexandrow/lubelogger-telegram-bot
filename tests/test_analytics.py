@@ -1,5 +1,8 @@
 from decimal import Decimal
 
+import pytest
+
+from bot.languages import SUPPORTED_LANGUAGES
 from bot.services.analytics import Entry, parse_entry, totals
 from bot.units import DisplayUnits
 
@@ -75,12 +78,13 @@ def test_csv_escaping() -> None:
     assert row[2] == "20"
 
 
-def test_pdf_export() -> None:
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+def test_pdf_export(lang: str) -> None:
     from bot.handlers.report import summary
     from bot.services.pdf import pdf_report
 
     rows = [entry(i, date=f"202{year}-{i:02d}-01") for year in range(5) for i in range(1, 13)]
-    data = pdf_report(rows, 8, "", "it", summary(rows, "it"))
+    data = pdf_report(rows, 8, "", lang, summary(rows, lang))
     assert data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
     assert data.count(b"/Type /Page\n") >= 2
 

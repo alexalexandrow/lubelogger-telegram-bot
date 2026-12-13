@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.12.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.1).**
+**Released through [v1.12.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.2).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization expands in
@@ -364,7 +364,7 @@ Russian and Latvian come first for the existing installation in Latvia.
 
 | Target | Acceptance check |
 | --- | --- |
-| 1.12.2 | Russian (ru). Test Cyrillic text, guided input, typed да and нет, and private reports. |
+| [1.12.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.2) · shipped | Russian (ru). Test Cyrillic text, guided input, typed да and нет, and private reports. |
 | 1.12.3 | Latvian (lv). Test diacritics, guided input, typed jā and nē, and private reports. |
 
 ### C · Additional languages

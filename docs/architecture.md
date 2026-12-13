@@ -108,7 +108,7 @@ LubeLogger before restoring an older snapshot.
   [Preferences](../bot/models/preferences.py) control display overrides.
 - [Analytics](../bot/services/analytics.py) reads vehicle records for
   [reports](../bot/handlers/report.py) and [exports](../bot/handlers/export.py).
-  [PDF rendering](../bot/services/pdf.py) uses the bundled Vera fonts
+  [PDF rendering](../bot/services/pdf.py) uses the bundled DejaVu Sans fonts
   and an in-memory buffer. These reads bypass the write queue.
 - [Notifications](../bot/services/notifications.py) checks explicit
   subscriptions every 15 minutes. It combines reports and

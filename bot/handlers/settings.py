@@ -33,7 +33,7 @@ async def lang_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     await selector(
         update,
         context,
-        "Select language / Seleziona lingua:",
+        get_text("help_hint_lang", lang),
         lang,
         keyboard=InlineKeyboardMarkup(keyboard),
     )

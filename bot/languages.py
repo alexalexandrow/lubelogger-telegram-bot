@@ -3,4 +3,5 @@
 SUPPORTED_LANGUAGES = {
     "en": "English",
     "it": "Italiano",
+    "ru": "Русский",
 }

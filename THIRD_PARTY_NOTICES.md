@@ -33,6 +33,9 @@ the image. The unmodified certifi bundle remains under its own MPL terms.
 
 ## Fonts and platform
 
+PDFs use DejaVu Sans and DejaVu Sans Bold from [DejaVu 2.37](https://github.com/dejavu-fonts/dejavu-fonts/releases/tag/version_2_37).
+The original TTF files and their [license](bot/fonts/LICENSE.txt) ship together.
+
 ReportLab includes `reportlab/fonts/bitstream-vera-license.txt` and
 `DarkGarden-copying*.txt`. Preserve these files alongside the fonts.
 Pillow's license file includes notices for its bundled libraries.

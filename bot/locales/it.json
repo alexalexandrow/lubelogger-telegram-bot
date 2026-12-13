@@ -96,7 +96,7 @@
   "help_examples": "Scegli un comando per vedere un esempio.",
   "help_hint_start": "Nella chat privata, apri Il mio veicolo per aggiungere una voce.",
   "help_hint_help": "Tocca Indietro per vedere tutti i comandi.",
-  "help_hint_lang": "Seleziona English o Italiano per cambiare risposte e pulsanti.",
+  "help_hint_lang": "Scegli la lingua delle risposte e dei pulsanti.",
   "help_hint_cancel": "Elimina la bozza corrente. I record in coda rimangono in coda.",
   "help_hint_vehicle": "Scegli un veicolo prima di registrare la prima voce.",
   "help_hint_fuel": "Inserisci chilometraggio, quantità e costo totale oppure invia /fuel per la procedura guidata.",

@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.2] - 2026-12-13
+
+### Changed
+
+- Translate all 203 messages into Russian. Accept localized fuel answers and embed DejaVu Sans for multilingual PDF exports.
+
+[Compare with 1.12.1](https://github.com/alexalexandrow/odobot/compare/v1.12.1...v1.12.2)
+
 ## [1.12.1] - 2026-12-13
 
 ### Changed
@@ -1069,7 +1077,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.1...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.2...main
+[1.12.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.2
 [1.12.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.1
 [1.12.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.0
 [1.11.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.8

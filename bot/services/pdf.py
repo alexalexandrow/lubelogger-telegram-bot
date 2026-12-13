@@ -3,7 +3,6 @@
 from io import BytesIO
 from pathlib import Path
 
-import reportlab
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -17,8 +16,8 @@ def pdf_report(
     rows: list[Entry], vehicle: int, period: str, lang: str, summary: list[str]
 ) -> bytes:
     buffer = BytesIO()
-    fonts = Path(reportlab.__file__).parent / "fonts"
-    for font in ("Vera", "VeraBd"):
+    fonts = Path(__file__).resolve().parents[1] / "fonts"
+    for font in ("DejaVuSans", "DejaVuSans-Bold"):
         pdfmetrics.registerFont(TTFont(font, str(fonts / (font + ".ttf"))))
     page = Canvas(buffer, pagesize=A4)
     page.setTitle(f"OdoBot · #{vehicle}")
@@ -35,7 +34,7 @@ def pdf_report(
         bold: bool = False,
         right: bool = False,
     ) -> None:
-        face = "VeraBd" if bold else "Vera"
+        face = "DejaVuSans-Bold" if bold else "DejaVuSans"
         text = text.replace("₽", "RUB")
         page.setFont(face, size)
         page.setFillColor(color)
@@ -53,7 +52,14 @@ def pdf_report(
         title = get_text(
             "report_title", lang, vehicle=vehicle, period=period or get_text("report_all", lang)
         )
-        label(40, 754, title, 21, "#ffffff", True)
+        label(
+            40,
+            754,
+            title,
+            min(21, 515 * 21 / pdfmetrics.stringWidth(title, "DejaVuSans-Bold", 21)),
+            "#ffffff",
+            True,
+        )
         page.setStrokeColor("#D7E4ED")
         page.line(40, 53, 555, 53)
         label(40, 33, "OdoBot", 9, muted)
@@ -66,7 +72,10 @@ def pdf_report(
             page.showPage()
             y = header()
         size = min(
-            12, 510 * 12 / max(1, pdfmetrics.stringWidth(line.replace("₽", "RUB"), "VeraBd", 12))
+            12,
+            510
+            * 12
+            / max(1, pdfmetrics.stringWidth(line.replace("₽", "RUB"), "DejaVuSans-Bold", 12)),
         )
         label(40, y, line, size, navy, True)
         y -= 25

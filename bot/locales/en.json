@@ -96,7 +96,7 @@
   "help_examples": "Choose a command below for an example.",
   "help_hint_start": "In private chats, open My vehicle to add a record.",
   "help_hint_help": "Tap Back to see all commands.",
-  "help_hint_lang": "Select English or Italiano to change replies and buttons.",
+  "help_hint_lang": "Choose the language for replies and buttons.",
   "help_hint_cancel": "Discard the current draft. Queued records stay in the queue.",
   "help_hint_vehicle": "Choose a vehicle before entering your first record.",
   "help_hint_fuel": "Enter mileage, fuel quantity and total cost, or send /fuel to start guided entry.",

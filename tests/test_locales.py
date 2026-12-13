@@ -45,3 +45,21 @@ def test_catalog(lang: str) -> None:
 def test_fallback_for_missing_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delitem(_load("it"), "welcome")
     assert get_text("welcome", "it") == get_text("welcome", "en")
+
+
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+def test_font_coverage(lang: str) -> None:
+    from reportlab.pdfbase.ttfonts import TTFont
+
+    for face in ("DejaVuSans", "DejaVuSans-Bold"):
+        font = TTFont(face, str(_LOCALES_DIR.parent / "fonts" / (face + ".ttf")))
+        letters = {c for value in _load(lang).values() for c in value if c.isalpha()}
+        assert not {c for c in letters if not font.face.charToGlyph.get(ord(c))}
+
+
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+def test_typed_answers(lang: str) -> None:
+    from bot.handlers.fuel import _parse_yes_no
+
+    for key, expected in [("fuel_yes_button", True), ("fuel_no_button", False)]:
+        assert _parse_yes_no(get_text(key, lang).split()[-1].upper(), lang) is expected

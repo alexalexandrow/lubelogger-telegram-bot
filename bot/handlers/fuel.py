@@ -101,12 +101,27 @@ def _parse_positive_integer(value: str) -> int | None:
     return int(number)
 
 
-def _parse_yes_no(value: str) -> bool | None:
+def _parse_yes_no(value: str, lang: str) -> bool | None:
     """Parse localized yes/no-style answers used by the guided fuel flow."""
-    response = value.strip().lower()
-    if response in {"yes", "y", "1", "true", "si", "sì", "s"}:
+    response = value.strip().casefold()
+    if response in {
+        get_text("fuel_yes_button", lang).removeprefix("✅ ").casefold(),
+        "yes",
+        "y",
+        "1",
+        "true",
+        "si",
+        "sì",
+        "s",
+    }:
         return True
-    if response in {"no", "n", "0", "false"}:
+    if response in {
+        get_text("fuel_no_button", lang).removeprefix("❌ ").casefold(),
+        "no",
+        "n",
+        "0",
+        "false",
+    }:
         return False
     return None
 
@@ -362,7 +377,7 @@ async def fuel_full_tank_step(update: Update, context: ContextTypes.DEFAULT_TYPE
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
 
-    is_fill_to_full = _parse_yes_no(update.message.text)
+    is_fill_to_full = _parse_yes_no(update.message.text, lang)
     if is_fill_to_full is None:
         await prompt(
             update,
@@ -460,7 +475,7 @@ async def fuel_missed_fuel_up_step(update: Update, context: ContextTypes.DEFAULT
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
 
-    missed_fuel_up = _parse_yes_no(update.message.text)
+    missed_fuel_up = _parse_yes_no(update.message.text, lang)
     if missed_fuel_up is None:
         await prompt(
             update,
