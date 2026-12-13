@@ -185,3 +185,22 @@ async def test_quick_action_from_previous_vehicle(app: Application) -> None:
     result = await send(app, "add:odo:4", button=True)
     assert "changed" in result["text"]
     assert not app.user_data[10]
+
+
+@pytest.mark.parametrize("lang", ["en", "it"])
+async def test_all_help_examples_are_read_only(app: Application, lang: str) -> None:
+    from bot.command_catalog import COMMAND_CATALOG
+    from bot.i18n import get_text
+
+    app.bot_data["config_store"].get_language.return_value = lang
+    page = await send(app, "/help")
+    for spec in COMMAND_CATALOG:
+        data = "menu:example:" + spec.name
+        assert data in str(page["reply_markup"])
+        example = await send(app, data, button=True)
+        assert f"<code>/{spec.name}" in example["text"]
+        assert "help_hint_" not in example["text"]
+        assert get_text("menu_back", lang) in str(example["reply_markup"])
+        page = await send(app, "menu:help", button=True)
+    assert not app.user_data[10]
+    assert not app.bot_data["lubelogger_client"].mock_calls

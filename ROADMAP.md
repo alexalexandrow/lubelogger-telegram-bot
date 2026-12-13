@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.3.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4).**
+**Released through [v1.3.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.5).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -73,7 +73,7 @@ Localization remains planned for [v2.5](#v25x--localization).
 | --- | --- | --- |
 | [1.3.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.3) · shipped | Vehicle overview | Show the selected vehicle, last reading and fill-up, including empty states. |
 | [1.3.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4) · shipped | Quick actions | Start fuel, service or mileage entry for the selected vehicle. |
-| 1.3.5 | Interactive help | Reach examples for every supported command. |
+| [1.3.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.5) · shipped | Interactive help | Reach examples for every supported command. |
 
 ### C · Group safety and regression tests
 

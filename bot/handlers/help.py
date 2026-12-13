@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from html import escape
 
-from telegram import Update
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
 from bot.command_catalog import COMMAND_CATALOG
@@ -53,4 +54,33 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     config_store: ConfigStore = context.bot_data["config_store"]
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
-    await show(update, build_help_message(lang), lang, html=True)
+    text = build_help_message(lang)
+    keyboard = None
+    if update.effective_chat.type == ChatType.PRIVATE:
+        text += "\n\n" + escape(get_text("help_examples", lang))
+        buttons = [
+            InlineKeyboardButton("/" + c.name, callback_data="menu:example:" + c.name)
+            for c in COMMAND_CATALOG
+            if c.show_in_help
+        ]
+        keyboard = InlineKeyboardMarkup([buttons[i : i + 3] for i in range(0, len(buttons), 3)])
+    await show(update, text, lang, keyboard, html=True)
+
+
+async def help_example(update: Update, context: ContextTypes.DEFAULT_TYPE, name: str) -> None:
+    command = next((c for c in COMMAND_CATALOG if c.name == name and c.show_in_help), None)
+    if command is None:
+        return
+    lang = await context.bot_data["config_store"].get_language(update.effective_user.id)
+    examples = {
+        "fuel": ["/fuel 45000 42.5 78.90"],
+        "service": [get_text("example_service", lang)],
+        "odo": ["/odo 45200"],
+        "last": ["/last fuel", "/last odo"],
+    }.get(name, ["/" + name])
+    lines = [
+        f"<b>{escape(get_text(command.description_key, lang))}</b>",
+        escape(get_text("help_hint_" + name, lang)),
+    ]
+    lines.extend(f"<code>{escape(example, quote=False)}</code>" for example in examples)
+    await show(update, "\n\n".join(lines), lang, html=True, back="help")

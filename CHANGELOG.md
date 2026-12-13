@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-13
+
+### Added
+
+- Browse examples and practical tips for all eleven commands in private chats. Return to the command list without submitting example data.
+
+[Compare with 1.3.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.4...v1.3.5)
+
 ## [1.3.4] - 2026-12-12
 
 ### Added
@@ -435,7 +443,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.4...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.5...main
+[1.3.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.5
 [1.3.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4
 [1.3.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.3
 [1.3.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2
