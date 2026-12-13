@@ -25,3 +25,19 @@ def test_draft_round_trip(record: Record) -> None:
         Draft.create(1, 2, 7, record)
     with pytest.raises(ValueError):
         Draft.model_validate({**draft.model_dump(), "fields": {"odometer": -1}})
+
+
+@pytest.mark.parametrize("lang", ["en", "it"])
+def test_preview(lang: str) -> None:
+    from bot.handlers.review import preview
+    from bot.units import DisplayUnits
+
+    record = GasRecordModel(
+        odometer=756, liters=12.3, cost=45, is_fill_to_full=False, missed_fuel_up=True
+    )
+    text = preview(Draft.create(10, 10, 8, record), lang, DisplayUnits("mi", "gal", "$"))
+    for value in (record.date, "756 mi", "12.3 gal", "$45", "✅", "❌", "8"):
+        assert value in text
+    assert "field_" not in text
+    service = ServiceRecordModel(odometer=42, description="Oil & filter", cost=19)
+    assert service.description in preview(Draft.create(10, 10, 8, service), lang, DisplayUnits())

@@ -1,4 +1,12 @@
 {
+  "review_title": "Review · {kind} · Vehicle #{vehicle}",
+  "field_date": "Date",
+  "field_odometer": "Mileage",
+  "field_description": "Description",
+  "field_liters": "Quantity",
+  "field_cost": "Total",
+  "field_is_fill_to_full": "Full tank",
+  "field_missed_fuel_up": "Previous fill-up missed",
   "help_examples": "Choose a command below for an example.",
   "help_hint_start": "In private chats, open My vehicle to add a record.",
   "help_hint_help": "Tap Back to see all commands.",

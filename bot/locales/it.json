@@ -1,4 +1,12 @@
 {
+  "review_title": "Riepilogo · {kind} · Veicolo n. {vehicle}",
+  "field_date": "Data",
+  "field_odometer": "Chilometraggio",
+  "field_description": "Descrizione",
+  "field_liters": "Quantità",
+  "field_cost": "Totale",
+  "field_is_fill_to_full": "Pieno",
+  "field_missed_fuel_up": "Rifornimento precedente saltato",
   "help_examples": "Scegli un comando per vedere un esempio.",
   "help_hint_start": "Nella chat privata, apri Il mio veicolo per aggiungere una voce.",
   "help_hint_help": "Tocca Indietro per vedere tutti i comandi.",

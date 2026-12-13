@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-13
+
+### Added
+
+- Format draft fields, vehicle ID, date, display units and fuel flags in English and Italian for the upcoming confirmation screen.
+
+[Compare with 1.4.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.0...v1.4.1)
+
 ## [1.4.0] - 2026-12-13
 
 ### Added
@@ -467,7 +475,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.0...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.1...main
+[1.4.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.1
 [1.4.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.0
 [1.3.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.7
 [1.3.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.6
