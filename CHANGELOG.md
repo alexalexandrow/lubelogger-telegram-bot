@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.11.6] - 2026-12-13
+
+### Changed
+
+- Remove inherited IDE hooks and document the branch review and legacy image pins required for NAS regression tests.
+
+[Compare with 1.11.5](https://github.com/alexalexandrow/odobot/compare/v1.11.5...v1.11.6)
+
 ## [1.11.5] - 2026-12-13
 
 ### Changed
@@ -1029,7 +1037,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.5...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.6...main
+[1.11.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.6
 [1.11.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.5
 [1.11.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.4
 [1.11.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.3

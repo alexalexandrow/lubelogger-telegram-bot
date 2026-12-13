@@ -67,3 +67,21 @@ Compare the two platform digests with the original published pair. The archive
 checksums cover the downloaded files. The registry digests identify the image
 manifests. A newer release may already own `latest`, the major tag or GitHub
 Latest. Leave those pointers in place.
+
+## Historical references
+
+The December 2026 branch review found that Dependabot PR #4 was merged
+with no unique commits left on its branch. Preserve
+`security/docker-hardening` while the [upstream review](https://github.com/19eddie/lubelogger-telegram-bot/pull/15)
+is open. Always check the PR state and exact branch tip before pruning.
+The upstream repository and PR are historical references. Building the
+current application requires neither checkout.
+
+Keep the old GHCR package under alexalexandrow available. The TrueNAS
+rollback test pulls 1.1.14 and the catalog migration test pulls 1.2.16,
+both by AMD64 digest. Renaming those paths without copying and checking
+the images would break releases. Deploy current images from the
+[installation guide](../README.md#updating-the-bot).
+
+Local Kiro post-save and task hooks were retired in 1.11.6. Use the
+[testing guide](testing.md) for editor-independent checks.
