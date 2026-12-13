@@ -1,0 +1,38 @@
+# Third-party notices
+
+OdoBot derives from [LubeLogger Telegram Bot](https://github.com/19eddie/lubelogger-telegram-bot).
+Copyright (c) 2026 Eddie Barzi. The [complete MIT notice](LICENSES/MIT.txt)
+applies to the inherited code. Keep it with redistributed copies.
+
+## Python runtime
+
+The image contains the following components in `/app/.venv/lib/python3.15/site-packages`.
+Each distribution carries its own terms in `*.dist-info/licenses/`.
+Package versions, source distribution URLs and SHA-256 hashes are in
+[uv.lock](uv.lock). Find the matching `[[package]]` and its `sdist` entry.
+Download the URL and check the hash before unpacking.
+
+| Terms | Packages |
+| --- | --- |
+| MIT | aiosqlite, annotated-types, anyio, APScheduler, charset-normalizer, h11, pydantic, pydantic-core, pydantic-settings, typing-inspection, tzlocal |
+| BSD-3-Clause | httpcore, httpx, idna, python-dotenv, reportlab |
+| MIT-CMU and bundled library licenses | Pillow |
+| PSF-2.0 | typing-extensions |
+| MPL-2.0 | certifi |
+| LGPL v3 option | python-telegram-bot |
+
+OdoBot imports python-telegram-bot as a separate library. Its GPL and
+LGPL texts and dual-license notice ship together. To use a compatible
+modified version, change the dependency, regenerate the lock and rebuild
+the image. The unmodified certifi bundle remains under its own MPL terms.
+
+## Fonts and platform
+
+ReportLab includes `reportlab/fonts/bitstream-vera-license.txt` and
+`DarkGarden-copying*.txt`. Preserve these files alongside the fonts.
+Pillow's license file includes notices for its bundled libraries.
+
+The official Python Alpine image, APK packages and timezone data retain
+their respective licenses. Inspect `apk info -v` and `apk info --license`
+inside the specific image. Python includes its license under
+`/usr/local/lib/python3.15/`. The uv executable is confined to the builder.

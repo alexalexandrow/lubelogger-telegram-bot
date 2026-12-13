@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.11.2] - 2026-12-13
+
+### Changed
+
+- Ship the original MIT notice, third-party inventory and locked source references in both runtime images.
+
+[Compare with 1.11.1](https://github.com/alexalexandrow/odobot/compare/v1.11.1...v1.11.2)
+
 ## [1.11.1] - 2026-12-13
 
 ### Changed
@@ -997,7 +1005,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.1...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.2...main
+[1.11.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.2
 [1.11.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.1
 [1.11.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0
 [1.10.22]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.22

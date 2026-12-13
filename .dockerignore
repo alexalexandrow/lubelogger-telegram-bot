@@ -3,6 +3,9 @@
 !pyproject.toml
 !uv.lock
 !LICENSE
+!LICENSES/
+!LICENSES/MIT.txt
+!THIRD_PARTY_NOTICES.md
 !bot/
 !bot/**
 **/__pycache__/
