@@ -147,6 +147,8 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.6.x · History and analytics
 
+**Block A complete.** Calendar reports follow in block B.
+
 ### A · History and costs
 
 | Release | Acceptance check |

@@ -148,6 +148,8 @@ or forbidden favorite is rejected.
 | `/odo <odo>` | Log an odometer reading |
 | `/last fuel` | Show latest fuel record |
 | `/last odo` | Show latest odometer record |
+| `/history [fuel, service or odo] [page]` | Browse private vehicle history |
+| `/report` | Private spending and consumption report |
 | `/status` | Check LubeLogger connectivity and queue status |
 | `/queue` | Show your pending records and failures requiring review |
 | `/settings` | Manage private preferences |
@@ -203,6 +205,18 @@ to record the same fill-up. Choose one and replace the sample values.
 | Check the last fill-up | `/last fuel` |
 
 In private chats, all data-entry commands also work without arguments — the bot will guide you through a step-by-step conversation. During guided `/fuel`, tap the inline `📅 Today` button for the current date, or enter `YYYY-MM-DD` for a past date.
+
+### History and costs
+
+In a private chat, send `/history service 2` for the second page of maintenance
+records. Use `fuel` (default) or `odo` for other records. Pages show up to
+eight entries, newest first. `/report` totals fuel and service costs separately.
+
+Consumption includes partial purchases between full tanks. The first purchase
+sets the baseline. A missed purchase or meter reset breaks the interval.
+Fuel cost per distance uses only complete intervals with known costs. Explicit
+currency and unit labels stay separate. Where the server omits them the bot
+assumes your display labels, so verify them before interpreting results.
 
 ### Groups
 
