@@ -31,7 +31,7 @@ class TestHelpCommand:
         """Commands stay readable while arguments use compact monospace markup."""
         message = build_help_message("en")
 
-        assert message.startswith("<b>Available commands:</b>\n\n<b>General</b>")
+        assert message.startswith("<b>OdoBot · Available commands:</b>\n\n<b>General</b>")
         assert "<b>Recording</b>" in message
         assert "<b>History and status</b>" in message
         for command in COMMAND_CATALOG:
@@ -68,6 +68,6 @@ class TestHelpCommand:
 
         message = update.message.reply_text.call_args[0][0]
         assert message == build_help_message("it")
-        assert "<b>Comandi disponibili:</b>" in message
+        assert "<b>OdoBot · Comandi disponibili:</b>" in message
         assert "<b>Registrazione</b>" in message
         assert "<code>&lt;odo&gt; &lt;quantità&gt; &lt;costo&gt;" in message

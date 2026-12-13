@@ -1,4 +1,4 @@
-# Install on TrueNAS SCALE
+# Install OdoBot on TrueNAS SCALE
 
 This guide uses the Docker Compose **Install via YAML** option. If your Apps
 screen lacks it, check [TrueNAS Custom Apps](https://apps.truenas.com/managing-apps/installing-custom-apps/)
@@ -13,16 +13,16 @@ before proceeding. The bot uses an existing LubeLogger server.
 - Get a bot token from [BotFather](https://t.me/BotFather), numeric Telegram
   user IDs, the LubeLogger base URL and an Editor API key if authentication
   is enabled. Use a URL reachable from inside the container.
-- Download `docker-compose.truenas.yml` from the [release](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/latest).
+- Download `docker-compose.truenas.yml` from the [release](https://github.com/alexalexandrow/odobot/releases/latest).
   Keep a private copy. The published [template](../../docker-compose.truenas.yml)
   contains placeholders. Never post the completed file or credentials.
 
 ## Prepare persistent storage
 
 1. Under **Datasets**, choose an existing parent on the data pool and select
-   **Add Dataset**. Create a dedicated child named `lubelogger-telegram-bot`.
+   **Add Dataset**. Create a dedicated child named `odobot`.
    For example, a child of `tank/apps` uses the host path
-   `/mnt/tank/apps/lubelogger-telegram-bot`. For an upgrade, reuse the existing
+   `/mnt/tank/apps/odobot`. For an upgrade, reuse the existing
    bot dataset. Keep it separate from the LubeLogger server database.
 2. Select the child and edit **Permissions**. The image runs as UID and GID
    `10001`. Grant that identity read, write and directory traversal on the child.
@@ -64,7 +64,7 @@ before switching. The bot never changes ownership or repairs ACLs.
    [group allowlist](../../README.md#groups) before adding the bot to a group.
 
 3. Stop any previous instance using this token. In **Apps → Discover Apps**,
-   open **⋮ → Install via YAML**. Name the app `lubelogger-telegram-bot`,
+   open **⋮ → Install via YAML**. Name the app `odobot`,
    paste the edited Compose file and save. Wait for the container to start.
 
 ## Verify the installation
@@ -76,10 +76,13 @@ verify the same vehicle is still selected, even if it has no readings.
 
 ## Upgrade and rollback
 
+For pre-OdoBot apps, keep the old app and dataset names. Follow the
+[rename instructions](../../README.md#updating-the-bot) before upgrading.
+
 1. Save the current YAML privately and record the pinned image tag. Stop the
    app, snapshot the complete bot dataset and keep a separate backup.
 2. Review the [changelog](../../CHANGELOG.md). Edit the existing app, change
-   the image tag to the desired release and retain the dataset, credentials
+   the full image reference to the desired release and retain the dataset, credentials
    and allowlists. When leaving v1.0, follow the
    [group guard migration](../../README.md#truenas-scale--hexos).
 3. Start the app and repeat the verification above. If it fails, stop it,

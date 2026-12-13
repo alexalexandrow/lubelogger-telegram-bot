@@ -8,8 +8,8 @@ services:
     ports:
       - 8080:8080
 
-  telegram-bot:
-    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.10.22
+  odobot:
+    image: ghcr.io/alexalexandrow/odobot:v1.11.0
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     read_only: true
@@ -19,7 +19,7 @@ services:
     depends_on:
       - app
     volumes:
-      - lubelogger_bot_data:/data
+      - odobot_data:/data
     env_file:
       - .env
     environment:
@@ -28,4 +28,4 @@ services:
 volumes:
   lubelogger_data:
   lubelogger_keys:
-  lubelogger_bot_data:
+  odobot_data:

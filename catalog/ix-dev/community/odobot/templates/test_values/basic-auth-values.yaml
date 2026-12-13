@@ -16,7 +16,7 @@ bot:
     - {name: CURRENCY_SYMBOL, value: "$"}
     - {name: SENT_RETENTION_DAYS, value: "0"}
 ix_volumes:
-  data: /opt/tests/mnt/lubelogger-telegram-bot/basic-auth
+  data: /opt/tests/mnt/odobot/basic-auth
 storage:
   data:
     type: ix_volume

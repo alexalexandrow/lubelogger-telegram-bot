@@ -1,7 +1,7 @@
 [project]
-name = "lubelogger-telegram-bot"
-version = "1.10.22"
-description = "Telegram bot interface for LubeLogger vehicle maintenance tracker"
+name = "odobot"
+version = "1.11.0"
+description = "OdoBot — self-hosted Telegram companion for LubeLogger"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/alexalexandrow/lubelogger-telegram-bot"
+Repository = "https://github.com/alexalexandrow/odobot"
 
 [dependency-groups]
 dev = [

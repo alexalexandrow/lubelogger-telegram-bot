@@ -1,4 +1,4 @@
-# Install on HexOS
+# Install OdoBot on HexOS
 
 Use HexOS Deck to open the server and TrueNAS to manage this custom Compose
 app. The procedure assumes LubeLogger already works. Leave that server running
@@ -30,7 +30,7 @@ when you stop or replace the Telegram bot.
    `ALLOWED_CHAT_IDS` to the group's negative numeric ID. With an empty chat
    list, authorized users can issue commands in any group that includes the bot.
 4. In TrueNAS **Apps → Discover Apps → ⋮ → Install via YAML**, choose a
-   unique name such as `garage-telegram-bot` that does not conflict with a
+   unique name such as `odobot` that does not conflict with a
    HexOS catalog app. Paste the YAML, save and wait for startup.
 5. [Verify the installation](#verify-and-troubleshoot) before relying on it.
 
@@ -42,8 +42,8 @@ when you stop or replace the Telegram bot.
    allowlists and custom settings.
 2. Stop only the old bot. Snapshot the entire dataset and back it up separately.
    Preserve any external scripts with the old configuration for rollback.
-3. Edit the existing TrueNAS app. Use the image from the
-   [desired release](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases)
+3. Edit the existing TrueNAS app. Use the full image reference from the
+   [desired release](https://github.com/alexalexandrow/odobot/releases)
    and keep the original dataset mounted at `/data`. Check write access for
    UID/GID 10001, including existing SQLite files.
 4. **Moving from an external Group Guard:** copy its restrictions into

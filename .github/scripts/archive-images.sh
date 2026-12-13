@@ -12,7 +12,7 @@ for arch in amd64 arm64; do
   if [[ $arch == arm64 ]]; then digest=$ARM64_DIGEST; fi
   [[ $digest =~ ^sha256:[a-f0-9]{64}$ ]]
   ref="$image@$digest"
-  file="$out/lubelogger-telegram-bot-$GITHUB_REF_NAME-linux-$arch.tar.gz"
+  file="$out/odobot-$GITHUB_REF_NAME-linux-$arch.tar.gz"
   docker pull --platform "linux/$arch" "$ref"
   docker tag "$ref" "$tag"
   id=$(docker image inspect --format '{{.Id}}' "$tag")

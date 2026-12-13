@@ -1,7 +1,7 @@
 """Property tests for auth filter and whitelist parsing.
 
-# Feature: lubelogger-telegram-bot, Property 1: Auth filter correctness
-# Feature: lubelogger-telegram-bot, Property 2: Whitelist parsing round-trip
+# Feature: odobot, Property 1: Auth filter correctness
+# Feature: odobot, Property 2: Whitelist parsing round-trip
 
 Validates: Requirements 1.1, 1.2, 1.3
 """
@@ -25,7 +25,7 @@ def test_property_auth_filter_correctness(whitelist: list[int], test_user_id: in
     For any Telegram user ID and whitelist, the auth filter returns True
     iff the user ID is in the whitelist.
 
-    # Feature: lubelogger-telegram-bot, Property 1: Auth filter correctness
+    # Feature: odobot, Property 1: Auth filter correctness
     **Validates: Requirements 1.1, 1.2**
     """
     auth_filter = create_auth_filter(whitelist)
@@ -47,7 +47,7 @@ def test_property_whitelist_parsing_roundtrip(ids: list[int]) -> None:
     For any list of positive integers, serializing as comma-separated
     and parsing back produces the original list.
 
-    # Feature: lubelogger-telegram-bot, Property 2: Whitelist parsing round-trip
+    # Feature: odobot, Property 2: Whitelist parsing round-trip
     **Validates: Requirements 1.3**
     """
     # Serialize as comma-separated string (same as env var format)

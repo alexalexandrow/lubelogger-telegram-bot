@@ -58,7 +58,7 @@ async def test_property_queue_fifo_ordering(
     """For any sequence of records enqueued at distinct timestamps,
     get_pending() returns them ordered by creation time ascending.
 
-    # Feature: lubelogger-telegram-bot, Property 12: Queue FIFO ordering
+    # Feature: odobot, Property 12: Queue FIFO ordering
 
     **Validates: Requirements 8.1, 8.5**
     """
@@ -102,7 +102,7 @@ async def test_property_queue_enqueue_dequeue(
     get_pending() with status pending, and after mark_sent() it no longer
     appears in pending results.
 
-    # Feature: lubelogger-telegram-bot, Property 13: Queue enqueue-dequeue consistency
+    # Feature: odobot, Property 13: Queue enqueue-dequeue consistency
 
     **Validates: Requirements 8.1, 8.4, 8.7**
     """
@@ -148,7 +148,7 @@ async def test_property_queue_retry_exhaustion(
     max_retry_attempts), mark_failed() sets status to failed and the item no
     longer appears in pending results.
 
-    # Feature: lubelogger-telegram-bot, Property 14: Queue retry exhaustion marks failure
+    # Feature: odobot, Property 14: Queue retry exhaustion marks failure
 
     **Validates: Requirements 8.8**
     """

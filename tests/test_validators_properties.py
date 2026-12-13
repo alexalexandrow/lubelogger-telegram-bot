@@ -47,7 +47,7 @@ def test_property_validation_accepts_valid_gas_record(
     For any record where odometer > 0, liters > 0, and cost >= 0,
     the validator accepts without error.
 
-    # Feature: lubelogger-telegram-bot, Property 9: Validation acceptance of valid inputs
+    # Feature: odobot, Property 9: Validation acceptance of valid inputs
 
     **Validates: Requirements 10.5, 10.7**
     """
@@ -73,7 +73,7 @@ def test_property_validation_accepts_valid_service_record(
     For any record where odometer > 0, description is non-empty non-whitespace,
     and cost >= 0, the validator accepts without error.
 
-    # Feature: lubelogger-telegram-bot, Property 9: Validation acceptance of valid inputs
+    # Feature: odobot, Property 9: Validation acceptance of valid inputs
 
     **Validates: Requirements 10.5, 10.7**
     """
@@ -94,7 +94,7 @@ def test_property_validation_accepts_valid_odometer_record(
 
     For any record where odometer > 0, the validator accepts without error.
 
-    # Feature: lubelogger-telegram-bot, Property 9: Validation acceptance of valid inputs
+    # Feature: odobot, Property 9: Validation acceptance of valid inputs
 
     **Validates: Requirements 10.5, 10.7**
     """
@@ -121,7 +121,7 @@ def test_property_validation_rejects_invalid_gas_odometer(
     For any gas record where odometer <= 0, the validator raises ValidationError
     naming the offending field.
 
-    # Feature: lubelogger-telegram-bot, Property 10: Validation rejection of invalid inputs
+    # Feature: odobot, Property 10: Validation rejection of invalid inputs
 
     **Validates: Requirements 10.1, 10.6, 10.7**
     """
@@ -149,7 +149,7 @@ def test_property_validation_rejects_invalid_gas_liters(
     For any gas record where liters <= 0, the validator raises ValidationError
     naming the offending field.
 
-    # Feature: lubelogger-telegram-bot, Property 10: Validation rejection of invalid inputs
+    # Feature: odobot, Property 10: Validation rejection of invalid inputs
 
     **Validates: Requirements 10.2, 10.6, 10.7**
     """
@@ -177,7 +177,7 @@ def test_property_validation_rejects_invalid_gas_cost(
     For any gas record where cost < 0, the validator raises ValidationError
     naming the offending field.
 
-    # Feature: lubelogger-telegram-bot, Property 10: Validation rejection of invalid inputs
+    # Feature: odobot, Property 10: Validation rejection of invalid inputs
 
     **Validates: Requirements 10.3, 10.6, 10.7**
     """
@@ -205,7 +205,7 @@ def test_property_validation_rejects_invalid_service_odometer(
     For any service record where odometer <= 0, the validator raises ValidationError
     naming the offending field.
 
-    # Feature: lubelogger-telegram-bot, Property 10: Validation rejection of invalid inputs
+    # Feature: odobot, Property 10: Validation rejection of invalid inputs
 
     **Validates: Requirements 10.1, 10.6, 10.7**
     """
@@ -233,7 +233,7 @@ def test_property_validation_rejects_invalid_service_description(
     For any service record where description is whitespace-only, the validator raises
     ValidationError naming the offending field.
 
-    # Feature: lubelogger-telegram-bot, Property 10: Validation rejection of invalid inputs
+    # Feature: odobot, Property 10: Validation rejection of invalid inputs
 
     **Validates: Requirements 10.4, 10.6, 10.7**
     """
@@ -261,7 +261,7 @@ def test_property_validation_rejects_invalid_service_cost(
     For any service record where cost < 0, the validator raises ValidationError
     naming the offending field.
 
-    # Feature: lubelogger-telegram-bot, Property 10: Validation rejection of invalid inputs
+    # Feature: odobot, Property 10: Validation rejection of invalid inputs
 
     **Validates: Requirements 10.3, 10.6, 10.7**
     """
@@ -285,7 +285,7 @@ def test_property_validation_rejects_invalid_odometer_record(
     For any odometer record where odometer <= 0, the validator raises ValidationError
     naming the offending field.
 
-    # Feature: lubelogger-telegram-bot, Property 10: Validation rejection of invalid inputs
+    # Feature: odobot, Property 10: Validation rejection of invalid inputs
 
     **Validates: Requirements 10.1, 10.6, 10.7**
     """

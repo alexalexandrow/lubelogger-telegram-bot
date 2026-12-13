@@ -13,7 +13,7 @@ bot:
   api_key: "synthetic-editor-key"
   additional_envs: []
 ix_volumes:
-  data: /opt/tests/mnt/lubelogger-telegram-bot/data
+  data: /opt/tests/mnt/odobot/data
 storage:
   data:
     type: ix_volume

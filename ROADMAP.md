@@ -1,6 +1,6 @@
-# LubeLogger Telegram Bot roadmap
+# OdoBot roadmap
 
-**Released through [v1.10.22](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.22).**
+**Released through [v1.11.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -34,25 +34,25 @@ a live Telegram exchange with the release candidate. Track HexOS separately.
 
 | IDs | Work | Acceptance check |
 | --- | --- | --- |
-| [1.2.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.0) · shipped | Versioned SQLite migrations | Upgrade twice and verify atomic rollback on failure. |
-| [1.2.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.1) · shipped | Targeted preference updates | Preserve unrelated fields when changing vehicle or language. |
-| [1.2.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.2) · shipped | Rollback compatibility | Run a 1.1 writer between two upgrades with a populated queue. |
-| [1.2.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.3) · shipped | Configuration compatibility | Test legacy settings and document defaults and deprecation rules. |
-| [1.2.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.4) · shipped | Offline diagnostics | Validate settings and round-trip scratch SQLite without touching bot data or the network. |
-| [1.2.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.5) · shipped | UID/GID compatibility | Verify persistence under 568 and 10001. |
-| [1.2.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.6) · shipped | Separate health checks | Reject missing or stale markers and isolate diagnostics from polling. |
-| [1.2.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7) · shipped | Storage checks | Exercise bind mounts, named volumes and read-only datasets. |
-| [1.2.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.8) · shipped | Stable release tags | Enforce three canonical numeric components and preserve historical notes. |
-| [1.2.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.9) · shipped | Immutable version tags | Verify existing platform digests and revision before reusing a published image. |
-| [1.2.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.10) · shipped | Publication recovery | Resume a partial publication without moving newer aliases backwards. |
-| [1.2.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.11) · shipped | Upgrade and retry tests | Rehearse interrupted publication and upgrade from the previous stable release. |
-| [1.2.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.12) · shipped | Catalog metadata | Pin the catalog library and a released multi-platform image. |
-| [1.2.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.13) · shipped | Settings form | Validate credentials, authorization, identity and storage settings. |
-| [1.2.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.14) · shipped | Compose template | Separate production polling and CI diagnostics with synthetic credentials. |
-| [1.2.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.15) · shipped | Catalog tests | Verify metadata, settings and rendered Compose before publishing images. |
-| [1.2.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.16) · shipped | Catalog media | Prepare the icon and [illustrated examples](catalog/media/README.md) using synthetic data. |
-| [1.2.17](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.17) · shipped | Custom App migration | Preserve identity, settings, preferences and queued records through rollback. |
-| [1.2.18](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.18) · shipped | Platform regression tests | Exercise storage, migration, recreation and recovery on disposable infrastructure. |
+| [1.2.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.0) · shipped | Versioned SQLite migrations | Upgrade twice and verify atomic rollback on failure. |
+| [1.2.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.1) · shipped | Targeted preference updates | Preserve unrelated fields when changing vehicle or language. |
+| [1.2.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.2) · shipped | Rollback compatibility | Run a 1.1 writer between two upgrades with a populated queue. |
+| [1.2.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.3) · shipped | Configuration compatibility | Test legacy settings and document defaults and deprecation rules. |
+| [1.2.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.4) · shipped | Offline diagnostics | Validate settings and round-trip scratch SQLite without touching bot data or the network. |
+| [1.2.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.5) · shipped | UID/GID compatibility | Verify persistence under 568 and 10001. |
+| [1.2.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.6) · shipped | Separate health checks | Reject missing or stale markers and isolate diagnostics from polling. |
+| [1.2.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.7) · shipped | Storage checks | Exercise bind mounts, named volumes and read-only datasets. |
+| [1.2.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.8) · shipped | Stable release tags | Enforce three canonical numeric components and preserve historical notes. |
+| [1.2.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.9) · shipped | Immutable version tags | Verify existing platform digests and revision before reusing a published image. |
+| [1.2.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.10) · shipped | Publication recovery | Resume a partial publication without moving newer aliases backwards. |
+| [1.2.11](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.11) · shipped | Upgrade and retry tests | Rehearse interrupted publication and upgrade from the previous stable release. |
+| [1.2.12](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.12) · shipped | Catalog metadata | Pin the catalog library and a released multi-platform image. |
+| [1.2.13](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.13) · shipped | Settings form | Validate credentials, authorization, identity and storage settings. |
+| [1.2.14](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.14) · shipped | Compose template | Separate production polling and CI diagnostics with synthetic credentials. |
+| [1.2.15](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.15) · shipped | Catalog tests | Verify metadata, settings and rendered Compose before publishing images. |
+| [1.2.16](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.16) · shipped | Catalog media | Prepare the icon and [illustrated examples](catalog/media/README.md) using synthetic data. |
+| [1.2.17](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.17) · shipped | Custom App migration | Preserve identity, settings, preferences and queued records through rollback. |
+| [1.2.18](https://github.com/alexalexandrow/odobot/releases/tag/v1.2.18) · shipped | Platform regression tests | Exercise storage, migration, recreation and recovery on disposable infrastructure. |
 
 ## v1.3.x · Telegram interface
 
@@ -64,24 +64,24 @@ Localization remains planned for [v2.5](#v25x--localization).
 
 | Release | Deliverable | Acceptance check |
 | --- | --- | --- |
-| [1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0) · shipped | Telegram commands | Register commands from the same catalog as help. |
-| [1.3.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1) · shipped | Private chat menu | Open each main action without typing a command. |
-| [1.3.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2) · shipped | Navigation | Back and cancel leave no stale draft. |
+| [1.3.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.0) · shipped | Telegram commands | Register commands from the same catalog as help. |
+| [1.3.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.1) · shipped | Private chat menu | Open each main action without typing a command. |
+| [1.3.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.2) · shipped | Navigation | Back and cancel leave no stale draft. |
 
 ### B · Vehicle and help
 
 | Release | Deliverable | Acceptance check |
 | --- | --- | --- |
-| [1.3.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.3) · shipped | Vehicle overview | Show the selected vehicle, last reading and fill-up, including empty states. |
-| [1.3.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4) · shipped | Quick actions | Start fuel, service or mileage entry for the selected vehicle. |
-| [1.3.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.5) · shipped | Interactive help | Reach examples for every supported command. |
+| [1.3.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.3) · shipped | Vehicle overview | Show the selected vehicle, last reading and fill-up, including empty states. |
+| [1.3.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.4) · shipped | Quick actions | Start fuel, service or mileage entry for the selected vehicle. |
+| [1.3.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.5) · shipped | Interactive help | Reach examples for every supported command. |
 
 ### C · Group safety and regression tests
 
 | Release | Deliverable | Acceptance check |
 | --- | --- | --- |
-| [1.3.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.6) · shipped | Group interactions | Apply sender and chat restrictions to buttons as well as messages. |
-| [1.3.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.7) · shipped | Regression checks | Exercise English and Italian, guided entry, one-line commands and offline delivery. |
+| [1.3.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.6) · shipped | Group interactions | Apply sender and chat restrictions to buttons as well as messages. |
+| [1.3.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.3.7) · shipped | Regression checks | Exercise English and Italian, guided entry, one-line commands and offline delivery. |
 
 ## v1.4.x · Record entry
 
@@ -92,27 +92,27 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.4.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.0) · shipped | Bind a validated draft to one owner, private chat and vehicle. |
-| [1.4.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.1) · shipped | Render a localized preview with date, units and all record fields. |
-| [1.4.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.2) · shipped | Confirm once or discard without sending. Preserve group one-line commands. |
-| [1.4.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.3) · shipped | Edit individual fields and validate again before confirmation. |
+| [1.4.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.0) · shipped | Bind a validated draft to one owner, private chat and vehicle. |
+| [1.4.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.1) · shipped | Render a localized preview with date, units and all record fields. |
+| [1.4.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.2) · shipped | Confirm once or discard without sending. Preserve group one-line commands. |
+| [1.4.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.3) · shipped | Edit individual fields and validate again before confirmation. |
 
 ### B · Entry assistance
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.4.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.4) · shipped | Warn about lower mileage while allowing historical entries and meter changes. |
-| [1.4.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.5) · shipped | Warn about matching remote and queued records before submission. |
-| [1.4.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.6) · shipped | Offer optional defaults from vehicle history during guided input. |
-| [1.4.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7) · shipped | Show unit price for a fill-up without changing the saved total. |
-| [1.4.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8) · shipped | Support partial fill-ups in one-line commands. |
+| [1.4.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.4) · shipped | Warn about lower mileage while allowing historical entries and meter changes. |
+| [1.4.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.5) · shipped | Warn about matching remote and queued records before submission. |
+| [1.4.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.6) · shipped | Offer optional defaults from vehicle history during guided input. |
+| [1.4.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.7) · shipped | Show unit price for a fill-up without changing the saved total. |
+| [1.4.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.8) · shipped | Support partial fill-ups in one-line commands. |
 
 ### C · Recovery and submitted records
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.4.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.9) · shipped | Restore unfinished private drafts after a restart without replaying writes. |
-| [1.4.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.10) · shipped | Check API support, ownership and ambiguous writes before offering undo or edits. |
+| [1.4.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.9) · shipped | Restore unfinished private drafts after a restart without replaying writes. |
+| [1.4.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.4.10) · shipped | Check API support, ownership and ambiguous writes before offering undo or edits. |
 
 ## v1.5.x · Personal settings
 
@@ -124,26 +124,26 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.5.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.0) · shipped | Persist validated preferences independently for each Telegram user. |
-| [1.5.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.1) · shipped | Open private settings, inspect values and restore defaults. |
-| [1.5.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.2) · shipped | Save a favorite vehicle separately from the active selection and switch back on demand. |
-| [1.5.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.3) · shipped | Choose personal unit labels without converting amounts. |
-| [1.5.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4) · shipped | Choose confirmation behavior and test two users across restarts. |
+| [1.5.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.0) · shipped | Persist validated preferences independently for each Telegram user. |
+| [1.5.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.1) · shipped | Open private settings, inspect values and restore defaults. |
+| [1.5.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.2) · shipped | Save a favorite vehicle separately from the active selection and switch back on demand. |
+| [1.5.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.3) · shipped | Choose personal unit labels without converting amounts. |
+| [1.5.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.4) · shipped | Choose confirmation behavior and test two users across restarts. |
 
 ### B · Personal shortcuts
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.5.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.5) · shipped | Apply personal time zones to record dates and validation. |
-| [1.5.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.6) · shipped | Pin favorite vehicle actions to the private menu. |
+| [1.5.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.5) · shipped | Apply personal time zones to record dates and validation. |
+| [1.5.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.6) · shipped | Pin favorite vehicle actions to the private menu. |
 
 ### C · Family access and portability
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.5.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.7) · shipped | Configure family chat membership and read-only or write access per group. |
-| [1.5.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.8) · shipped | Enforce per-user vehicle permissions on selection, queries, writes and retries. |
-| [1.5.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9) · shipped | Export and restore validated personal preferences without transferring privileges. |
+| [1.5.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.7) · shipped | Configure family chat membership and read-only or write access per group. |
+| [1.5.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.8) · shipped | Enforce per-user vehicle permissions on selection, queries, writes and retries. |
+| [1.5.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.5.9) · shipped | Export and restore validated personal preferences without transferring privileges. |
 
 ## v1.6.x · History and analytics
 
@@ -153,27 +153,27 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.6.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.0) · shipped | Browse authorized fuel, service and mileage history privately. |
-| [1.6.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.1) · shipped | Total fuel purchases without mixing currencies. |
-| [1.6.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.2) · shipped | Show maintenance costs separately. |
-| [1.6.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3) · shipped | Measure consumption between full tanks, accounting for partial and missed entries. |
-| [1.6.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4) · shipped | Calculate fuel cost per recorded distance over valid intervals. |
+| [1.6.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.0) · shipped | Browse authorized fuel, service and mileage history privately. |
+| [1.6.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.1) · shipped | Total fuel purchases without mixing currencies. |
+| [1.6.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.2) · shipped | Show maintenance costs separately. |
+| [1.6.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.3) · shipped | Measure consumption between full tanks, accounting for partial and missed entries. |
+| [1.6.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.4) · shipped | Calculate fuel cost per recorded distance over valid intervals. |
 
 ### B · Reporting
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.6.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.5) · shipped | Select a calendar month. |
-| [1.6.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.6) · shipped | Select a calendar year. |
-| [1.6.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.7) · shipped | Plot monthly spending by category. |
-| [1.6.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.8) · shipped | Compare authorized vehicles without combining incompatible units. |
+| [1.6.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.5) · shipped | Select a calendar month. |
+| [1.6.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.6) · shipped | Select a calendar year. |
+| [1.6.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.7) · shipped | Plot monthly spending by category. |
+| [1.6.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.8) · shipped | Compare authorized vehicles without combining incompatible units. |
 
 ### C · Private exports
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.6.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.9) · shipped | Export spreadsheet-safe CSV by period. |
-| [1.6.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.10) · shipped | Export a PDF summary with monthly breakdown and verify file delivery. |
+| [1.6.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.9) · shipped | Export spreadsheet-safe CSV by period. |
+| [1.6.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.6.10) · shipped | Export a PDF summary with monthly breakdown and verify file delivery. |
 
 ## v1.7.x · Reminders and notifications
 
@@ -183,19 +183,19 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.7.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.0) · shipped | List current date and odometer reminders and document the completion boundary. |
+| [1.7.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.7.0) · shipped | List current date and odometer reminders and document the completion boundary. |
 
 ### B · Delivery
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.7.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.1) · shipped | Opt in privately per vehicle, snooze, check local dates and mileage, suppress duplicate alerts after restart. |
+| [1.7.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.7.1) · shipped | Opt in privately per vehicle, snooze, check local dates and mileage, suppress duplicate alerts after restart. |
 
 ### C · Notification choices
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.7.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.2) · shipped | Offer quiet hours, opt-in previous-month summaries and outage or recovery notices. |
+| [1.7.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.7.2) · shipped | Offer quiet hours, opt-in previous-month summaries and outage or recovery notices. |
 
 ## v1.8.x · Candidate integrations
 
@@ -205,19 +205,19 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.8.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.0) · shipped | Evaluate repair, expense and attachment support against the server contract and test safe read access. |
+| [1.8.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.8.0) · shipped | Evaluate repair, expense and attachment support against the server contract and test safe read access. |
 
 ### B · Deployment and energy
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.8.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.1) · shipped | Assess multiple servers, EV charging and Home Assistant, with a reproducible isolation check. |
+| [1.8.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.8.1) · shipped | Assess multiple servers, EV charging and Home Assistant, with a reproducible isolation check. |
 
 ### C · Interaction and priorities
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.8.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.2) · shipped | Review webhooks and Telegram Mini Apps and rank all eight candidates by demand, API support and maintenance. |
+| [1.8.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.8.2) · shipped | Review webhooks and Telegram Mini Apps and rank all eight candidates by demand, API support and maintenance. |
 
 ## v1.9.x · Release preparation
 
@@ -227,19 +227,19 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.9.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.0) · shipped | Audit runtime dependencies and authorization, measure subscription lookup and bound redundant API calls. |
+| [1.9.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.9.0) · shipped | Audit runtime dependencies and authorization, measure subscription lookup and bound redundant API calls. |
 
 ### B · Upgrade compatibility
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.9.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.1) · shipped | Upgrade early 1.x data, roll back and re-upgrade while preserving queue state and modern user data. |
+| [1.9.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.9.1) · shipped | Upgrade early 1.x data, roll back and re-upgrade while preserving queue state and modern user data. |
 
 ### C · Catalog evidence
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.9.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2) · shipped | Validate the current TrueNAS library, refresh deployment guidance and assemble evidence and remaining live checks. |
+| [1.9.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.9.2) · shipped | Validate the current TrueNAS library, refresh deployment guidance and assemble evidence and remaining live checks. |
 
 ## v1.10.x · Quality and test coverage
 
@@ -249,49 +249,55 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.10.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.0) · shipped | Publish branch and line reports in CI. |
-| [1.10.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.1) · shipped | Exercise startup and shutdown without live credentials. |
-| [1.10.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.2) · shipped | Test storage diagnostics, signals and exit codes. |
-| [1.10.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.3) · shipped | Verify scheduled work, cleanup and error handling. |
+| [1.10.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.0) · shipped | Publish branch and line reports in CI. |
+| [1.10.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.1) · shipped | Exercise startup and shutdown without live credentials. |
+| [1.10.2](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.2) · shipped | Test storage diagnostics, signals and exit codes. |
+| [1.10.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.3) · shipped | Verify scheduled work, cleanup and error handling. |
 
 ### B · Conversations
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.10.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.4) · shipped | Exercise fuel validation, corrections and cancellation. |
-| [1.10.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.5) · shipped | Exercise service entry, recovery and invalid input. |
-| [1.10.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.6) · shipped | Exercise mileage entry and cancellation. |
-| [1.10.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.7) · shipped | Check vehicle selection and access boundaries. |
-| [1.10.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.8) · shipped | Test personal settings and backup recovery. |
+| [1.10.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.4) · shipped | Exercise fuel validation, corrections and cancellation. |
+| [1.10.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.5) · shipped | Exercise service entry, recovery and invalid input. |
+| [1.10.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.6) · shipped | Exercise mileage entry and cancellation. |
+| [1.10.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.7) · shipped | Check vehicle selection and access boundaries. |
+| [1.10.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.8) · shipped | Test personal settings and backup recovery. |
 
 ### C · Reliability and access
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.10.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.9) · shipped | Verify API errors, timeouts and malformed responses. |
-| [1.10.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.10) · shipped | Cover retry boundaries and duplicate prevention. |
-| [1.10.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.11) · shipped | Check revoked permissions and user isolation. |
-| [1.10.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.12) · shipped | Test notification delivery failures and stale state. |
-| [1.10.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.13) · shipped | Check corrupt data and database failure handling. |
+| [1.10.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.9) · shipped | Verify API errors, timeouts and malformed responses. |
+| [1.10.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.10) · shipped | Cover retry boundaries and duplicate prevention. |
+| [1.10.11](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.11) · shipped | Check revoked permissions and user isolation. |
+| [1.10.12](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.12) · shipped | Test notification delivery failures and stale state. |
+| [1.10.13](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.13) · shipped | Check corrupt data and database failure handling. |
 
 ### D · Analytics and boundaries
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.10.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.14) · shipped | Test numeric limits, mileage and costs. |
-| [1.10.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.15) · shipped | Verify CSV and PDF failure handling. |
-| [1.10.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.16) · shipped | Cover leap dates and clock changes. |
-| [1.10.17](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.17) · shipped | Check invariants with generated inputs. |
-| [1.10.18](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.18) · shipped | Audit residual coverage gaps. |
+| [1.10.14](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.14) · shipped | Test numeric limits, mileage and costs. |
+| [1.10.15](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.15) · shipped | Verify CSV and PDF failure handling. |
+| [1.10.16](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.16) · shipped | Cover leap dates and clock changes. |
+| [1.10.17](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.17) · shipped | Check invariants with generated inputs. |
+| [1.10.18](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.18) · shipped | Audit residual coverage gaps. |
 
 ### E · Quality gates
 
 | Release | Acceptance check |
 | --- | --- |
-| [1.10.19](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.19) · shipped | Enforce coverage floors and prevent regressions. |
-| [1.10.20](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.20) · shipped | Check coverage of changed executable lines. |
-| [1.10.21](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.21) · shipped | Test targeted mutations of critical decisions. |
-| [1.10.22](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.22) · shipped | Audit final results and record reproducible checks. |
+| [1.10.19](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.19) · shipped | Enforce coverage floors and prevent regressions. |
+| [1.10.20](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.20) · shipped | Check coverage of changed executable lines. |
+| [1.10.21](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.21) · shipped | Test targeted mutations of critical decisions. |
+| [1.10.22](https://github.com/alexalexandrow/odobot/releases/tag/v1.10.22) · shipped | Audit final results and record reproducible checks. |
+
+## v1.11.x · OdoBot
+
+[1.11.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0)
+introduces the OdoBot name across GitHub, GHCR, Telegram messages, PDF
+reports and the TrueNAS package. See the [upgrade notes](README.md#updating-the-bot).
 
 ## v2.0.x · TrueNAS Community catalog
 

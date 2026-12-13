@@ -1,11 +1,11 @@
 images:
   image:
-    repository: ghcr.io/alexalexandrow/lubelogger-telegram-bot
-    tag: "v1.2.17@sha256:85b1b0376d5658aba694273359c96c6b7dcd4a660112e48983f36cdb6e89e343"
+    repository: ghcr.io/alexalexandrow/odobot
+    tag: "v1.10.22@sha256:340df93083dd77fec9059114c5b4a6853e6a26d17c1b5573befbe55590542d1e"
   container_utils_image:
     repository: ghcr.io/truenas/containers/container-utils
     tag: "1.1.2@sha256:6ddfdc314af9d18cfacb836ad266ef0ed91fecaa3686b20be72e464972860c08"
 
 consts:
-  bot_container_name: lubelogger-telegram-bot
+  bot_container_name: odobot
   perms_container_name: permissions

@@ -1,6 +1,6 @@
 # Changelog
 
-This log covers the independent releases of LubeLogger Telegram Bot.
+This log covers the independent releases of OdoBot.
 It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and normally uses [Semantic Versioning](https://semver.org/).
 Major releases may break compatibility, minor releases add compatible features,
@@ -8,13 +8,31 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-13
+
+### Changed
+
+- OdoBot is the new name of LubeLogger Telegram Bot. Use
+  `ghcr.io/alexalexandrow/odobot:v1.11.0` for AMD64 and ARM64.
+- Updated Telegram greetings and help, PDF reports, TrueNAS catalog draft,
+  Compose examples, project metadata and release archive names.
+
+### Upgrade
+
+- Stop the existing bot, back up its data and change only the image reference.
+  Keep the original Compose project, service, volume, dataset, UID/GID and
+  token. New templates use service `odobot` and volume `odobot_data`.
+- Old registry tags stay available for rollback. Use the new package for updates.
+
+[Compare with 1.10.22](https://github.com/alexalexandrow/odobot/compare/v1.10.22...v1.11.0)
+
 ## [1.10.22] - 2026-12-13
 
 ### Added
 
 - Require every Python module in bot to appear in the report and reject runtime exclusions outside type-only imports. Add negative tests for gaps and unreported modules.
 
-[Compare with 1.10.21](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.21...v1.10.22)
+[Compare with 1.10.21](https://github.com/alexalexandrow/odobot/compare/v1.10.21...v1.10.22)
 
 ## [1.10.21] - 2026-12-13
 
@@ -22,7 +40,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Run a clean control and require assertion failures for eight isolated mutations covering permissions, queue replay, cost, consumption, reminders and draft ownership.
 
-[Compare with 1.10.20](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.20...v1.10.21)
+[Compare with 1.10.20](https://github.com/alexalexandrow/odobot/compare/v1.10.20...v1.10.21)
 
 ## [1.10.20] - 2026-12-13
 
@@ -30,7 +48,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Identify uncovered statements and branches in added or modified bot code and reject changed modules absent from the coverage report.
 
-[Compare with 1.10.19](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.19...v1.10.20)
+[Compare with 1.10.19](https://github.com/alexalexandrow/odobot/compare/v1.10.19...v1.10.20)
 
 ## [1.10.19] - 2026-12-13
 
@@ -38,7 +56,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Require 100 percent combined statement and branch coverage on both CI interpreters, including release checks.
 
-[Compare with 1.10.18](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.18...v1.10.19)
+[Compare with 1.10.18](https://github.com/alexalexandrow/odobot/compare/v1.10.18...v1.10.19)
 
 ## [1.10.18] - 2026-12-13
 
@@ -46,7 +64,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Exercise CLI exits, recovery prompts, ownership checks, safe menu fallbacks, long messages and heartbeat failures. Verify full line and branch coverage on Python 3.11 and 3.15.
 
-[Compare with 1.10.17](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.17...v1.10.18)
+[Compare with 1.10.17](https://github.com/alexalexandrow/odobot/compare/v1.10.17...v1.10.18)
 
 ## [1.10.17] - 2026-12-13
 
@@ -54,7 +72,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Check currency conservation, partial charge aggregation and formula escaping with Hypothesis.
 
-[Compare with 1.10.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.16...v1.10.17)
+[Compare with 1.10.16](https://github.com/alexalexandrow/odobot/compare/v1.10.16...v1.10.17)
 
 ## [1.10.16] - 2026-12-13
 
@@ -62,7 +80,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Cover leap centuries, incomplete date options, spring and autumn transitions and scoped personal calendars.
 
-[Compare with 1.10.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.15...v1.10.16)
+[Compare with 1.10.15](https://github.com/alexalexandrow/odobot/compare/v1.10.15...v1.10.16)
 
 ## [1.10.15] - 2026-12-13
 
@@ -70,7 +88,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Verify PDF pagination and the page ceiling, CSV overflow, private-only exports, empty history and malformed server replies.
 
-[Compare with 1.10.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.14...v1.10.15)
+[Compare with 1.10.14](https://github.com/alexalexandrow/odobot/compare/v1.10.14...v1.10.15)
 
 ## [1.10.14] - 2026-12-13
 
@@ -78,7 +96,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Exercise exact decimal limits, missing costs, zero totals, invalid unit labels, period arguments and history rendering.
 
-[Compare with 1.10.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.13...v1.10.14)
+[Compare with 1.10.13](https://github.com/alexalexandrow/odobot/compare/v1.10.13...v1.10.14)
 
 ## [1.10.13] - 2026-12-13
 
@@ -86,7 +104,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Include preferences, drafts and subscriptions in migration fingerprints. Isolate malformed subscriptions and verify SQLite integrity errors.
 
-[Compare with 1.10.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.12...v1.10.13)
+[Compare with 1.10.12](https://github.com/alexalexandrow/odobot/compare/v1.10.12...v1.10.13)
 
 ## [1.10.12] - 2026-12-13
 
@@ -94,7 +112,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Check stale subscriptions, concurrent opt-out, failed sends, per-recipient retries and redacted failures.
 
-[Compare with 1.10.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.11...v1.10.12)
+[Compare with 1.10.11](https://github.com/alexalexandrow/odobot/compare/v1.10.11...v1.10.12)
 
 ## [1.10.11] - 2026-12-13
 
@@ -102,7 +120,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Test revoked vehicle access, stale confirmation attempts, rejected reviews and bounded user-scoped group choices.
 
-[Compare with 1.10.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.10...v1.10.11)
+[Compare with 1.10.10](https://github.com/alexalexandrow/odobot/compare/v1.10.10...v1.10.11)
 
 ## [1.10.10] - 2026-12-13
 
@@ -110,7 +128,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Verify timeout recovery without duplicate writes, malformed queue isolation, single owner notification and record fingerprints.
 
-[Compare with 1.10.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.9...v1.10.10)
+[Compare with 1.10.9](https://github.com/alexalexandrow/odobot/compare/v1.10.9...v1.10.10)
 
 ## [1.10.9] - 2026-12-13
 
@@ -118,7 +136,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Handle infinite odometer values during history sorting and test timeouts, malformed responses, credential pairing and log redaction.
 
-[Compare with 1.10.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.8...v1.10.9)
+[Compare with 1.10.8](https://github.com/alexalexandrow/odobot/compare/v1.10.8...v1.10.9)
 
 ## [1.10.8] - 2026-12-13
 
@@ -126,7 +144,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Test menu navigation, invalid time zones, stale favorite buttons and removal of inaccessible vehicles from exports.
 
-[Compare with 1.10.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.7...v1.10.8)
+[Compare with 1.10.7](https://github.com/alexalexandrow/odobot/compare/v1.10.7...v1.10.8)
 
 ## [1.10.7] - 2026-12-13
 
@@ -134,7 +152,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Verify empty and inaccessible vehicle lists, deleted entries, server rejection and the offline selection fallback.
 
-[Compare with 1.10.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.6...v1.10.7)
+[Compare with 1.10.6](https://github.com/alexalexandrow/odobot/compare/v1.10.6...v1.10.7)
 
 ## [1.10.6] - 2026-12-13
 
@@ -142,7 +160,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Exercise mileage retries, rejected commands and vehicle override cleanup on cancellation.
 
-[Compare with 1.10.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.5...v1.10.6)
+[Compare with 1.10.5](https://github.com/alexalexandrow/odobot/compare/v1.10.5...v1.10.6)
 
 ## [1.10.5] - 2026-12-13
 
@@ -150,7 +168,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Check malformed commands, empty descriptions, non-finite prices, invalid drafts, rejected writes and cancellation.
 
-[Compare with 1.10.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.4...v1.10.5)
+[Compare with 1.10.4](https://github.com/alexalexandrow/odobot/compare/v1.10.4...v1.10.5)
 
 ## [1.10.4] - 2026-12-13
 
@@ -158,7 +176,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Verify invalid readings, repeated prompts, cancellation, stale callbacks, draft validation and rejected submissions.
 
-[Compare with 1.10.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.3...v1.10.4)
+[Compare with 1.10.3](https://github.com/alexalexandrow/odobot/compare/v1.10.3...v1.10.4)
 
 ## [1.10.3] - 2026-12-13
 
@@ -166,7 +184,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Verify retention policy, job registration, missing schedulers, safe error messages and continued delivery after Telegram failures.
 
-[Compare with 1.10.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.2...v1.10.3)
+[Compare with 1.10.2](https://github.com/alexalexandrow/odobot/compare/v1.10.2...v1.10.3)
 
 ## [1.10.2] - 2026-12-13
 
@@ -174,7 +192,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Check storage exit codes, reserved paths, heartbeat refresh after timeout and cleanup on termination.
 
-[Compare with 1.10.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.1...v1.10.2)
+[Compare with 1.10.1](https://github.com/alexalexandrow/odobot/compare/v1.10.1...v1.10.2)
 
 ## [1.10.1] - 2026-12-13
 
@@ -182,7 +200,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Exercise application initialization, SQLite state, invalid configuration, token rejection and shutdown with local fixtures.
 
-[Compare with 1.10.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.0...v1.10.1)
+[Compare with 1.10.0](https://github.com/alexalexandrow/odobot/compare/v1.10.0...v1.10.1)
 
 ## [1.10.0] - 2026-12-13
 
@@ -190,7 +208,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Measure lines and branches on both CI interpreters and retain HTML and JSON reports for fourteen days.
 
-[Compare with 1.9.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.2...v1.10.0)
+[Compare with 1.9.2](https://github.com/alexalexandrow/odobot/compare/v1.9.2...v1.10.0)
 
 ## [1.9.2] - 2026-12-13
 
@@ -198,7 +216,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Require all eight rendered Compose configurations and report the catalog revision, library, rejected cases and tested candidate digest in GitHub Actions.
 
-[Compare with 1.9.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.1...v1.9.2)
+[Compare with 1.9.1](https://github.com/alexalexandrow/odobot/compare/v1.9.1...v1.9.2)
 
 ## [1.9.1] - 2026-12-13
 
@@ -206,7 +224,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Exercise v1.0.0 and v1.1.14 SQLite upgrades locally. Require preferences, drafts, notification targets and queue state to survive release rollback tests.
 
-[Compare with 1.9.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.0...v1.9.1)
+[Compare with 1.9.0](https://github.com/alexalexandrow/odobot/compare/v1.9.0...v1.9.1)
 
 ## [1.9.0] - 2026-12-13
 
@@ -214,7 +232,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Use indexed subscription lookups and reuse successful per-vehicle reminder reads within a poll after authorization. Include a disposable SQLite benchmark.
 
-[Compare with 1.8.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.8.2...v1.9.0)
+[Compare with 1.8.2](https://github.com/alexalexandrow/odobot/compare/v1.8.2...v1.9.0)
 
 ## [1.8.2] - 2026-12-13
 
@@ -222,7 +240,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Collect optional integration and usage frequency choices in the public feature request form to inform future decisions.
 
-[Compare with 1.8.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.8.1...v1.8.2)
+[Compare with 1.8.1](https://github.com/alexalexandrow/odobot/compare/v1.8.1...v1.8.2)
 
 ## [1.8.1] - 2026-12-13
 
@@ -230,7 +248,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Include an optional Home Assistant health sensor example and regression tests for separate SQLite deployments and kWh intervals.
 
-[Compare with 1.8.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.8.0...v1.8.1)
+[Compare with 1.8.0](https://github.com/alexalexandrow/odobot/compare/v1.8.0...v1.8.1)
 
 ## [1.8.0] - 2026-12-13
 
@@ -238,7 +256,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Browse repair and tax entries for the selected vehicle without exposing notes or attachments. Filter mismatched vehicle IDs from history and reports.
 
-[Compare with 1.7.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.7.2...v1.8.0)
+[Compare with 1.7.2](https://github.com/alexalexandrow/odobot/compare/v1.7.2...v1.8.0)
 
 ## [1.7.2] - 2026-12-13
 
@@ -246,7 +264,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Choose local quiet hours, previous-month reports and API failure or recovery notices per subscribed vehicle.
 
-[Compare with 1.7.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.7.1...v1.7.2)
+[Compare with 1.7.1](https://github.com/alexalexandrow/odobot/compare/v1.7.1...v1.7.2)
 
 ## [1.7.1] - 2026-12-13
 
@@ -254,7 +272,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Subscribe per vehicle with /reminders on, off or snooze HOURS. Local deadlines and remaining mileage drive private alerts with persistent duplicate suppression.
 
-[Compare with 1.7.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.7.0...v1.7.1)
+[Compare with 1.7.0](https://github.com/alexalexandrow/odobot/compare/v1.7.0...v1.7.1)
 
 ## [1.7.0] - 2026-12-13
 
@@ -262,7 +280,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Read current reminders with /reminders for the active vehicle and show due status. Document why a changed reminder cannot prove service completion.
 
-[Compare with 1.6.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.10...v1.7.0)
+[Compare with 1.6.10](https://github.com/alexalexandrow/odobot/compare/v1.6.10...v1.7.0)
 
 ## [1.6.10] - 2026-12-13
 
@@ -270,7 +288,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Generate in-memory PDF summaries with monthly fuel and service bars, currency separation and pagination. Deliver them through /export pdf in private chats.
 
-[Compare with 1.6.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.9...v1.6.10)
+[Compare with 1.6.9](https://github.com/alexalexandrow/odobot/compare/v1.6.9...v1.6.10)
 
 ## [1.6.9] - 2026-12-13
 
@@ -278,7 +296,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Export fuel and maintenance rows for all dates, a year or a month. Guard spreadsheet cells, enforce vehicle permissions and deliver protected documents in private only.
 
-[Compare with 1.6.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.8...v1.6.9)
+[Compare with 1.6.8](https://github.com/alexalexandrow/odobot/compare/v1.6.8...v1.6.9)
 
 ## [1.6.8] - 2026-12-13
 
@@ -286,7 +304,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Compare two allowed vehicles for the same period without changing selection. Keep currencies, measurements and results separate.
 
-[Compare with 1.6.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.7...v1.6.8)
+[Compare with 1.6.7](https://github.com/alexalexandrow/odobot/compare/v1.6.7...v1.6.8)
 
 ## [1.6.7] - 2026-12-13
 
@@ -294,7 +312,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Render compact Telegram bar charts with independent scales for each category and currency. Default to the current personal calendar year.
 
-[Compare with 1.6.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.6...v1.6.7)
+[Compare with 1.6.6](https://github.com/alexalexandrow/odobot/compare/v1.6.6...v1.6.7)
 
 ## [1.6.6] - 2026-12-13
 
@@ -302,7 +320,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Accept /report YYYY and keep totals and interval calculations inside that calendar year.
 
-[Compare with 1.6.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.5...v1.6.6)
+[Compare with 1.6.5](https://github.com/alexalexandrow/odobot/compare/v1.6.5...v1.6.6)
 
 ## [1.6.5] - 2026-12-13
 
@@ -310,7 +328,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Filter /report by YYYY-MM. Validate calendar boundaries including leap years and use only intervals inside the selected period.
 
-[Compare with 1.6.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.4...v1.6.5)
+[Compare with 1.6.4](https://github.com/alexalexandrow/odobot/compare/v1.6.4...v1.6.5)
 
 ## [1.6.4] - 2026-12-13
 
@@ -318,7 +336,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Divide known fuel costs by their complete interval distance, excluding the opening purchase and intervals with missing costs.
 
-[Compare with 1.6.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.3...v1.6.4)
+[Compare with 1.6.3](https://github.com/alexalexandrow/odobot/compare/v1.6.3...v1.6.4)
 
 ## [1.6.3] - 2026-12-13
 
@@ -326,7 +344,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Use weighted full-tank intervals including partial purchases. Break the calculation at missed entries, incompatible units and mileage resets.
 
-[Compare with 1.6.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.2...v1.6.3)
+[Compare with 1.6.2](https://github.com/alexalexandrow/odobot/compare/v1.6.2...v1.6.3)
 
 ## [1.6.2] - 2026-12-13
 
@@ -334,7 +352,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Include maintenance records in private reports with separate category and currency totals.
 
-[Compare with 1.6.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.1...v1.6.2)
+[Compare with 1.6.1](https://github.com/alexalexandrow/odobot/compare/v1.6.1...v1.6.2)
 
 ## [1.6.1] - 2026-12-13
 
@@ -342,7 +360,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Add a private /report with exact decimal fuel spending by currency and a count of malformed or unavailable costs.
 
-[Compare with 1.6.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.0...v1.6.1)
+[Compare with 1.6.0](https://github.com/alexalexandrow/odobot/compare/v1.6.0...v1.6.1)
 
 ## [1.6.0] - 2026-12-13
 
@@ -350,7 +368,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Browse the active vehicle with /history fuel, service or odo and an optional page number. Enforce vehicle permissions before loading data.
 
-[Compare with 1.5.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.9...v1.6.0)
+[Compare with 1.5.9](https://github.com/alexalexandrow/odobot/compare/v1.5.9...v1.6.0)
 
 ## [1.5.9] - 2026-12-13
 
@@ -358,7 +376,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Export a portable settings command. Validate language, preferences and favorite access before confirmation and again before committing the restore. Keep operator policies, credentials and active selection separate.
 
-[Compare with 1.5.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.8...v1.5.9)
+[Compare with 1.5.8](https://github.com/alexalexandrow/odobot/compare/v1.5.8...v1.5.9)
 
 ## [1.5.8] - 2026-12-13
 
@@ -366,7 +384,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Apply optional VEHICLE_ACCESS restrictions to selection, history, overrides, drafts, favorites and submissions. Hold revoked queue entries without contacting LubeLogger or spending retries.
 
-[Compare with 1.5.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.7...v1.5.8)
+[Compare with 1.5.7](https://github.com/alexalexandrow/odobot/compare/v1.5.7...v1.5.8)
 
 ## [1.5.7] - 2026-12-13
 
@@ -374,7 +392,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Add optional FAMILY_GROUPS membership rules that narrow existing user and chat allowlists. Family groups default to read-only records unless explicitly enabled for writing.
 
-[Compare with 1.5.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.6...v1.5.7)
+[Compare with 1.5.6](https://github.com/alexalexandrow/odobot/compare/v1.5.6...v1.5.7)
 
 ## [1.5.6] - 2026-12-13
 
@@ -382,7 +400,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Pin fuel, service and odometer shortcuts in a personal order, display the bound vehicle ID and refuse outdated shortcuts after a vehicle switch.
 
-[Compare with 1.5.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.5...v1.5.6)
+[Compare with 1.5.5](https://github.com/alexalexandrow/odobot/compare/v1.5.5...v1.5.6)
 
 ## [1.5.5] - 2026-12-13
 
@@ -390,7 +408,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Select a time zone under Settings or send /settings tz with an IANA name. Scope calendar defaults and future-date validation to one update, including across midnight.
 
-[Compare with 1.5.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.4...v1.5.5)
+[Compare with 1.5.4](https://github.com/alexalexandrow/odobot/compare/v1.5.4...v1.5.5)
 
 ## [1.5.4] - 2026-12-13
 
@@ -398,7 +416,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Keep full review by default. Allow direct private submissions only when the user opted in and all advisory checks passed. Test isolation across two users and SQLite reopen.
 
-[Compare with 1.5.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.3...v1.5.4)
+[Compare with 1.5.3](https://github.com/alexalexandrow/odobot/compare/v1.5.3...v1.5.4)
 
 ## [1.5.3] - 2026-12-13
 
@@ -406,7 +424,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Cycle personal display labels under Settings. Load them separately for each Telegram update and preserve source values in LubeLogger.
 
-[Compare with 1.5.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.2...v1.5.3)
+[Compare with 1.5.2](https://github.com/alexalexandrow/odobot/compare/v1.5.2...v1.5.3)
 
 ## [1.5.2] - 2026-12-13
 
@@ -414,7 +432,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Pin the active vehicle, switch temporarily and return to the favorite after checking that it still exists. Clearing a favorite leaves the active selection intact.
 
-[Compare with 1.5.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.1...v1.5.2)
+[Compare with 1.5.1](https://github.com/alexalexandrow/odobot/compare/v1.5.1...v1.5.2)
 
 ## [1.5.1] - 2026-12-13
 
@@ -422,7 +440,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Open personal settings from /settings or the main menu. Review display labels, choose language and confirm a reset while preserving the active vehicle and language.
 
-[Compare with 1.5.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.0...v1.5.1)
+[Compare with 1.5.0](https://github.com/alexalexandrow/odobot/compare/v1.5.0...v1.5.1)
 
 ## [1.5.0] - 2026-12-13
 
@@ -430,7 +448,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Store independent user preferences in SQLite with strict validation and safe defaults. Keep language and active vehicle writes compatible with older clients.
 
-[Compare with 1.4.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.10...v1.5.0)
+[Compare with 1.4.10](https://github.com/alexalexandrow/odobot/compare/v1.4.10...v1.5.0)
 
 ## [1.4.10] - 2026-12-13
 
@@ -438,7 +456,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Include a vehicle and date in private receipts. Keep remote edits and undo disabled without verified ownership and test stale buttons after successful and reconciled writes.
 
-[Compare with 1.4.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.9...v1.4.10)
+[Compare with 1.4.9](https://github.com/alexalexandrow/odobot/compare/v1.4.9...v1.4.10)
 
 ## [1.4.9] - 2026-12-13
 
@@ -446,7 +464,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Persist guided steps and reviews in an additive SQLite table. Use /resume to restore the next question or a fresh preview. Consume each review token atomically before delivery.
 
-[Compare with 1.4.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.8...v1.4.9)
+[Compare with 1.4.8](https://github.com/alexalexandrow/odobot/compare/v1.4.8...v1.4.9)
 
 ## [1.4.8] - 2026-12-13
 
@@ -454,7 +472,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Parse and format --partial independently of --missed, the date and vehicle overrides. Include the option in English and Italian help.
 
-[Compare with 1.4.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.7...v1.4.8)
+[Compare with 1.4.7](https://github.com/alexalexandrow/odobot/compare/v1.4.7...v1.4.8)
 
 ## [1.4.7] - 2026-12-13
 
@@ -462,7 +480,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Calculate price per configured volume unit to three decimal places. Preserve the submitted total and quantity.
 
-[Compare with 1.4.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.6...v1.4.7)
+[Compare with 1.4.6](https://github.com/alexalexandrow/odobot/compare/v1.4.6...v1.4.7)
 
 ## [1.4.6] - 2026-12-13
 
@@ -470,7 +488,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Show the latest reading for the selected or overridden vehicle in all three guided flows. Reuse it only on an explicit equals sign response.
 
-[Compare with 1.4.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.5...v1.4.6)
+[Compare with 1.4.5](https://github.com/alexalexandrow/odobot/compare/v1.4.5...v1.4.6)
 
 ## [1.4.5] - 2026-12-13
 
@@ -478,7 +496,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Check for matching LubeLogger records and pending entries scoped to the submitting user and vehicle. Report unavailable history checks without blocking offline entry.
 
-[Compare with 1.4.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.4...v1.4.5)
+[Compare with 1.4.4](https://github.com/alexalexandrow/odobot/compare/v1.4.4...v1.4.5)
 
 ## [1.4.4] - 2026-12-13
 
@@ -486,7 +504,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Check private drafts against the latest odometer reading with a bounded wait. Allow explicit confirmation after a meter replacement or for earlier records.
 
-[Compare with 1.4.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.3...v1.4.4)
+[Compare with 1.4.3](https://github.com/alexalexandrow/odobot/compare/v1.4.3...v1.4.4)
 
 ## [1.4.3] - 2026-12-13
 
@@ -494,7 +512,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Edit numbers, dates and descriptions or toggle fuel flags. Each successful edit replaces the review token so previous confirmations cannot submit the draft.
 
-[Compare with 1.4.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.2...v1.4.3)
+[Compare with 1.4.2](https://github.com/alexalexandrow/odobot/compare/v1.4.2...v1.4.3)
 
 ## [1.4.2] - 2026-12-13
 
@@ -502,7 +520,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Review and confirm private guided and one-line submissions. Bind each confirmation to a single message and reject repeated or unrelated taps. Group one-line writes remain direct.
 
-[Compare with 1.4.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.1...v1.4.2)
+[Compare with 1.4.1](https://github.com/alexalexandrow/odobot/compare/v1.4.1...v1.4.2)
 
 ## [1.4.1] - 2026-12-13
 
@@ -510,7 +528,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Format draft fields, vehicle ID, date, display units and fuel flags in English and Italian for the upcoming confirmation screen.
 
-[Compare with 1.4.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.0...v1.4.1)
+[Compare with 1.4.0](https://github.com/alexalexandrow/odobot/compare/v1.4.0...v1.4.1)
 
 ## [1.4.0] - 2026-12-13
 
@@ -518,7 +536,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Bind validated records to an owner, private chat and vehicle with a unique review token. Round-trip all three record types without submitting them.
 
-[Compare with 1.3.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.7...v1.4.0)
+[Compare with 1.3.7](https://github.com/alexalexandrow/odobot/compare/v1.3.7...v1.4.0)
 
 ## [1.3.7] - 2026-12-13
 
@@ -526,7 +544,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Follow English and Italian keyboards through online entry and cancellation. Exercise all three record types via guided and one-line group entry, SQLite recovery, vehicle changes, retries and localized notifications.
 
-[Compare with 1.3.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.6...v1.3.7)
+[Compare with 1.3.6](https://github.com/alexalexandrow/odobot/compare/v1.3.6...v1.3.7)
 
 ## [1.3.6] - 2026-12-13
 
@@ -534,7 +552,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Limit group language and vehicle buttons to the original requester, message, chat and displayed choices. Consume successful selections once and expire pending prompts after 15 minutes.
 
-[Compare with 1.3.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.5...v1.3.6)
+[Compare with 1.3.5](https://github.com/alexalexandrow/odobot/compare/v1.3.5...v1.3.6)
 
 ## [1.3.5] - 2026-12-13
 
@@ -542,7 +560,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Browse examples and practical tips for all eleven commands in private chats. Return to the command list without submitting example data.
 
-[Compare with 1.3.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.4...v1.3.5)
+[Compare with 1.3.4](https://github.com/alexalexandrow/odobot/compare/v1.3.4...v1.3.5)
 
 ## [1.3.4] - 2026-12-12
 
@@ -550,7 +568,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Start guided fuel, service and odometer entry from My vehicle, pin the selected vehicle to the draft and reject actions from a previous selection.
 
-[Compare with 1.3.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.3...v1.3.4)
+[Compare with 1.3.3](https://github.com/alexalexandrow/odobot/compare/v1.3.3...v1.3.4)
 
 ## [1.3.3] - 2026-12-12
 
@@ -558,7 +576,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Show the selected vehicle, latest odometer reading and fill-up in a private card. Keep available history visible when one request fails and offer vehicle selection when needed.
 
-[Compare with 1.3.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.2...v1.3.3)
+[Compare with 1.3.2](https://github.com/alexalexandrow/odobot/compare/v1.3.2...v1.3.3)
 
 ## [1.3.2] - 2026-12-12
 
@@ -566,7 +584,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Keep one active guided flow, exit cleanly on navigation or cancellation and reject fuel answers from superseded prompts. Add dispatcher tests with a local Telegram transport.
 
-[Compare with 1.3.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.1...v1.3.2)
+[Compare with 1.3.1](https://github.com/alexalexandrow/odobot/compare/v1.3.1...v1.3.2)
 
 ## [1.3.1] - 2026-12-12
 
@@ -574,7 +592,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Open vehicle selection, recent fuel and odometer records, status, queue, language and help from the private /start keyboard in English and Italian.
 
-[Compare with 1.3.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.0...v1.3.1)
+[Compare with 1.3.0](https://github.com/alexalexandrow/odobot/compare/v1.3.0...v1.3.1)
 
 ## [1.3.0] - 2026-12-12
 
@@ -582,7 +600,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Register default English and Italian Telegram commands from the help catalog at startup. A Telegram registration failure leaves polling available.
 
-[Compare with 1.2.18](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.18...v1.3.0)
+[Compare with 1.2.18](https://github.com/alexalexandrow/odobot/compare/v1.2.18...v1.3.0)
 
 ## [1.2.18] - 2026-12-12
 
@@ -590,7 +608,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Recreate both catalog storage variants before promoting images. Compare a populated Custom App dataset with its clone and verify rollback using v1.2.16. Record the offline TrueNAS SCALE 25.10.8 lab results and pin the catalog draft to the tested v1.2.17 image.
 
-[Compare with 1.2.17](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.17...v1.2.18)
+[Compare with 1.2.17](https://github.com/alexalexandrow/odobot/compare/v1.2.17...v1.2.18)
 
 ## [1.2.17] - 2026-12-12
 
@@ -598,7 +616,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Guide migration on a stopped dataset clone and compare preferences, queue contents and retries on temporary SQLite copies. Support WAL recovery, reject unsupported schemas and keep record contents out of the report.
 
-[Compare with 1.2.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.16...v1.2.17)
+[Compare with 1.2.16](https://github.com/alexalexandrow/odobot/compare/v1.2.16...v1.2.17)
 
 ## [1.2.16] - 2026-12-12
 
@@ -606,7 +624,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Prepare the project icon and two illustrated conversations for catalog review. Generate examples from English message templates with fictional mileage and costs.
 
-[Compare with 1.2.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.15...v1.2.16)
+[Compare with 1.2.15](https://github.com/alexalexandrow/odobot/compare/v1.2.15...v1.2.16)
 
 ## [1.2.15] - 2026-12-12
 
@@ -614,7 +632,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Validate the package and eight Compose variants with pinned TrueNAS tools. Reject 21 invalid settings, check upstream weekly and run the offline AMD64 candidate in a read-only Actions job before publishing Docker tags.
 
-[Compare with 1.2.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.14...v1.2.15)
+[Compare with 1.2.14](https://github.com/alexalexandrow/odobot/compare/v1.2.14...v1.2.15)
 
 ## [1.2.14] - 2026-12-12
 
@@ -622,7 +640,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Render polling and network-isolated diagnostics with separate health checks. Select only active credentials, restrict extra settings and keep the permissions helper scoped to managed storage.
 
-[Compare with 1.2.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.13...v1.2.14)
+[Compare with 1.2.13](https://github.com/alexalexandrow/odobot/compare/v1.2.13...v1.2.14)
 
 ## [1.2.13] - 2026-12-12
 
@@ -630,7 +648,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Define private credentials and conditional authentication fields, Telegram access controls, numeric identity, storage and resource settings in the catalog draft. Limit extra variables to display, retention and retry options.
 
-[Compare with 1.2.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.12...v1.2.13)
+[Compare with 1.2.12](https://github.com/alexalexandrow/odobot/compare/v1.2.12...v1.2.13)
 
 ## [1.2.12] - 2026-12-12
 
@@ -638,7 +656,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Stage the catalog package with a pinned TrueNAS library, generated listing and verified multi-platform v1.2.11 image. Custom App remains the supported installation path.
 
-[Compare with 1.2.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.11...v1.2.12)
+[Compare with 1.2.11](https://github.com/alexalexandrow/odobot/compare/v1.2.11...v1.2.12)
 
 ## [1.2.11] - 2026-12-12
 
@@ -646,7 +664,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Exercise previous-version upgrade, rollback and restore alongside the v1.1.14 baseline. Rehearse interrupted alias promotion and draft uploads offline and verify digest reuse without rebuilding.
 
-[Compare with 1.2.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.10...v1.2.11)
+[Compare with 1.2.10](https://github.com/alexalexandrow/odobot/compare/v1.2.10...v1.2.11)
 
 ## [1.2.10] - 2026-12-12
 
@@ -654,7 +672,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Serialize publication across release tags. Promote each Docker alias independently by numeric version, verify its index and preserve newer GitHub Latest releases. Resume only drafts owned by the release bot.
 
-[Compare with 1.2.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.9...v1.2.10)
+[Compare with 1.2.9](https://github.com/alexalexandrow/odobot/compare/v1.2.9...v1.2.10)
 
 ## [1.2.9] - 2026-12-12
 
@@ -662,7 +680,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Resolve both Linux platforms and verify configuration digests and commit labels before reuse. Rebuild only on confirmed manifest absence, rescan original images on retry and verify the published platform digests.
 
-[Compare with 1.2.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.8...v1.2.9)
+[Compare with 1.2.8](https://github.com/alexalexandrow/odobot/compare/v1.2.8...v1.2.9)
 
 ## [1.2.8] - 2026-12-12
 
@@ -670,7 +688,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Require canonical vMAJOR.MINOR.PATCH tags for publication. Preserve access to changelog entries for the three historical four-part releases.
 
-[Compare with 1.2.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.7...v1.2.8)
+[Compare with 1.2.7](https://github.com/alexalexandrow/odobot/compare/v1.2.7...v1.2.8)
 
 ## [1.2.7] - 2026-12-12
 
@@ -678,7 +696,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Test bind mounts and fresh Docker volumes for both supported identities before publishing. Verify persistence across containers and require a specific storage error on read-only mounts.
 
-[Compare with 1.2.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.6...v1.2.7)
+[Compare with 1.2.6](https://github.com/alexalexandrow/odobot/compare/v1.2.6...v1.2.7)
 
 ## [1.2.6] - 2026-12-12
 
@@ -686,7 +704,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Check continuous offline diagnostics with python -m bot.selfcheck --health. Validate marker freshness and ownership, verify cleanup on termination and keep production polling health independent.
 
-[Compare with 1.2.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.5...v1.2.6)
+[Compare with 1.2.5](https://github.com/alexalexandrow/odobot/compare/v1.2.5...v1.2.6)
 
 ## [1.2.5] - 2026-12-12
 
@@ -694,7 +712,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Verify SQLite ownership, persistence across containers, offline diagnostics and mocked polling under 568:568 and 10001:10001 before release. Document dataset access while preserving the Custom App default.
 
-[Compare with 1.2.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.4...v1.2.5)
+[Compare with 1.2.4](https://github.com/alexalexandrow/odobot/compare/v1.2.4...v1.2.5)
 
 ## [1.2.4] - 2026-12-12
 
@@ -702,7 +720,7 @@ and patches cover fixes, documentation and maintenance.
 
 - Run python -m bot.selfcheck --once to validate settings and test a temporary SQLite database in the target directory. The release check disables networking and uses synthetic credentials.
 
-[Compare with 1.2.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.3...v1.2.4)
+[Compare with 1.2.3](https://github.com/alexalexandrow/odobot/compare/v1.2.3...v1.2.4)
 
 ## [1.2.3] - 2026-12-12
 
@@ -711,7 +729,7 @@ and patches cover fixes, documentation and maintenance.
 - Test the original v1.0.0 environment template, minimal settings, authentication and environment overrides against current defaults.
 - Document upgrade defaults and deprecation rules. Include optional Basic Auth fields in the example and check coverage of all 17 settings.
 
-[Compare with 1.2.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.2...v1.2.3)
+[Compare with 1.2.2](https://github.com/alexalexandrow/odobot/compare/v1.2.2...v1.2.3)
 
 ## [1.2.2] - 2026-12-12
 
@@ -721,7 +739,7 @@ and patches cover fixes, documentation and maintenance.
   between v1.1.14 and the AMD64 candidate. It checks user changes made during
   rollback, queue states and retry counts, and database integrity at each step.
 
-[Compare with 1.2.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.1...v1.2.2)
+[Compare with 1.2.1](https://github.com/alexalexandrow/odobot/compare/v1.2.1...v1.2.2)
 
 ## [1.2.1] - 2026-12-12
 
@@ -730,7 +748,7 @@ and patches cover fixes, documentation and maintenance.
 - Changing the active vehicle or language now updates only that preference
   and its timestamp. Other columns remain intact. No schema change is required.
 
-[Compare with 1.2.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.2.0...v1.2.1)
+[Compare with 1.2.0](https://github.com/alexalexandrow/odobot/compare/v1.2.0...v1.2.1)
 
 ## [1.2.0] - 2026-12-12
 
@@ -752,17 +770,17 @@ single transaction. Unsupported schema versions stop startup before delivery.
 - Added Docker Compose installation, update and rollback instructions,
   a troubleshooting guide and Telegram examples ready to copy.
 
-[Compare with 1.1.14](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.14...v1.2.0)
+[Compare with 1.1.14](https://github.com/alexalexandrow/odobot/compare/v1.1.14...v1.2.0)
 
 ## [1.1.14] - 2026-12-12
 
 ### Added
 
 - Enabled private vulnerability reporting on GitHub and linked it from the
-  README and issue chooser. The [security policy](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.14/SECURITY.md)
+  README and issue chooser. The [security policy](https://github.com/alexalexandrow/odobot/blob/v1.1.14/SECURITY.md)
   covers supported versions, credential exposure and deployment settings.
 
-[Compare with 1.1.13](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.13...v1.1.14)
+[Compare with 1.1.13](https://github.com/alexalexandrow/odobot/compare/v1.1.13...v1.1.14)
 
 ## [1.1.13] - 2026-12-12
 
@@ -772,37 +790,37 @@ single transaction. Unsupported schema versions stop startup before delivery.
   Compose tags and installation examples against the project version.
 - External links are checked separately every Tuesday and on manual runs.
 
-[Compare with 1.1.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.12...v1.1.13)
+[Compare with 1.1.12](https://github.com/alexalexandrow/odobot/compare/v1.1.12...v1.1.13)
 
 ## [1.1.12] - 2026-12-12
 
 ### Changed
 
 - Replaced inherited design drafts, completed task lists and tooling notes
-  with a current [architecture guide](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.12/docs/architecture.md).
+  with a current [architecture guide](https://github.com/alexalexandrow/odobot/blob/v1.1.12/docs/architecture.md).
 - Updated contributor commands to use the lockfile. Existing editor hooks,
   upstream credits and the MIT license remain in place.
 
-[Compare with 1.1.11](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.11...v1.1.12)
+[Compare with 1.1.11](https://github.com/alexalexandrow/odobot/compare/v1.1.11...v1.1.12)
 
 ## [1.1.11] - 2026-12-12
 
 ### Added
 
-- A [HexOS guide](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.11/docs/installation/hexos.md)
+- A [HexOS guide](https://github.com/alexalexandrow/odobot/blob/v1.1.11/docs/installation/hexos.md)
   for connecting to an existing LubeLogger server, migrating external group
   rules, backing up SQLite and verifying an upgrade.
 
-[Compare with 1.1.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.10...v1.1.11)
+[Compare with 1.1.10](https://github.com/alexalexandrow/odobot/compare/v1.1.10...v1.1.11)
 
 ## [1.1.10] - 2026-12-12
 
 ### Added
 
-- A [TrueNAS SCALE installation guide](https://github.com/alexalexandrow/lubelogger-telegram-bot/blob/v1.1.10/docs/installation/truenas-scale.md)
+- A [TrueNAS SCALE installation guide](https://github.com/alexalexandrow/odobot/blob/v1.1.10/docs/installation/truenas-scale.md)
   covering dataset permissions, deployment, verification, rollback and troubleshooting.
 
-[Compare with 1.1.9.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9.1...v1.1.10)
+[Compare with 1.1.9.1](https://github.com/alexalexandrow/odobot/compare/v1.1.9.1...v1.1.10)
 
 ## [1.1.9.1] - 2026-12-12
 
@@ -813,7 +831,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
   Runtime dependencies are unchanged. Revisit this exception when updating
   python-telegram-bot.
 
-[Compare with 1.1.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.9...v1.1.9.1)
+[Compare with 1.1.9](https://github.com/alexalexandrow/odobot/compare/v1.1.9...v1.1.9.1)
 
 ## [1.1.9] - 2026-12-12
 
@@ -825,7 +843,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
   Compose test recreates the container with a temporary host directory, checks
   SQLite persistence under UID/GID 10001 and exercises the polling health check.
 
-[Compare with 1.1.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.8...v1.1.9)
+[Compare with 1.1.8](https://github.com/alexalexandrow/odobot/compare/v1.1.8...v1.1.9)
 
 ## [1.1.8] - 2026-12-12
 
@@ -836,7 +854,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
 - The release job reloads each archive with Docker and verifies the architecture,
   image ID and source revision. It checks downloaded files before and after publication.
 
-[Compare with 1.1.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.7...v1.1.8)
+[Compare with 1.1.7](https://github.com/alexalexandrow/odobot/compare/v1.1.7...v1.1.8)
 
 ## [1.1.7] - 2026-12-12
 
@@ -847,7 +865,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
 - Manual runs accept a release tag. Re-running a published tag skips image
   and release publication to preserve existing artifacts.
 
-[Compare with 1.1.6.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.2...v1.1.7)
+[Compare with 1.1.6.2](https://github.com/alexalexandrow/odobot/compare/v1.1.6.2...v1.1.7)
 
 ## [1.1.6.2] - 2026-12-12
 
@@ -858,7 +876,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
 - Updated packaging from 26.2 to 26.4 for development and lockfile checks (#5).
   Runtime dependencies and deployment settings are unchanged.
 
-[Compare with 1.1.6.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6.1...v1.1.6.2)
+[Compare with 1.1.6.1](https://github.com/alexalexandrow/odobot/compare/v1.1.6.1...v1.1.6.2)
 
 ## [1.1.6.1] - 2026-12-12
 
@@ -875,7 +893,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
   development tools separately from runtime packages.
 - This maintenance release uses a fourth version component before 1.1.7.
 
-[Compare with 1.1.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.6...v1.1.6.1)
+[Compare with 1.1.6](https://github.com/alexalexandrow/odobot/compare/v1.1.6...v1.1.6.1)
 
 ## [1.1.6] - 2026-12-12
 
@@ -886,7 +904,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
   scans also cover the published AMD64 and ARM64 images. Actions summaries
   show severity counts. High and critical findings block new release tags in GHCR.
 
-[Compare with 1.1.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.5...v1.1.6)
+[Compare with 1.1.5](https://github.com/alexalexandrow/odobot/compare/v1.1.5...v1.1.6)
 
 ## [1.1.5] - 2026-12-12
 
@@ -896,7 +914,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
   and before publishing Docker images. Findings block publication and secret
   values are redacted. A manual scan is available in GitHub Actions.
 
-[Compare with 1.1.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.4...v1.1.5)
+[Compare with 1.1.4](https://github.com/alexalexandrow/odobot/compare/v1.1.4...v1.1.5)
 
 ## [1.1.4] - 2026-12-12
 
@@ -906,7 +924,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
   on Mondays at 06:00 Europe/Riga. Minor and patch updates are grouped by
   ecosystem. Major updates are reviewed separately. No automatic merging.
 
-[Compare with 1.1.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.3...v1.1.4)
+[Compare with 1.1.3](https://github.com/alexalexandrow/odobot/compare/v1.1.3...v1.1.4)
 
 ## [1.1.3] - 2026-12-11
 
@@ -915,7 +933,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
 - Enabled GitHub Issues with separate forms for bugs, feature requests and
   installation problems. Each form applies a label and asks users to remove sensitive data.
 
-[Compare with 1.1.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.2...v1.1.3)
+[Compare with 1.1.2](https://github.com/alexalexandrow/odobot/compare/v1.1.2...v1.1.3)
 
 ## [1.1.2] - 2026-12-11
 
@@ -924,7 +942,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
 - Redesigned the README with a shorter Docker setup, a NAS installation path,
   command examples and links to releases, build checks and project credits.
 
-[Compare with 1.1.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.1...v1.1.2)
+[Compare with 1.1.1](https://github.com/alexalexandrow/odobot/compare/v1.1.1...v1.1.2)
 
 ## [1.1.1] - 2026-12-11
 
@@ -932,7 +950,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
 
 - A changelog with release history, versioning rules and links to compare changes.
 
-[Compare with 1.1.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.1.0...v1.1.1)
+[Compare with 1.1.0](https://github.com/alexalexandrow/odobot/compare/v1.1.0...v1.1.1)
 
 ## [1.1.0] - 2026-12-11
 
@@ -956,7 +974,7 @@ single transaction. Unsupported schema versions stop startup before delivery.
 - The bot recognizes API rejections even on HTTP 200. Repeated API errors
   exhaust the retry budget, while network outages pause delivery.
 
-[Compare with 1.0.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.0.0...v1.1.0)
+[Compare with 1.0.0](https://github.com/alexalexandrow/odobot/compare/v1.0.0...v1.1.0)
 
 ## [1.0.0] - 2026-12-11
 
@@ -971,114 +989,115 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.22...main
-[1.10.22]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.22
-[1.10.21]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.21
-[1.10.20]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.20
-[1.10.19]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.19
-[1.10.18]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.18
-[1.10.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.17
-[1.10.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.16
-[1.10.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.15
-[1.10.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.14
-[1.10.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.13
-[1.10.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.12
-[1.10.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.11
-[1.10.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.10
-[1.10.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.9
-[1.10.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.8
-[1.10.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.7
-[1.10.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.6
-[1.10.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.5
-[1.10.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.4
-[1.10.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.3
-[1.10.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.2
-[1.10.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.1
-[1.10.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.0
-[1.9.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2
-[1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.1
-[1.9.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.0
-[1.8.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.2
-[1.8.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.1
-[1.8.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.0
-[1.7.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.2
-[1.7.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.1
-[1.7.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.0
-[1.6.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.10
-[1.6.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.9
-[1.6.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.8
-[1.6.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.7
-[1.6.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.6
-[1.6.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.5
-[1.6.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4
-[1.6.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3
-[1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.2
-[1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.1
-[1.6.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.0
-[1.5.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9
-[1.5.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.8
-[1.5.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.7
-[1.5.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.6
-[1.5.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.5
-[1.5.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4
-[1.5.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.3
-[1.5.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.2
-[1.5.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.1
-[1.5.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.0
-[1.4.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.10
-[1.4.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.9
-[1.4.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8
-[1.4.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7
-[1.4.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.6
-[1.4.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.5
-[1.4.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.4
-[1.4.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.3
-[1.4.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.2
-[1.4.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.1
-[1.4.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.0
-[1.3.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.7
-[1.3.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.6
-[1.3.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.5
-[1.3.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4
-[1.3.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.3
-[1.3.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.2
-[1.3.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.1
-[1.3.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.0
-[1.2.18]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.18
-[1.2.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.17
-[1.2.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.16
-[1.2.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.15
-[1.2.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.14
-[1.2.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.13
-[1.2.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.12
-[1.2.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.11
-[1.2.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.10
-[1.2.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.9
-[1.2.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.8
-[1.2.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.7
-[1.2.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.6
-[1.2.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.5
-[1.2.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.4
-[1.2.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.3
-[1.2.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.2
-[1.2.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.1
-[1.2.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.2.0
-[1.1.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.14
-[1.1.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.13
-[1.1.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.12
-[1.1.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.11
-[1.1.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.10
-[1.1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9.1
-[1.1.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.9
-[1.1.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.8
-[1.1.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.7
-[1.1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.2
-[1.1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6.1
-[1.1.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.6
-[1.1.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.5
-[1.1.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.4
-[1.1.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.3
-[1.1.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.2
-[1.1.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.1
-[1.1.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.1.0
-[1.0.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.0.0
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.0...main
+[1.11.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0
+[1.10.22]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.22
+[1.10.21]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.21
+[1.10.20]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.20
+[1.10.19]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.19
+[1.10.18]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.18
+[1.10.17]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.17
+[1.10.16]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.16
+[1.10.15]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.15
+[1.10.14]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.14
+[1.10.13]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.13
+[1.10.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.12
+[1.10.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.11
+[1.10.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.10
+[1.10.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.9
+[1.10.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.8
+[1.10.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.7
+[1.10.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.6
+[1.10.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.5
+[1.10.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.4
+[1.10.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.3
+[1.10.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.2
+[1.10.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.1
+[1.10.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.10.0
+[1.9.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.9.2
+[1.9.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.9.1
+[1.9.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.9.0
+[1.8.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.8.2
+[1.8.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.8.1
+[1.8.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.8.0
+[1.7.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.7.2
+[1.7.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.7.1
+[1.7.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.7.0
+[1.6.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.10
+[1.6.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.9
+[1.6.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.8
+[1.6.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.7
+[1.6.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.6
+[1.6.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.5
+[1.6.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.4
+[1.6.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.3
+[1.6.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.2
+[1.6.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.1
+[1.6.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.6.0
+[1.5.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.9
+[1.5.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.8
+[1.5.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.7
+[1.5.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.6
+[1.5.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.5
+[1.5.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.4
+[1.5.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.3
+[1.5.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.2
+[1.5.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.1
+[1.5.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.5.0
+[1.4.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.10
+[1.4.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.9
+[1.4.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.8
+[1.4.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.7
+[1.4.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.6
+[1.4.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.5
+[1.4.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.4
+[1.4.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.3
+[1.4.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.2
+[1.4.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.1
+[1.4.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.4.0
+[1.3.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.7
+[1.3.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.6
+[1.3.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.5
+[1.3.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.4
+[1.3.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.3
+[1.3.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.2
+[1.3.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.1
+[1.3.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.3.0
+[1.2.18]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.18
+[1.2.17]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.17
+[1.2.16]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.16
+[1.2.15]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.15
+[1.2.14]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.14
+[1.2.13]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.13
+[1.2.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.12
+[1.2.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.11
+[1.2.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.10
+[1.2.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.9
+[1.2.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.8
+[1.2.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.7
+[1.2.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.6
+[1.2.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.5
+[1.2.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.4
+[1.2.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.3
+[1.2.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.2
+[1.2.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.1
+[1.2.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.2.0
+[1.1.14]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.14
+[1.1.13]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.13
+[1.1.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.12
+[1.1.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.11
+[1.1.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.10
+[1.1.9.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.9.1
+[1.1.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.9
+[1.1.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.8
+[1.1.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.7
+[1.1.6.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.6.2
+[1.1.6.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.6.1
+[1.1.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.6
+[1.1.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.5
+[1.1.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.4
+[1.1.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.3
+[1.1.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.2
+[1.1.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.1
+[1.1.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.1.0
+[1.0.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.0.0

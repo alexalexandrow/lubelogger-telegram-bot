@@ -5,7 +5,7 @@ outputs=$1
 image=$2
 previous=$3
 work=$(mktemp -d)
-service=lubelogger-telegram-bot
+service=odobot
 project="migration-${work##*.}"
 compose=(docker compose --env-file /dev/null -p "${project,,}" -f "$work/app.json")
 cleanup() {

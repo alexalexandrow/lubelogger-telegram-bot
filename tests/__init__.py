@@ -1,1 +1,1 @@
-"""Test suite for LubeLogger Telegram Bot."""
+"""Test suite for OdoBot."""

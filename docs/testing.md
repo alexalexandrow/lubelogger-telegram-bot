@@ -44,7 +44,7 @@ Local Python 3.15 results with 559 passing tests covered 97.86% of lines, 93.98%
 Generated examples check exact costs by currency, charge intervals and CSV
 escaping. Boundary tests exercise leap dates, DST, document limits, long
 messages, restart prompts and command-line exits. Both downloaded reports
-from [CI](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49129916833)
+from [CI](https://github.com/alexalexandrow/odobot/actions/runs/49129916833)
 show zero missed statements and branches. The four baseline exclusions are
 unchanged. Python 3.11 counts 3,250 statements and 3.15 counts 3,226.
 
@@ -52,7 +52,7 @@ Local Python 3.15 results with 595 passing tests covered 100.00% of lines, 100.0
 
 ### Block E · v1.10.22
 
-The [final CI run](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49132844341)
+The [final CI run](https://github.com/alexalexandrow/odobot/actions/runs/49132844341)
 passed on both interpreters. All 53 bot modules were measured, including
 830 branch outcomes. Four excluded lines belong to static type imports.
 Tests and development scripts are outside this metric. The Telegram library

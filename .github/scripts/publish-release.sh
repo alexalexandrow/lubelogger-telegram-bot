@@ -10,7 +10,7 @@ state=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
   jq -sc --arg tag "$tag" '[.[][] | select(.tag_name == $tag)]')
 if [[ $state == '[]' ]]; then
   gh release create "$tag" --draft --verify-tag \
-    --title "LubeLogger Telegram Bot $tag" --notes-file "$notes"
+    --title "OdoBot $tag" --notes-file "$notes"
 else
   jq -e 'length == 1 and .[0].draft and .[0].author.login == "github-actions[bot]"' <<< "$state"
 fi

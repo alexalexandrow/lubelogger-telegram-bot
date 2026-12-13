@@ -1,1 +1,1 @@
-"""LubeLogger Telegram Bot."""
+"""OdoBot."""

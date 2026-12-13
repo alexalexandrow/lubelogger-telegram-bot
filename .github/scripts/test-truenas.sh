@@ -14,7 +14,7 @@ trap cleanup EXIT
 sed -e 's/REPLACE_WITH_USER_IDS/123456789/' \
     -e 's/REPLACE_WITH_BOT_TOKEN/test-token/' \
     -e 's/REPLACE_WITH_API_KEY/test-key/' \
-    -e "s|/mnt/POOL/apps/lubelogger-telegram-bot|$work/data|" \
+    -e "s|/mnt/POOL/apps/odobot|$work/data|" \
     docker-compose.truenas.yml > "$work/compose.yml"
 sudo install -d -o 10001 -g 10001 -m 0700 "$work/data"
 image=$("${compose[@]}" config --images)
@@ -22,7 +22,7 @@ docker pull --platform linux/amd64 "$1"
 docker tag "$1" "$image"
 docker image inspect "$image" | jq -e '.[0].Config.Healthcheck.Test == ["CMD","python","-m","bot.health"]'
 for mode in write read; do
-  "${compose[@]}" run --rm --no-deps --pull never -T telegram-bot python - "$mode" 10001 < .github/scripts/nas_probe.py
+  "${compose[@]}" run --rm --no-deps --pull never -T odobot python - "$mode" 10001 < .github/scripts/nas_probe.py
 done
 
 # Keep the old image offline and isolated from real credentials and datasets.

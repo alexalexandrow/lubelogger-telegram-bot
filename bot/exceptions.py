@@ -1,4 +1,4 @@
-"""Custom exception hierarchy for the LubeLogger Telegram Bot."""
+"""Custom exception hierarchy for the OdoBot."""
 
 from __future__ import annotations
 

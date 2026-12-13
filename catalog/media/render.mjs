@@ -48,8 +48,8 @@ try {
     div{justify-self:start;background:white;border-radius:22px 22px 22px 3px}
     footer{font-size:17px;color:#41666e;padding:0 30px 21px;text-align:center}
     </style><section><img src="data:image/png;base64,${icon}">
-    <small>LUBELOGGER · TELEGRAM</small><h1>${title}</h1><p>${caption}</p></section>
-    <article><header>LubeLogger Telegram Bot</header><main>${pairs.map(([cmd, reply]) =>
+    <small>ODOBOT · LUBELOGGER</small><h1>${title}</h1><p>${caption}</p></section>
+    <article><header>OdoBot</header><main>${pairs.map(([cmd, reply]) =>
       `<b>${cmd}</b><div>${reply}</div>`).join("")}</main><footer>Example conversation · Sample data</footer></article>`;
     const page = join(temp, "demo.html");
     writeFileSync(page, html);

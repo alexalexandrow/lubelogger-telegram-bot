@@ -5,9 +5,9 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project --no-build
 
 FROM docker.io/library/python:3.15-alpine3.25 AS runtime
-LABEL org.opencontainers.image.source="https://github.com/alexalexandrow/lubelogger-telegram-bot" \
+LABEL org.opencontainers.image.source="https://github.com/alexalexandrow/odobot" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.title="LubeLogger Telegram Bot"
+      org.opencontainers.image.title="OdoBot"
 
 RUN apk upgrade --no-cache \
     && apk add --no-cache tzdata \

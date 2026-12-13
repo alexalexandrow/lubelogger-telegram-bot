@@ -15,7 +15,7 @@ No catalog entry, external issue or pull request has been submitted.
 
 The [staged package](../catalog/README.md) includes metadata, a settings form,
 the Compose template and synthetic test values. The package and a temporary
-host path installation passed the [v1.2.15 release checks](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49015418447).
+host path installation passed the [v1.2.15 release checks](https://github.com/alexalexandrow/odobot/actions/runs/49015418447).
 The review below retains the original prototype findings for context.
 
 The [AMD64 release check](../.github/scripts/test-truenas.sh) exercises
@@ -26,7 +26,7 @@ Only the disposable volume setup runs with ownership privileges. The bot
 runs without capabilities. Polling is mocked and the diagnostic heartbeat
 cannot satisfy the production health command.
 
-The [v1.2.18 release checks](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49021049207)
+The [v1.2.18 release checks](https://github.com/alexalexandrow/odobot/actions/runs/49021049207)
 also cover recreation and rollback on populated datasets.
 In the [TrueNAS lab](platform-regression.md), middleware provisioned an
 ixVolume for a fresh installation and mounted a stopped ZFS clone during
@@ -39,7 +39,7 @@ for the CI commands.
 
 | Original proposal | Review and evidence |
 | --- | --- |
-| Add a companion under `ix-dev/community/lubelogger-telegram-bot/` | Agree. [LubeLogger](https://github.com/truenas/apps/tree/master/ix-dev/community/lubelogger) already exists. The bot needs outbound access, its own dataset and no web portal, host networking, host API or published ports. |
+| Add a companion under `ix-dev/community/odobot/` | Agree. [LubeLogger](https://github.com/truenas/apps/tree/master/ix-dev/community/lubelogger) already exists. The bot needs outbound access, its own dataset and no web portal, host networking, host API or published ports. |
 | Build a dedicated CI command that refreshes the normal poll marker | Change. Simulated polling would make the operational health signal misleading. Use a separate diagnostic check only in the CI render. |
 | Assume UID 568 will work | Confirmed for a fresh writable volume in the AMD64 test below. Existing host paths need a separate permission check. |
 | Rely on additive columns for rollback | Insufficient. An old preferences writer reset an unknown column during a local rollback test. |

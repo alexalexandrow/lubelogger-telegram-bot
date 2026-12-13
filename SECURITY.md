@@ -2,7 +2,7 @@
 
 ## Report a vulnerability privately
 
-[Open a private vulnerability report](https://github.com/alexalexandrow/lubelogger-telegram-bot/security/advisories/new)
+[Open a private vulnerability report](https://github.com/alexalexandrow/odobot/security/advisories/new)
 in this repository. Sign in to GitHub if prompted. You can also use
 **Security → Report a vulnerability**. Keep details in the private report
 until a fix or disclosure plan is agreed. Public issues, pull requests and
@@ -22,7 +22,7 @@ For help with setup, use the [installation guides](README.md#installation).
 
 ## Supported versions
 
-Security fixes target the [latest stable release](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/latest)
+Security fixes target the [latest stable release](https://github.com/alexalexandrow/odobot/releases/latest)
 of this independently maintained fork. Older tags remain available for rollback.
 There is no separate backport schedule. If you found an issue on an older
 version, include that version in the report even if you cannot test an upgrade.

@@ -43,7 +43,7 @@ async def test_property_config_persistence_roundtrip(
     """For any user ID, vehicle ID, and language code, storing them in the
     ConfigStore and reading them back SHALL produce the same values.
 
-    # Feature: lubelogger-telegram-bot, Property 4: Config persistence round-trip
+    # Feature: odobot, Property 4: Config persistence round-trip
 
     **Validates: Requirements 3.2, 3.4, 11.1, 11.2, 11.3, 11.4**
     """
@@ -73,7 +73,7 @@ async def test_property_multi_user_isolation(
     reading the config for one user SHALL return that user's values without
     being affected by the other user's stored values.
 
-    # Feature: lubelogger-telegram-bot, Property 5: Multi-user config isolation
+    # Feature: odobot, Property 5: Multi-user config isolation
 
     **Validates: Requirements 11.4**
     """

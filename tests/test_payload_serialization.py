@@ -1,6 +1,6 @@
 """Property tests for payload serialization — culture-invariant native decimal types."""
 
-# Feature: lubelogger-telegram-bot
+# Feature: odobot
 # Property 11: Payload serialization produces culture-invariant types
 
 from __future__ import annotations

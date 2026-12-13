@@ -1,6 +1,6 @@
 """Property-based test for API key non-leakage.
 
-# Feature: lubelogger-telegram-bot, Property 3: API key non-leakage
+# Feature: odobot, Property 3: API key non-leakage
 
 **Validates: Requirements 2.4, NF-3.1, NF-3.2**
 """
@@ -37,7 +37,7 @@ async def test_property_api_key_non_leakage(api_key: str) -> None:
     """For any API key string and any error condition or formatted message produced by
     the system, the output string SHALL NOT contain the raw API key value.
 
-    # Feature: lubelogger-telegram-bot, Property 3: API key non-leakage
+    # Feature: odobot, Property 3: API key non-leakage
     """
     client = LubeLoggerClient(
         base_url="http://localhost:8080",

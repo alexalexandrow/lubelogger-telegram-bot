@@ -1,7 +1,7 @@
 # TrueNAS SCALE / HexOS · Custom App · existing LubeLogger server
 # Edit the settings below in a private copy. Never share populated YAML.
 services:
-  telegram-bot:
+  odobot:
     # 1. Required settings. Keep IDs quoted. Use $$ for a literal dollar sign.
     environment:
       TELEGRAM_BOT_TOKEN: "REPLACE_WITH_BOT_TOKEN"  # From BotFather
@@ -20,13 +20,13 @@ services:
     # On upgrades, keep the same path. Back up the dataset before switching.
     volumes:
       - type: bind
-        source: /mnt/POOL/apps/lubelogger-telegram-bot
+        source: /mnt/POOL/apps/odobot
         target: /data
         bind:
           create_host_path: false
 
     # Container defaults. Health checks are inherited from the image.
-    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.10.22
+    image: ghcr.io/alexalexandrow/odobot:v1.11.0
     restart: unless-stopped
     user: "10001:10001"
     read_only: true

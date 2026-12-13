@@ -21,7 +21,7 @@ def pdf_report(
     for font in ("Vera", "VeraBd"):
         pdfmetrics.registerFont(TTFont(font, str(fonts / (font + ".ttf"))))
     page = Canvas(buffer, pagesize=A4)
-    page.setTitle(f"LubeLogger · #{vehicle}")
+    page.setTitle(f"OdoBot · #{vehicle}")
     navy = "#132E48"
     teal = "#007D75"
     muted = "#506779"
@@ -49,14 +49,14 @@ def pdf_report(
             raise OverflowError
         page.setFillColor(navy)
         page.rect(0, 727, 596, 116, stroke=0, fill=1)
-        label(40, 800, "LUBELOGGER   /   TELEGRAM", 10, "#77EAD5", True)
+        label(40, 800, "ODOBOT   /   LUBELOGGER", 10, "#77EAD5", True)
         title = get_text(
             "report_title", lang, vehicle=vehicle, period=period or get_text("report_all", lang)
         )
         label(40, 754, title, 21, "#ffffff", True)
         page.setStrokeColor("#D7E4ED")
         page.line(40, 53, 555, 53)
-        label(40, 33, "LubeLogger Telegram Bot", 9, muted)
+        label(40, 33, "OdoBot", 9, muted)
         label(555, 33, str(page.getPageNumber()), 9, muted, right=True)
         return 692
 

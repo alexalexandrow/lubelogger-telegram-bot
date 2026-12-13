@@ -2,7 +2,7 @@
 
 ## Security and performance
 
-On 2026-12-13 the [v1.9.0 workflow](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49108457719)
+On 2026-12-13 the [v1.9.0 workflow](https://github.com/alexalexandrow/odobot/actions/runs/49108457719)
 passed Python 3.11 and 3.15 tests, Gitleaks and Trivy gates. Trivy blocks
 high and critical findings. A separate local pip-audit check of the locked
 runtime packages reported no known vulnerabilities. These checks cover
@@ -40,7 +40,7 @@ old Python code into separate temporary directories and uses the current
 interpreter and dependencies. Both round trips passed locally. In v1.0.0
 the fixture marks the last retry failed explicitly, matching the old writer.
 
-The [v1.9.1 container run](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49109354192)
+The [v1.9.1 container run](https://github.com/alexalexandrow/odobot/actions/runs/49109354192)
 also passed with the pinned v1.1.14 AMD64 image and previous v1.9.0 image.
 Each wrote its original database, upgraded, wrote again after rollback and
 returned to the candidate. Assertions include SQLite integrity, schema
@@ -54,8 +54,8 @@ Do not start two pollers with the same token. See the
 
 ## Catalog evidence for v1.9.2
 
-The [release](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2)
-and [release run](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49110321861)
+The [release](https://github.com/alexalexandrow/odobot/releases/tag/v1.9.2)
+and [release run](https://github.com/alexalexandrow/odobot/actions/runs/49110321861)
 identify the tested commit, checksums and offline downloads. Both published
 platform manifests matched the architecture and revision checks. The AMD64
 digest in the catalog job matched the published AMD64 manifest.

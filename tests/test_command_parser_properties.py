@@ -26,7 +26,7 @@ def test_property_command_parsing_roundtrip_fuel(
 
     For any valid FuelInput, formatting then parsing produces equivalent record.
 
-    # Feature: lubelogger-telegram-bot, Property 6: Command parsing round-trip
+    # Feature: odobot, Property 6: Command parsing round-trip
 
     **Validates: Requirements 9.1, 9.6**
     """
@@ -65,7 +65,7 @@ def test_property_command_parsing_roundtrip_service(
 
     For any valid ServiceInput, formatting then parsing produces equivalent record.
 
-    # Feature: lubelogger-telegram-bot, Property 6: Command parsing round-trip
+    # Feature: odobot, Property 6: Command parsing round-trip
 
     **Validates: Requirements 9.1, 9.6**
     """
@@ -95,7 +95,7 @@ def test_property_command_parsing_roundtrip_odometer(
 
     For any valid OdometerInput, formatting then parsing produces equivalent record.
 
-    # Feature: lubelogger-telegram-bot, Property 6: Command parsing round-trip
+    # Feature: odobot, Property 6: Command parsing round-trip
 
     **Validates: Requirements 9.1, 9.6**
     """
@@ -117,7 +117,7 @@ def test_property_decimal_separator_normalization(
 
     Both `45.2` and `45,2` parse to same numeric value.
 
-    # Feature: lubelogger-telegram-bot, Property 7: Decimal separator normalization
+    # Feature: odobot, Property 7: Decimal separator normalization
 
     **Validates: Requirements 9.5**
     """
@@ -147,7 +147,7 @@ def test_property_fuel_argument_parsing(
     For any positive integer odometer, positive float liters, non-negative float cost,
     formatting as space-separated and parsing produces FuelInput with those values.
 
-    # Feature: lubelogger-telegram-bot, Property 8: Fuel command argument parsing
+    # Feature: odobot, Property 8: Fuel command argument parsing
 
     **Validates: Requirements 9.1, 9.5, 9.6**
     """

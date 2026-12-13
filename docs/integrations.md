@@ -57,7 +57,7 @@ data or credentials to the sensor.
 
 ## Interaction and priorities
 
-The fork had zero public non-PR [issues](https://github.com/alexalexandrow/lubelogger-telegram-bot/issues)
+The fork had zero public non-PR [issues](https://github.com/alexalexandrow/odobot/issues)
 across open and closed states on 2026-12-13. Demand is unknown for every
 candidate. The [request form](../.github/ISSUE_TEMPLATE/feature_request.yml)
 asks for the workflow, integration and frequency. Review distinct requests

@@ -8,9 +8,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-IMAGE = "ghcr.io/alexalexandrow/lubelogger-telegram-bot:"
+IMAGE = "ghcr.io/alexalexandrow/odobot:"
 EXAMPLES = re.compile(
-    rf"(?:{re.escape(IMAGE)}|lubelogger-telegram-bot/releases/tag/|lubelogger-telegram-bot-)"
+    rf"(?:{re.escape(IMAGE)}|odobot/releases/tag/|odobot-)"
     r"(v\d+(?:\.\d+){2,3})"
 )
 
@@ -31,4 +31,16 @@ def test_installation_examples() -> None:
 
 
 def test_detect_stale_example() -> None:
-    assert EXAMPLES.findall("lubelogger-telegram-bot-v1.1.9.1-linux-arm64.tar.gz") == ["v1.1.9.1"]
+    assert EXAMPLES.findall("odobot-v1.1.9.1-linux-arm64.tar.gz") == ["v1.1.9.1"]
+
+
+def test_odobot_identity() -> None:
+    from bot.i18n import get_text
+
+    for lang in ("en", "it"):
+        for key in ("welcome", "start_no_vehicle", "help_title"):
+            assert "OdoBot" in get_text(key, lang)
+    assert 'org.opencontainers.image.title="OdoBot"' in (ROOT / "Dockerfile").read_text()
+    catalog = ROOT / "catalog/ix-dev/community/odobot"
+    assert "title: OdoBot" in (catalog / "app.yaml").read_text()
+    assert IMAGE.rstrip(":") in (catalog / "ix_values.yaml").read_text()

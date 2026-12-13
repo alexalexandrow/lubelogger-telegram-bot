@@ -1,13 +1,13 @@
-app_version: v1.2.17
+app_version: v1.10.22
 capabilities: []
 categories:
 - productivity
-changelog_url: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases
+changelog_url: https://github.com/alexalexandrow/odobot/releases
 date_added: '2026-12-12'
 description: Record fuel, service and mileage in LubeLogger from Telegram.
-home: https://github.com/alexalexandrow/lubelogger-telegram-bot
+home: https://github.com/alexalexandrow/odobot
 host_mounts: []
-icon: https://media.sys.truenas.net/apps/lubelogger-telegram-bot/icons/icon.png
+icon: https://media.sys.truenas.net/apps/odobot/icons/icon.png
 keywords:
 - vehicle
 - maintenance
@@ -19,10 +19,10 @@ maintainers:
 - email: dev@truenas.com
   name: truenas
   url: https://www.truenas.com/
-name: lubelogger-telegram-bot
+name: odobot
 risks: []
 run_as_context:
-- description: Container [lubelogger-telegram-bot] can run as any non-root user and
+- description: Container [odobot] can run as any non-root user and
     group.
   gid: 568
   group_name: Host group is [apps]
@@ -30,8 +30,8 @@ run_as_context:
   user_name: Host user is [apps]
 screenshots: []
 sources:
-- https://apps.truenas.com/catalog/lubelogger-telegram-bot_community/
-- https://github.com/alexalexandrow/lubelogger-telegram-bot
-title: LubeLogger Telegram Bot
+- https://apps.truenas.com/catalog/odobot_community/
+- https://github.com/alexalexandrow/odobot
+title: OdoBot
 train: community
 version: 1.0.0

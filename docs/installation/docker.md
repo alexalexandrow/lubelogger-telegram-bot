@@ -10,7 +10,7 @@ follow the [TrueNAS SCALE](truenas-scale.md) or [HexOS](hexos.md) guide instead.
 | An existing LubeLogger server | [docker-compose.yml](../../docker-compose.yml) | Bot only |
 | A new installation | [docker-compose.full.yml](../../docker-compose.full.yml) | Bot and LubeLogger, with port 8080 published for LubeLogger |
 
-Download and extract the [release source](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/latest).
+Download and extract the [release source](https://github.com/alexalexandrow/odobot/releases/latest).
 Use a stable project directory. Compose normally derives the project name and
 volume names from that directory. A different name can give you an empty database
 after an upgrade.
@@ -33,7 +33,7 @@ password pair takes precedence over an API key.
 
 ```bash
 docker compose config --quiet
-docker compose up -d telegram-bot
+docker compose up -d odobot
 docker compose ps
 ```
 
@@ -52,7 +52,7 @@ vehicle and enter the credentials in `.env`. Compose sets the bot's internal
 server address to `http://app:8080`.
 
 ```bash
-docker compose -f docker-compose.full.yml up -d telegram-bot
+docker compose -f docker-compose.full.yml up -d odobot
 docker compose -f docker-compose.full.yml ps
 ```
 
@@ -65,6 +65,11 @@ server connection and [troubleshooting](../troubleshooting.md) for recovery.
 
 ## Update only the bot
 
+For installations before OdoBot, use your original service name
+(`telegram-bot`) in place of `odobot` in the commands below. Keep the
+existing volume key `lubelogger_bot_data`. Change the full image reference
+to the new GHCR package from the [upgrade notes](../../README.md#updating-the-bot).
+
 1. Record your current image tag, selected vehicle and queue counts. Save
    the current Compose file and `.env` privately. Review the
    [changelog](../../CHANGELOG.md) for migration instructions.
@@ -74,17 +79,17 @@ server connection and [troubleshooting](../troubleshooting.md) for recovery.
    Keep the same project name, volume mapping and database path.
 
    ```bash
-   docker compose stop telegram-bot
+   docker compose stop odobot
    ```
 
 3. Back up the entire volume mounted at `/data`, including SQLite sidecar
-   files. Change only the bot image tag in your Compose file to the desired
+   files. Change only the bot image reference in your Compose file to the desired
    release. Leave the LubeLogger service and its volumes in place.
 
    ```bash
    docker compose config --quiet
-   docker compose pull telegram-bot
-   docker compose up -d --no-deps telegram-bot
+   docker compose pull odobot
+   docker compose up -d --no-deps odobot
    ```
 
 4. Repeat the verification above. If you see an unexpected empty queue or
@@ -95,5 +100,5 @@ server connection and [troubleshooting](../troubleshooting.md) for recovery.
 
 For an offline host, [verify and load the archive](../../README.md#truenas-scale--hexos)
 matching the pinned tag and architecture. Skip the pull command and use
-`docker compose up -d --no-deps --pull never telegram-bot`. The running bot
+`docker compose up -d --no-deps --pull never odobot`. The running bot
 still needs outbound access to Telegram and LubeLogger.

@@ -1,6 +1,6 @@
 services:
-  telegram-bot:
-    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.10.22
+  odobot:
+    image: ghcr.io/alexalexandrow/odobot:v1.11.0
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     read_only: true
@@ -8,9 +8,9 @@ services:
       - /tmp:rw,noexec,nosuid,nodev,size=16m
     restart: unless-stopped
     volumes:
-      - lubelogger_bot_data:/data
+      - odobot_data:/data
     env_file:
       - .env
 
 volumes:
-  lubelogger_bot_data:
+  odobot_data:

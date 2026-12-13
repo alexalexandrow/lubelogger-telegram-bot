@@ -38,7 +38,7 @@ For a bot-only Docker installation, run these commands from its project director
 
 ```bash
 docker compose ps
-docker compose logs --tail 100 telegram-bot
+docker compose logs --tail 100 odobot
 ```
 
 For the full stack, add `-f docker-compose.full.yml` after `docker compose`.
@@ -46,7 +46,7 @@ For a NAS, inspect the app logs in TrueNAS. See the
 [storage checks](installation/truenas-scale.md#troubleshooting) and
 [HexOS upgrade guide](installation/hexos.md#upgrade-an-existing-bot).
 
-Before [opening an issue](https://github.com/alexalexandrow/lubelogger-telegram-bot/issues/new/choose),
+Before [opening an issue](https://github.com/alexalexandrow/odobot/issues/new/choose),
 remove tokens, API keys, private addresses, IDs and vehicle data. Include
 the image tag, installation method and what changed. Follow the
 [security policy](../SECURITY.md) for credential exposure or a suspected vulnerability.

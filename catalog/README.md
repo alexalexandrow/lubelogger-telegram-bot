@@ -1,6 +1,6 @@
-# TrueNAS Community application draft
+# OdoBot · TrueNAS Community application draft
 
-This directory stages the [application](ix-dev/community/lubelogger-telegram-bot/README.md)
+This directory stages the [application](ix-dev/community/odobot/README.md)
 for local validation. Install using the [Custom App guide](../docs/installation/truenas-scale.md)
 until the application is accepted. No catalog entry or media has been published.
 
@@ -16,11 +16,11 @@ See the [catalog media](media/README.md) for the icon and sample conversations.
 
 | File | Purpose |
 | --- | --- |
-| [app.yaml](ix-dev/community/lubelogger-telegram-bot/app.yaml) | Application version, library hash, identity and catalog metadata |
-| [item.yaml](ix-dev/community/lubelogger-telegram-bot/item.yaml) | Listing generated from the application metadata |
-| [ix_values.yaml](ix-dev/community/lubelogger-telegram-bot/ix_values.yaml) | Pinned bot v1.2.17 and permissions helper images |
-| [questions.yaml](ix-dev/community/lubelogger-telegram-bot/questions.yaml) | Settings form, private fields, authentication choices and storage |
-| [Compose template](ix-dev/community/lubelogger-telegram-bot/templates/docker-compose.yaml) | TrueNAS rendering rules for production and offline tests |
+| [app.yaml](ix-dev/community/odobot/app.yaml) | Application version, library hash, identity and catalog metadata |
+| [item.yaml](ix-dev/community/odobot/item.yaml) | Listing generated from the application metadata |
+| [ix_values.yaml](ix-dev/community/odobot/ix_values.yaml) | Pinned bot v1.10.22 and permissions helper images |
+| [questions.yaml](ix-dev/community/odobot/questions.yaml) | Settings form, private fields, authentication choices and storage |
+| [Compose template](ix-dev/community/odobot/templates/docker-compose.yaml) | TrueNAS rendering rules for production and offline tests |
 
 The draft keeps a known published image as a reproducible baseline. The
 release job substitutes the scanned candidate digest in a disposable copy

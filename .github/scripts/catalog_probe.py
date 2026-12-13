@@ -9,7 +9,7 @@ import generate_metadata as metadata
 from apps_validation.validate_app_version import validate_catalog_item_version
 from catalog_templating.render import render_templates
 
-NAME = "lubelogger-telegram-bot"
+NAME = "odobot"
 ROOT = Path("ix-dev/community") / NAME
 VALUES = metadata.read_yaml(ROOT / "ix_values.yaml")
 SAMPLES = ROOT / "templates/test_values"

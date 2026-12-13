@@ -22,7 +22,7 @@ App rollback result. See the [platform regression record](platform-regression.md
 
    ```bash
    tag=v1.2.11
-   repo=alexalexandrow/lubelogger-telegram-bot
+   repo=alexalexandrow/odobot
    sha=$(git rev-parse "$tag^{commit}")
    python3 -m scripts.registry "$repo" "$tag" "$sha"
    gh release view "$tag" -R "$repo" --json isDraft,author,assets
