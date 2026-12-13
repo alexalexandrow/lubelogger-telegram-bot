@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.11.3] - 2026-12-13
+
+### Changed
+
+- Add localized /source and /license links and a checksummed source archive built from the release commit.
+
+[Compare with 1.11.2](https://github.com/alexalexandrow/odobot/compare/v1.11.2...v1.11.3)
+
 ## [1.11.2] - 2026-12-13
 
 ### Changed
@@ -1005,7 +1013,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.2...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.3...main
+[1.11.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.3
 [1.11.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.2
 [1.11.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.1
 [1.11.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0

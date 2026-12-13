@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import tomllib
 from html import escape
+from pathlib import Path
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatType
@@ -84,3 +86,22 @@ async def help_example(update: Update, context: ContextTypes.DEFAULT_TYPE, name:
     ]
     lines.extend(f"<code>{escape(example, quote=False)}</code>" for example in examples)
     await show(update, "\n\n".join(lines), lang, html=True, back="help")
+
+
+async def distribution_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Offer the exact release sources and terms without contacting LubeLogger."""
+    lang = await context.bot_data["config_store"].get_language(update.effective_user.id)
+    project = tomllib.loads(
+        (Path(__file__).resolve().parents[2] / "pyproject.toml").read_text(encoding="utf-8")
+    )["project"]
+    tag = "v" + project["version"]
+    repo = project["urls"]["Repository"].rstrip("/")
+    text = get_text(
+        "distribution",
+        lang,
+        tag=tag,
+        license=project["license"],
+        terms=f"{repo}/blob/{tag}/LICENSE",
+        source=f"{repo}/releases/download/{tag}/odobot-{tag}-source.tar.gz",
+    )
+    await show(update, text, lang)

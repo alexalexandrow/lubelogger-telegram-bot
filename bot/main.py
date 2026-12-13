@@ -21,7 +21,7 @@ from bot.command_catalog import register_commands
 from bot.config import BotConfig, load_config
 from bot.exceptions import ConfigurationError
 from bot.handlers.export import export_command
-from bot.handlers.help import help_command
+from bot.handlers.help import distribution_command, help_command
 from bot.handlers.history import history_command
 from bot.handlers.menu import menu_callback
 from bot.handlers.personal import PersonalApplication, load_personal
@@ -163,6 +163,7 @@ def register_handlers(app: Application, config: BotConfig) -> None:
         CommandHandler("reminders", reminders_command, filters=auth & filters.ChatType.PRIVATE)
     )
     app.add_handler(CommandHandler("help", help_command, filters=auth))
+    app.add_handler(CommandHandler(["license", "source"], distribution_command, filters=auth))
 
     vehicle_cmd, vehicle_cb = get_vehicle_handlers(auth_filter=auth)
     app.add_handler(vehicle_cmd)

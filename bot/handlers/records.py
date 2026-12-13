@@ -99,6 +99,8 @@ def records(auth: filters.BaseFilter) -> ConversationHandler:
                     "lang",
                     "vehicle",
                     "help",
+                    "license",
+                    "source",
                     "last",
                     "queue",
                     "status",

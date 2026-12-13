@@ -1040,3 +1040,21 @@ async def test_poll_scoping(app: Application, tmp_path: Path) -> None:
     await notify(ctx)
     assert client.reminders.await_count == 2
     assert ctx.bot.send_message.await_count == 2
+
+
+@pytest.mark.parametrize(("lang", "label"), [("en", "Source code"), ("it", "Codice sorgente")])
+async def test_release_links(app: Application, lang: str, label: str) -> None:
+    import tomllib
+
+    project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+    tag = "v" + project["version"]
+    repo = project["urls"]["Repository"]
+    app.bot_data["config_store"].get_language.return_value = lang
+    for cmd in ("/start", "/help"):
+        text = (await send(app, cmd))["text"]
+        assert "/source" in text and "/license" in text
+    for cmd in ("/source", "/license"):
+        text = (await send(app, cmd))["text"]
+        assert label in text and project["license"] in text
+        assert f"{repo}/blob/{tag}/LICENSE" in text
+        assert f"{repo}/releases/download/{tag}/odobot-{tag}-source.tar.gz" in text

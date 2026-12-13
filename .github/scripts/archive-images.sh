@@ -4,6 +4,7 @@ set -euo pipefail
 out="$RUNNER_TEMP/assets"
 mkdir -p "$out"
 cp docker-compose.yml docker-compose.truenas.yml "$out/"
+git archive --format=tar --prefix="odobot-$GITHUB_REF_NAME/" "$GITHUB_SHA" | gzip -n > "$out/odobot-$GITHUB_REF_NAME-source.tar.gz"
 image="ghcr.io/$GITHUB_REPOSITORY"
 tag="$image:$GITHUB_REF_NAME"
 

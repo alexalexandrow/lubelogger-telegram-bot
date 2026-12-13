@@ -20,7 +20,7 @@ RUN apk upgrade --no-cache \
 WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY bot/ ./bot/
-COPY LICENSE THIRD_PARTY_NOTICES.md uv.lock ./
+COPY LICENSE THIRD_PARTY_NOTICES.md pyproject.toml uv.lock ./
 COPY LICENSES/ ./LICENSES/
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \

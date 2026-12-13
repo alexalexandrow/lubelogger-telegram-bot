@@ -25,6 +25,8 @@ class CommandSpec:
 COMMAND_CATALOG: tuple[CommandSpec, ...] = (
     CommandSpec("start", "help_start"),
     CommandSpec("help", "help_help"),
+    CommandSpec("source", "help_source"),
+    CommandSpec("license", "help_license"),
     CommandSpec("lang", "help_lang"),
     CommandSpec("settings", "help_settings"),
     CommandSpec("cancel", "help_cancel"),
