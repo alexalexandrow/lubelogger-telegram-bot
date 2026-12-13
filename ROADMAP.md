@@ -86,7 +86,7 @@ Localization remains planned for [v2.5](#v25x--localization).
 ## v1.4.x · Record entry
 
 **Blocks A–C complete.** All eleven releases shipped. See [draft recovery](README.md#recovering-a-draft)
-and [corrections after submission](docs/record-corrections.md). Personal settings follow in v1.5.
+and [corrections after submission](docs/record-corrections.md).
 
 ### A · Review before saving
 
@@ -115,6 +115,8 @@ and [corrections after submission](docs/record-corrections.md). Personal setting
 | [1.4.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.10) · shipped | Check API support, ownership and ambiguous writes before offering undo or edits. |
 
 ## v1.5.x · Personal settings
+
+**Block A complete.** Time zones and shortcuts follow in block B.
 
 ### A · Personal settings
 

@@ -100,6 +100,20 @@ uses its client language for the command list (Italian or English fallback).
 `/lang` controls the bot's replies and buttons separately. If registration
 fails, typed commands remain available.
 
+## Personal settings
+
+Open `/settings` privately. Settings are stored per Telegram account in SQLite.
+Pin the current vehicle as a favorite, then use `/vehicle` to switch temporarily.
+Choose **Use** in settings to return to the favorite.
+
+Tap **Display units** and cycle each label to match LubeLogger. **Default**
+inherits the server label. Numbers and currencies are never converted.
+
+**Review every entry** is the default in private chats. Choose **Review on
+warnings only** for immediate submission when history checks succeed without
+warnings. This skips field editing on those entries. Group commands remain
+direct. Resetting personal settings preserves language and active vehicle.
+
 ## Commands Reference
 
 | Command | Description |
@@ -114,13 +128,14 @@ fails, typed commands remain available.
 | `/last odo` | Show latest odometer record |
 | `/status` | Check LubeLogger connectivity and queue status |
 | `/queue` | Show your pending records and failures requiring review |
+| `/settings` | Manage private preferences |
 | `/lang` | Change bot language (English / Italian) |
 | `/cancel` | Cancel active conversation |
 | `/resume` | Recover your private draft after a restart |
 
 ### Review before saving
 
-In private chats, both guided and one-line entries open a review with the
+By default in private chats, both guided and one-line entries open a review with the
 vehicle ID, date and amounts. Tap a pencil to change one value. A fuel flag
 toggles immediately in the preview. Enter dates as `YYYY-MM-DD`.
 
