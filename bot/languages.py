@@ -7,4 +7,5 @@ SUPPORTED_LANGUAGES = {
     "lv": "Latviešu",
     "de": "Deutsch",
     "pl": "Polski",
+    "es": "Español",
 }
