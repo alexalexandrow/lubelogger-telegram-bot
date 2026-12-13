@@ -107,7 +107,7 @@ fails, typed commands remain available.
 | `/start` | Open the main menu in private chats |
 | `/help` | Browse commands and examples in private chats |
 | `/vehicle` | Select active vehicle via inline keyboard |
-| `/fuel <odo> <quantity> <cost> [options]` | Log a fuel fill-up; optional `--date YYYY-MM-DD` and `--missed` |
+| `/fuel <odo> <quantity> <cost> [options]` | Log a fuel fill-up; optional `--date YYYY-MM-DD`, `--missed` and `--partial` |
 | `/service <odo> "<desc>" <cost>` | Log a maintenance record |
 | `/odo <odo>` | Log an odometer reading |
 | `/last fuel` | Show latest fuel record |
@@ -126,6 +126,15 @@ toggles immediately in the preview. Enter dates as `YYYY-MM-DD`.
 Use **Confirm and save** on the newest preview to send or queue the record.
 **Cancel**, a new command or leaving the review discards it. Old confirmation
 buttons cannot submit a second copy. Group one-line entries are sent directly.
+
+When guided entry offers a previous reading, reply `=` to reuse it. Otherwise
+type the new mileage. Private previews warn about a lower reading or a match
+in LubeLogger or your pending queue. Check historical dates and replacement
+meters before confirming. If a check times out, you can still queue the entry.
+
+Fuel previews show the price per volume unit to three decimal places. Enter
+the **total** paid. For a partial fill-up use `/fuel 45000 20 35 --partial`.
+Add `--missed` separately if you skipped recording the previous purchase.
 
 ### Usage examples
 

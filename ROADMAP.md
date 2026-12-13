@@ -86,7 +86,7 @@ Localization remains planned for [v2.5](#v25x--localization).
 
 ## v1.4.x · Record entry
 
-**Block A complete.** Entry assistance follows in block B.
+**Blocks A and B complete.** Recovery and submitted record checks follow in block C.
 
 ### A · Review before saving
 
