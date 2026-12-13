@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.12.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.8).**
+**Released through [v1.12.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.9).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization expands in
@@ -388,7 +388,7 @@ leaves another user's settings intact. Keep command names stable.
 | Target | Acceptance check |
 | --- | --- |
 | [1.12.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.8) · shipped | Initialize new users from Telegram language codes, including regional variants. Fall back to English. Preserve manual choices and existing profiles across restarts. |
-| 1.12.9 | Localize displayed dates in messages and reports. Keep ISO dates in commands, storage, CSV and API requests. |
+| [1.12.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.9) · shipped | Localize displayed dates in messages and reports. Keep ISO dates in commands, storage, CSV and API requests. |
 | 1.12.10 | Format displayed numbers and currency amounts by locale. Preserve configured units, currency, precision and machine-readable values. |
 | 1.12.11 | Run the eight-language regression suite, including backup round trips and offline delivery. Publish the language matrix and contributor instructions. |
 

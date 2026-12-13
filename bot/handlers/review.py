@@ -13,6 +13,7 @@ from bot.handlers.personal import labels, personal
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
 from bot.models.validators import GasRecordModel
+from bot.regional import display_date
 from bot.services.assistance import duplicate_warning, last_mileage
 from bot.services.queue_service import submit_record
 from bot.units import DisplayUnits, get_display_units
@@ -27,6 +28,8 @@ def preview(draft: Draft, lang: str, units: DisplayUnits) -> str:
     for field, value in record.model_dump().items():
         if isinstance(value, bool):
             value = get_text("fuel_yes_button" if value else "fuel_no_button", lang)
+        elif field == "date":
+            value = display_date(value, lang)
         elif field == "odometer":
             value = f"{value} {units.distance}"
         elif field == "liters":

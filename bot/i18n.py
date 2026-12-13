@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from bot.languages import SUPPORTED_LANGUAGES
+from bot.regional import display_date
 from bot.units import get_display_units
 
 _LOCALES_DIR = Path(__file__).parent / "locales"
@@ -28,6 +29,9 @@ def get_text(key: str, lang: str = "en", **kwargs: str | int | float) -> str:
     """Get localized message with fallback to English. Supports {placeholder} formatting."""
     messages = _load(lang)
     template = messages.get(key) or _load("en").get(key, key)
+    for field in ("date", "month", "period"):
+        if field in kwargs:
+            kwargs[field] = display_date(kwargs[field], lang)
     return template.format(**kwargs) if kwargs else template
 
 

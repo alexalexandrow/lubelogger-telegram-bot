@@ -8,13 +8,14 @@ from bot.handlers.access import active_vehicle
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
+from bot.regional import display_date
 from bot.services.analytics import Entry, history
 from bot.units import get_display_units
 
 
-def line(row: Entry) -> str:
+def line(row: Entry, lang: str = "en") -> str:
     units = row.units
-    parts = [str(row.day)]
+    parts = [display_date(row.day, lang)]
     if row.mileage is not None:
         parts.append(f"{row.mileage} {units.distance}")
     if row.kind == "fuel" and row.volume is not None:
@@ -54,7 +55,7 @@ async def history_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             selected = rows[::-1][(page - 1) * 8 : page * 8]
             title = get_text("hist_title", lang, vehicle=vehicle, page=page)
             text = get_text("hist_" + kind, lang) + " · " + title + "\n"
-            text += "\n".join(map(line, selected)) or get_text("hist_empty", lang)
+            text += "\n".join(line(row, lang) for row in selected) or get_text("hist_empty", lang)
         except (ValueError, BotError):
             text = get_text("lubelogger_error", lang)
     await show(update, text, lang)

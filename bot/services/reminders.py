@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import date
 
+from bot.regional import display_date
 from bot.services.lubelogger_client import LubeLoggerClient
 
 
@@ -23,8 +24,8 @@ class Reminder:
             by_date = self.days is not None and self.days <= 0
         return by_date or (self.remaining is not None and self.remaining <= 0)
 
-    def label(self, unit: str) -> str:
-        details = [self.description, self.deadline]
+    def label(self, unit: str, lang: str = "en") -> str:
+        details = [self.description, display_date(self.deadline, lang)]
         if self.mileage is not None:
             details.append(f"{self.mileage} {unit}")
         return " · ".join(filter(None, details))

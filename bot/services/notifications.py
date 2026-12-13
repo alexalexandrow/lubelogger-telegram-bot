@@ -179,7 +179,9 @@ async def deliver(
         if not item.due(local.date()) or seen.get(key) == target:
             continue
         changed = {**state, "seen": {**seen, key: target}}
-        text = get_text("rem_title", lang, vehicle=vehicle) + "\n● " + item.label(units.distance)
+        text = (
+            get_text("rem_title", lang, vehicle=vehicle) + "\n● " + item.label(units.distance, lang)
+        )
         if not await send(changed, text):
             return
         seen = state["seen"]

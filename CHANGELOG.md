@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.9] - 2026-12-13
+
+### Changed
+
+- Format ISO dates and months for messages, previews, reminders and PDF charts while preserving command syntax, API values, storage and CSV.
+
+[Compare with 1.12.8](https://github.com/alexalexandrow/odobot/compare/v1.12.8...v1.12.9)
+
 ## [1.12.8] - 2026-12-13
 
 ### Changed
@@ -1125,7 +1133,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.8...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.9...main
+[1.12.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.9
 [1.12.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.8
 [1.12.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.7
 [1.12.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.6

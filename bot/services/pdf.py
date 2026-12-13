@@ -9,6 +9,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 from bot.i18n import get_text
+from bot.regional import display_date
 from bot.services.analytics import Entry, monthly
 
 
@@ -90,7 +91,7 @@ def pdf_report(
                 y -= 14
                 label(40, y, get_text("hist_" + kind, lang) + "  /  " + currency, 12, teal, True)
                 y -= 28
-            label(40, y, month, 10, muted)
+            label(40, y, display_date(month, lang), 10, muted)
             page.setFillColor("#E8F0F6")
             page.rect(116, y - 1, 276, 10, fill=1, stroke=0)
             if peak:

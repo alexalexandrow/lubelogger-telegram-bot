@@ -34,7 +34,9 @@ async def reminders_command(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         await reply(get_text("lubelogger_error", lang))
         return
     unit = get_display_units(labels(context)).distance
-    lines = [("● " if item.due(record_today()) else "○ ") + item.label(unit) for item in items]
+    lines = [
+        ("● " if item.due(record_today()) else "○ ") + item.label(unit, lang) for item in items
+    ]
     title = get_text("rem_title", lang, vehicle=vehicle)
     for index in range(0, max(1, len(lines)), 6):
         await reply(

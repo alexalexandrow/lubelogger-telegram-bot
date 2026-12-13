@@ -11,6 +11,7 @@ from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
 from bot.models.validators import record_today
+from bot.regional import display_date
 from bot.services.analytics import (
     Entry,
     consumption,
@@ -52,7 +53,7 @@ def chart(rows: list[Entry], lang: str) -> list[str]:
         peak = max(values.values())
         for month, value in sorted(values.items()):
             length = max(1, round(value / peak * 12)) if value else 0
-            parts.append(f"{month}  {'█' * length or '·'}  {value:.2f}")
+            parts.append(f"{display_date(month, lang)}  {'█' * length or '·'}  {value:.2f}")
     return parts if len(parts) > 1 else [get_text("report_empty", lang)]
 
 
