@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.6] - 2026-12-13
+
+### Added
+
+- Exercise mileage retries, rejected commands and vehicle override cleanup on cancellation.
+
+[Compare with 1.10.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.5...v1.10.6)
+
 ## [1.10.5] - 2026-12-13
 
 ### Added
@@ -835,7 +843,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.5...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.6...main
+[1.10.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.6
 [1.10.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.5
 [1.10.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.4
 [1.10.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.3

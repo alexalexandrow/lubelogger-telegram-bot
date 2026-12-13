@@ -134,3 +134,22 @@ def test_service_factory() -> None:
 
     handler = get_service_conversation_handler()
     assert handler.fallbacks[0].callback is service_cancel
+
+
+async def test_mileage_retries(app: Application) -> None:
+    from bot.handlers import odometer
+
+    await rejected(app, odometer, "/odo 123")
+    for args, key in [("bad", "usage_odo"), ("0", "invalid_odometer")]:
+        assert (await send(app, "/odo " + args))["text"] == get_text(key, "en")
+    await send(app, "/odo --vehicle 8")
+    for value in ("bad", "0", "1.5", "inf"):
+        assert get_text("invalid_odometer", "en") in (await send(app, value))["text"]
+        assert app.user_data[10]["odo_vehicle_override"] == 8
+    await send(app, "/cancel")
+    assert "odo_vehicle_override" not in app.user_data[10]
+    update, ctx = dialog(app)
+    ctx.user_data["odo_vehicle_override"] = 8
+    assert await odometer.cancel(update, ctx) == ConversationHandler.END
+    assert not ctx.user_data
+    update.message.reply_text.assert_awaited_once_with(get_text("conversation_cancelled", "en"))
