@@ -5,7 +5,17 @@ from __future__ import annotations
 from typing import Literal, Self
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import ConfigDict, Field, SecretStr, ValidationInfo, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    NegativeInt,
+    PositiveInt,
+    SecretStr,
+    ValidationInfo,
+    field_validator,
+    model_validator,
+)
 from pydantic.fields import FieldInfo
 from pydantic_settings import BaseSettings
 from pydantic_settings.sources.base import PydanticBaseSettingsSource
@@ -65,6 +75,14 @@ class _CommaSplitDotEnvSource(DotEnvSettingsSource):
         return super().prepare_field_value(field_name, field, value, value_is_complex)
 
 
+class FamilyGroup(BaseModel):
+    """Instance-owned group policy. A new group defaults to read-only records."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    members: list[PositiveInt] = Field(min_length=1)
+    read_only: bool = True
+
+
 class BotConfig(BaseSettings):
     """Bot configuration loaded from environment variables."""
 
@@ -75,6 +93,7 @@ class BotConfig(BaseSettings):
     lubelogger_password: SecretStr = SecretStr("")
     allowed_user_ids: list[int] = Field(min_length=1)
     allowed_chat_ids: list[int] = Field(default_factory=list)
+    family_groups: dict[NegativeInt, FamilyGroup] = Field(default_factory=dict)
     group_mode: Literal["mention_only", "commands", "disabled"] = "mention_only"
     tz: str = "Europe/Riga"
     sent_retention_days: int = Field(default=30, ge=0, le=36500)

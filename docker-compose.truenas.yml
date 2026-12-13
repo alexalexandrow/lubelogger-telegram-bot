@@ -11,6 +11,7 @@ services:
       # Optional. An empty chat list allows authorized users in any group.
       GROUP_MODE: "mention_only"  # Use "disabled" for private chats only
       ALLOWED_CHAT_IDS: ""        # Example "-1001234567890,-1009876543210"
+      # FAMILY_GROUPS: '{"-1001":{"members":[123456789],"read_only":true}}'
       TZ: "Europe/Riga"
       SENT_RETENTION_DAYS: "30"   # 0 keeps confirmed entries indefinitely
 
@@ -24,7 +25,7 @@ services:
           create_host_path: false
 
     # Container defaults. Health checks are inherited from the image.
-    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.5.6
+    image: ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.5.7
     restart: unless-stopped
     user: "10001:10001"
     read_only: true

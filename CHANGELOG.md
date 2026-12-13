@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.5.7] - 2026-12-13
+
+### Added
+
+- Add optional FAMILY_GROUPS membership rules that narrow existing user and chat allowlists. Family groups default to read-only records unless explicitly enabled for writing.
+
+[Compare with 1.5.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.6...v1.5.7)
+
 ## [1.5.6] - 2026-12-13
 
 ### Added
@@ -603,7 +611,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.6...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.7...main
+[1.5.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.7
 [1.5.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.6
 [1.5.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.5
 [1.5.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4

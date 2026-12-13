@@ -65,6 +65,7 @@ class GroupGuard:
         self.users = frozenset(config.allowed_user_ids)
         self.chats = frozenset(config.allowed_chat_ids)
         self.mode = config.group_mode
+        self.family = config.family_groups
 
     async def __call__(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         user, chat = update.effective_user, update.effective_chat
@@ -80,6 +81,14 @@ class GroupGuard:
             raise ApplicationHandlerStop
         if self.chats and chat.id not in self.chats:
             raise ApplicationHandlerStop
+        if self.family:
+            group = self.family.get(chat.id)
+            if group is None or user.id not in group.members:
+                raise ApplicationHandlerStop
+            if group.read_only and update.message:
+                command = (update.message.text or "").partition("@")[0].split()
+                if command and command[0].lower().lstrip("/") in _WRITE_COMMANDS:
+                    raise ApplicationHandlerStop
         if query:
             pending: dict[int, GroupChoice] = context.chat_data.get("group_choices", {})
             message_id = query.message.message_id if query.message else None
