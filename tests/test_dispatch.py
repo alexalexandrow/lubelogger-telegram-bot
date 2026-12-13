@@ -673,3 +673,23 @@ async def test_personal_calendar_across_midnight(app: Application, tmp_path: Pat
     await send(app, f"/fuel 45 12 23 --date {east}", chat=11, user=11)
     assert "review" not in app.user_data[11]
     assert personal_zone.get() is None
+
+
+async def test_personal_shortcuts_bind_current_vehicle(app: Application, tmp_path: Path) -> None:
+    store = await settings_store(app, tmp_path)
+    await send(app, "/settings")
+    await send(app, "menu:pref:pin_action:fuel", button=True)
+    await send(app, "menu:pref:pin_action:odo", button=True)
+    app.bot_data["config_store"] = ConfigStore(str(tmp_path / "data.db"))
+    page = await send(app, "/start")
+    assert "add:fuel:5" in str(page["reply_markup"])
+    assert "add:odo:5" in str(page["reply_markup"])
+    await store.set_active_vehicle(10, 9)
+    await send(app, "add:fuel:5", button=True)
+    assert not app.user_data[10]
+    await send(app, "menu:pref:pin_action:fuel", button=True)
+    page = await send(app, "/start")
+    assert "add:odo:9" in str(page["reply_markup"])
+    assert "add:fuel:" not in str(page["reply_markup"])
+    await send(app, "add:odo:9", button=True)
+    assert app.user_data[10]["odo_vehicle_override"] == 9

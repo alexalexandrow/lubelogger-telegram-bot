@@ -14,7 +14,7 @@ from telegram.ext import (
 from bot.handlers.fuel import begin_fuel, fuel_command, fuel_states
 from bot.handlers.odometer import begin_odo, odo_command, odometer_states
 from bot.handlers.recovery import resume
-from bot.handlers.screens import show
+from bot.handlers.screens import home_screen, show
 from bot.handlers.service import begin_service, service_command, service_states
 from bot.i18n import get_text
 
@@ -41,7 +41,8 @@ async def end_record(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
 
 async def cancel_record(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang = await context.bot_data["config_store"].get_language(update.effective_user.id)
-    await show(update, get_text("conversation_cancelled", lang), lang, home=True)
+    vehicle = await context.bot_data["config_store"].get_active_vehicle(update.effective_user.id)
+    await home_screen(update, context, lang, get_text("conversation_cancelled", lang), vehicle)
 
 
 async def guard_prompt(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

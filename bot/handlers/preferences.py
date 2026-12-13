@@ -54,6 +54,7 @@ async def settings_command(
     )
     zone = prefs.timezone or get_text("pref_default", lang)
     rows.append([button(get_text("pref_zone", lang) + " · " + zone, "tz")])
+    rows.append([button(get_text("pref_shortcuts", lang), "shortcuts")])
     if active and active != favorite:
         rows.append([button(get_text("pref_pin", lang, vehicle=active), f"pin:{active}")])
     if favorite:
@@ -71,6 +72,29 @@ async def preference_action(
     user = update.effective_user.id
     lang = await store.get_language(user)
     prefs = await store.preferences(user)
+    if action == "shortcuts" or action.startswith("pin_action:"):
+        actions = ("fuel", "service", "odo")
+        selected = list(prefs.shortcuts)
+        kind = action.partition(":")[2]
+        if kind in actions:
+            if kind in selected:
+                selected.remove(kind)
+            else:
+                selected.append(kind)
+            await store.save_preferences(user, prefs.updated(shortcuts=tuple(selected)))
+        rows = [
+            [
+                button(
+                    ("✓ " if item in selected else "") + get_text("add_" + item, lang),
+                    "pin_action:" + item,
+                )
+            ]
+            for item in actions
+        ]
+        await show(
+            update, get_text("pref_pick", lang), lang, InlineKeyboardMarkup(rows), back="settings"
+        )
+        return
     zones = ("UTC", "Europe/Riga", "Europe/Rome", "America/New_York", "Asia/Tokyo")
     if action == "tz":
         rows = [[button(zone, "zone:" + zone)] for zone in zones]

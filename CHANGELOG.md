@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.5.6] - 2026-12-13
+
+### Added
+
+- Pin fuel, service and odometer shortcuts in a personal order, display the bound vehicle ID and refuse outdated shortcuts after a vehicle switch.
+
+[Compare with 1.5.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.5...v1.5.6)
+
 ## [1.5.5] - 2026-12-13
 
 ### Added
@@ -595,7 +603,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.5...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.6...main
+[1.5.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.6
 [1.5.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.5
 [1.5.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4
 [1.5.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.3

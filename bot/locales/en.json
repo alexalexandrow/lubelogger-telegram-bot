@@ -1,4 +1,6 @@
 {
+  "pref_shortcuts": "Favorite actions",
+  "pref_pick": "Choose actions to pin for your active vehicle.",
   "pref_zone": "Record time zone",
   "pref_zone_info": "Choose a zone or send /settings tz Europe/Riga with any IANA zone name.",
   "pref_zone_invalid": "Unknown time zone. Try /settings tz Europe/Riga.",

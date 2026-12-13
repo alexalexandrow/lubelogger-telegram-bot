@@ -6,7 +6,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatType, ParseMode
 from telegram.ext import ContextTypes
 
-from bot.handlers.personal import labels
+from bot.handlers.personal import labels, personal
 from bot.i18n import get_text, get_text_with_units
 from bot.middleware.group_guard import group_choice
 from bot.services.assistance import last_mileage
@@ -47,7 +47,7 @@ async def show(
         options["parse_mode"] = ParseMode.HTML
     if update.effective_chat.type == ChatType.PRIVATE:
         if home:
-            reply_markup = menu_keyboard(lang)
+            reply_markup = reply_markup or menu_keyboard(lang)
         else:
             rows = list(reply_markup.inline_keyboard) if reply_markup else []
             reply_markup = InlineKeyboardMarkup(
@@ -158,3 +158,22 @@ def mileage_input(update: Update, context: ContextTypes.DEFAULT_TYPE) -> str:
     if text == "=":
         return str(context.user_data.get("draft_mileage", ""))
     return text
+
+
+async def home_screen(
+    update: Update, context: ContextTypes.DEFAULT_TYPE, lang: str, text: str, vehicle: int | None
+) -> None:
+    shortcuts = personal(context).shortcuts
+    keyboard = None
+    if shortcuts and vehicle and update.effective_chat.type == ChatType.PRIVATE:
+        pinned = [
+            [
+                InlineKeyboardButton(
+                    f"{get_text('add_' + action, lang)} · #{vehicle}",
+                    callback_data=f"add:{action}:{vehicle}",
+                )
+            ]
+            for action in shortcuts
+        ]
+        keyboard = InlineKeyboardMarkup([*pinned, *menu_keyboard(lang).inline_keyboard])
+    await show(update, text, lang, keyboard, home=True)

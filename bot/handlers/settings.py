@@ -5,7 +5,7 @@ from __future__ import annotations
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, filters
 
-from bot.handlers.screens import selector, show
+from bot.handlers.screens import home_screen, selector, show
 from bot.i18n import get_text
 from bot.services.config_store import ConfigStore
 
@@ -22,10 +22,8 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     lang = await config_store.get_language(user_id)
     vehicle = await config_store.get_active_vehicle(user_id)
 
-    if vehicle is None:
-        await show(update, get_text("start_no_vehicle", lang), lang, home=True)
-    else:
-        await show(update, get_text("welcome", lang), lang, home=True)
+    text = get_text("start_no_vehicle" if vehicle is None else "welcome", lang)
+    await home_screen(update, context, lang, text, vehicle)
 
 
 async def lang_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

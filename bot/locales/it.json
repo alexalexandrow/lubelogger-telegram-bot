@@ -1,4 +1,6 @@
 {
+  "pref_shortcuts": "Azioni preferite",
+  "pref_pick": "Scegli le azioni da fissare per il veicolo attivo.",
   "pref_zone": "Fuso orario delle registrazioni",
   "pref_zone_info": "Scegli un fuso o invia /settings tz Europe/Riga con un nome IANA.",
   "pref_zone_invalid": "Fuso sconosciuto. Prova /settings tz Europe/Riga.",
