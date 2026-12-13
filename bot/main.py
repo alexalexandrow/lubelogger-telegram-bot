@@ -22,6 +22,7 @@ from bot.config import BotConfig, load_config
 from bot.exceptions import ConfigurationError
 from bot.handlers.help import help_command
 from bot.handlers.menu import menu_callback
+from bot.handlers.preferences import settings_command
 from bot.handlers.query import last_command, queue_command, status_command
 from bot.handlers.records import cancel_record, guard_prompt, records
 from bot.handlers.review import edit_text, invalidate, review_action
@@ -138,6 +139,9 @@ def register_handlers(app: Application, config: BotConfig) -> None:
     app.add_handler(records(auth), group=-1)
     app.add_handler(CommandHandler("cancel", cancel_record, filters=auth))
     app.add_handler(CallbackQueryHandler(menu_callback, pattern=r"^menu:"))
+    app.add_handler(
+        CommandHandler("settings", settings_command, filters=auth & filters.ChatType.PRIVATE)
+    )
     app.add_handler(CommandHandler("help", help_command, filters=auth))
 
     vehicle_cmd, vehicle_cb = get_vehicle_handlers(auth_filter=auth)

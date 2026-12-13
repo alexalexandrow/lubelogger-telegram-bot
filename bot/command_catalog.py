@@ -26,6 +26,7 @@ COMMAND_CATALOG: tuple[CommandSpec, ...] = (
     CommandSpec("start", "help_start"),
     CommandSpec("help", "help_help"),
     CommandSpec("lang", "help_lang"),
+    CommandSpec("settings", "help_settings"),
     CommandSpec("cancel", "help_cancel"),
     CommandSpec("resume", "help_resume"),
     CommandSpec("vehicle", "help_vehicle", section_key="help_section_records"),

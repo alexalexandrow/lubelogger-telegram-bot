@@ -1,4 +1,12 @@
 {
+  "menu_settings": "Impostazioni",
+  "help_settings": "Gestisci le impostazioni personali in privato",
+  "help_hint_settings": "Apri la chat privata per gestire le preferenze.",
+  "pref_reset": "Ripristina impostazioni personali",
+  "pref_sure": "Ripristinare le impostazioni personali? Lingua e veicolo attivo resteranno invariati.",
+  "pref_reset_done": "Impostazioni personali ripristinate.",
+  "pref_units": "Unità visualizzate",
+  "pref_lang": "Lingua delle risposte",
   "saved_correction": "Per le correzioni, apri il veicolo n. {vehicle} in LubeLogger e controlla la data {date}.",
   "help_resume": "Riprendi una registrazione privata",
   "help_hint_resume": "Ripristina l’ultimo passaggio o il riepilogo dopo un riavvio.",

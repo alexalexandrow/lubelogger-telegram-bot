@@ -1,4 +1,12 @@
 {
+  "menu_settings": "Settings",
+  "help_settings": "Manage personal settings in private",
+  "help_hint_settings": "Open your private chat to manage preferences.",
+  "pref_reset": "Reset personal settings",
+  "pref_sure": "Reset personal settings? Language and active vehicle will stay the same.",
+  "pref_reset_done": "Personal settings reset.",
+  "pref_units": "Display units",
+  "pref_lang": "Reply language",
   "saved_correction": "For corrections, open vehicle #{vehicle} in LubeLogger and check {date}.",
   "help_resume": "Resume an unfinished private record",
   "help_hint_resume": "Restore the last step or preview after a restart.",

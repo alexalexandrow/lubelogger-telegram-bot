@@ -86,7 +86,17 @@ def records(auth: filters.BaseFilter) -> ConversationHandler:
         states={**fuel, **service, **odo},
         fallbacks=[
             CommandHandler(
-                ["cancel", "start", "lang", "vehicle", "help", "last", "queue", "status"],
+                [
+                    "settings",
+                    "cancel",
+                    "start",
+                    "lang",
+                    "vehicle",
+                    "help",
+                    "last",
+                    "queue",
+                    "status",
+                ],
                 end_record,
                 filters=auth,
             ),

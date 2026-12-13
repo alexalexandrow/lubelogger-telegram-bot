@@ -13,6 +13,8 @@ from telegram.request import BaseRequest, RequestData
 
 from bot.config import BotConfig
 from bot.main import register_handlers
+from bot.models.preferences import Preferences
+from bot.services.config_store import ConfigStore
 
 BOT = {"id": 100, "is_bot": True, "first_name": "Log", "username": "log_bot"}
 USER = {"id": 10, "is_bot": False, "first_name": "Test"}
@@ -558,3 +560,27 @@ async def test_correction_after_submission_is_read_only(app: Application, uncert
     await send(app, "/cancel")
     assert client.mock_calls == before
     app.bot_data["queue_service"].enqueue.assert_not_awaited()
+
+
+async def settings_store(app: Application, tmp_path: Path) -> ConfigStore:
+    from bot.services.database import init_db
+
+    path = str(tmp_path / "data.db")
+    await init_db(path)
+    store = app.bot_data["config_store"] = ConfigStore(path)
+    await store.set_active_vehicle(10, 5)
+    return store
+
+
+async def test_settings_reset_private_only(app: Application, tmp_path: Path) -> None:
+    store = await settings_store(app, tmp_path)
+    await store.save_preferences(10, Preferences(distance="mi"))
+    page = await send(app, "/settings")
+    assert "mi /" in page["text"]
+    await send(app, "/settings@log_bot", chat=-101)
+    assert len(app.bot.request.sent) == 1
+    await send(app, "menu:pref:reset", button=True)
+    assert (await store.preferences(10)).distance == "mi"
+    await send(app, "menu:pref:reset_yes", button=True)
+    assert await store.preferences(10) == Preferences()
+    assert await store.get_active_vehicle(10) == 5

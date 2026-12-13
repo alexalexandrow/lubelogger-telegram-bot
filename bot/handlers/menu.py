@@ -5,6 +5,7 @@ from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
 from bot.handlers.help import help_command, help_example
+from bot.handlers.preferences import preference_action, settings_command
 from bot.handlers.query import last_command, queue_command, status_command, vehicle_card
 from bot.handlers.records import cancel_record
 from bot.handlers.settings import lang_command, start_command
@@ -12,6 +13,7 @@ from bot.handlers.vehicle import vehicle_command
 
 _ACTIONS = {
     "home": start_command,
+    "settings": settings_command,
     "card": vehicle_card,
     "cancel": cancel_record,
     "vehicle": vehicle_command,
@@ -31,7 +33,9 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     ):
         return
     action = query.data.partition(":")[2]
-    if action.startswith("example:"):
+    if action.startswith("pref:"):
+        await preference_action(update, context, action[5:])
+    elif action.startswith("example:"):
         await help_example(update, context, action.removeprefix("example:"))
     elif action in ("fuel", "odo"):
         context.args = [action]

@@ -18,7 +18,13 @@ def menu_keyboard(lang: str) -> InlineKeyboardMarkup:
                 InlineKeyboardButton(get_text("menu_" + item, lang), callback_data="menu:" + item)
                 for item in row
             ]
-            for row in (("vehicle", "card"), ("fuel", "odo"), ("status", "queue"), ("lang", "help"))
+            for row in (
+                ("vehicle", "card"),
+                ("fuel", "odo"),
+                ("status", "queue"),
+                ("lang", "help"),
+                ("settings",),
+            )
         ]
     )
 
