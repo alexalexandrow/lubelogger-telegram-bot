@@ -117,6 +117,16 @@ fails, typed commands remain available.
 | `/lang` | Change bot language (English / Italian) |
 | `/cancel` | Cancel active conversation |
 
+### Review before saving
+
+In private chats, both guided and one-line entries open a review with the
+vehicle ID, date and amounts. Tap a pencil to change one value. A fuel flag
+toggles immediately in the preview. Enter dates as `YYYY-MM-DD`.
+
+Use **Confirm and save** on the newest preview to send or queue the record.
+**Cancel**, a new command or leaving the review discards it. Old confirmation
+buttons cannot submit a second copy. Group one-line entries are sent directly.
+
 ### Usage examples
 
 Send one command per message. The first four examples are alternative ways
