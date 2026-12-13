@@ -353,6 +353,8 @@ Russian and Latvian come first for the existing installation in Latvia.
 
 ### A · Language infrastructure
 
+**Block A complete.** CI validates each registered catalog before publication.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.12.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.0) · shipped | Use one language registry for the selector, private and group callbacks, Telegram command descriptions and settings backups. Keep existing English and Italian choices valid. |
