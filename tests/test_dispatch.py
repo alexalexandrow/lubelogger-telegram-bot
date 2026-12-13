@@ -619,3 +619,29 @@ async def test_unit_labels_isolated_between_users(app: Application, tmp_path: Pa
     assert all(value in second["text"] for value in ("30 km", "5.0 L", "€2.000/L"))
     await confirm(app)
     assert app.bot_data["lubelogger_client"].add_gas_record.await_args.args[1].fuel_consumed == 5
+
+
+async def test_personal_confirmation_and_forced_warning(app: Application, tmp_path: Path) -> None:
+    store = await settings_store(app, tmp_path)
+    await store.set_active_vehicle(11, 7)
+    await send(app, "/settings")
+    await send(app, "menu:pref:confirm", button=True)
+    await send(app, "menu:pref:warnings", button=True)
+    app.bot_data["config_store"] = ConfigStore(str(tmp_path / "data.db"))
+    client = app.bot_data["lubelogger_client"]
+    client.odometer_record_exists.return_value = False
+    client.get_latest_odometer.return_value = {"odometer": 200}
+    await send(app, "/odo")
+    await send(app, "456")
+    assert await store.get_draft(10) is None
+    client.add_odometer_record.assert_awaited_once()
+    await send(app, "/odo 456", chat=11, user=11)
+    assert app.user_data[11]["review"][0].vehicle == 7
+    await send(app, "/odo 30")
+    assert app.user_data[10]["review"][0].vehicle == 5
+    client.add_odometer_record.assert_awaited_once()
+    await send(app, "/cancel")
+    client.odometer_record_exists.return_value = True
+    await send(app, "/odo 459")
+    assert "review" in app.user_data[10]
+    client.add_odometer_record.assert_awaited_once()

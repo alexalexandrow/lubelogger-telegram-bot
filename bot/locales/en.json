@@ -1,4 +1,7 @@
 {
+  "pref_confirm": "Review every entry",
+  "pref_direct": "Review on warnings only",
+  "pref_confirm_info": "Private entries without warnings will be sent immediately. Keep full review to edit before saving.",
   "pref_labels": "Labels only. Values are never converted. Tap to cycle.",
   "pref_distance": "Distance",
   "pref_volume": "Volume",

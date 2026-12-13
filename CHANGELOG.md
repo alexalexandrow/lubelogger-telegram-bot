@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-13
+
+### Added
+
+- Keep full review by default. Allow direct private submissions only when the user opted in and all advisory checks passed. Test isolation across two users and SQLite reopen.
+
+[Compare with 1.5.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.3...v1.5.4)
+
 ## [1.5.3] - 2026-12-13
 
 ### Added
@@ -579,7 +587,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.3...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.4...main
+[1.5.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4
 [1.5.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.3
 [1.5.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.2
 [1.5.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.1

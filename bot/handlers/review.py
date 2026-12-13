@@ -8,7 +8,7 @@ from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
 from bot.exceptions import LubeLoggerApiError
-from bot.handlers.personal import labels
+from bot.handlers.personal import labels, personal
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
 from bot.models.validators import GasRecordModel
@@ -61,8 +61,13 @@ def controls(draft: Draft, lang: str) -> InlineKeyboardMarkup:
 
 
 async def issue(
-    message: Message, context: ContextTypes.DEFAULT_TYPE, draft: Draft, lang: str
-) -> None:
+    message: Message,
+    context: ContextTypes.DEFAULT_TYPE,
+    draft: Draft,
+    lang: str,
+    *,
+    allow_direct: bool = False,
+) -> bool:
     text = preview(draft, lang, get_display_units(labels(context)))
     client = context.bot_data["lubelogger_client"]
     latest, warning = await asyncio.gather(
@@ -77,12 +82,16 @@ async def issue(
         text += "\n\n" + get_text_with_units(labels(context), "lower_mileage", lang, reading=latest)
     if len(text.encode("utf-16-le")) > 8192:
         await message.reply_text(get_text("review_long", lang))
-        return
+        return True
+    if allow_direct and not warning and latest is not None and latest <= draft.record().odometer:
+        await context.bot_data["config_store"].discard_draft(draft.owner)
+        return False
     await context.bot_data["config_store"].put_draft(
         draft.owner, draft.token, draft.model_dump_json()
     )
     sent = await message.reply_text(text, reply_markup=controls(draft, lang))
     context.user_data["review"] = (draft, sent.message_id)
+    return True
 
 
 async def stage(
@@ -96,8 +105,7 @@ async def stage(
     if message.chat.type != ChatType.PRIVATE:
         return False
     draft = Draft.create(user, message.chat.id, vehicle, record)
-    await issue(message, context, draft, lang)
-    return True
+    return await issue(message, context, draft, lang, allow_direct=not personal(context).confirm)
 
 
 async def invalidate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

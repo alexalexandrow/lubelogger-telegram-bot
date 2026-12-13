@@ -1,4 +1,7 @@
 {
+  "pref_confirm": "Rivedi ogni voce",
+  "pref_direct": "Rivedi solo in caso di avvisi",
+  "pref_confirm_info": "Le voci private senza avvisi saranno inviate subito. Mantieni il riepilogo per modificarle prima del salvataggio.",
   "pref_labels": "Solo etichette. I valori non vengono convertiti. Tocca per cambiare.",
   "pref_distance": "Distanza",
   "pref_volume": "Volume",

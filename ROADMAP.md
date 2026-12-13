@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.5.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.3).**
+**Released through [v1.5.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -124,7 +124,7 @@ and [corrections after submission](docs/record-corrections.md). Personal setting
 | [1.5.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.1) · shipped | Open private settings, inspect values and restore defaults. |
 | [1.5.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.2) · shipped | Save a favorite vehicle separately from the active selection and switch back on demand. |
 | [1.5.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.3) · shipped | Choose personal unit labels without converting amounts. |
-| 1.5.4 | Choose confirmation behavior and test two users across restarts. |
+| [1.5.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4) · shipped | Choose confirmation behavior and test two users across restarts. |
 
 ### B · Personal shortcuts
 
