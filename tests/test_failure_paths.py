@@ -127,3 +127,79 @@ def test_record_fingerprints() -> None:
         assert not record_matches(gas, changed)
     assert complete_record(gas, {**row, "isFillToFull": False})
     assert not record_matches(gas, {**row, "isFillToFull": False})
+
+
+async def test_notification_conflict(tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+
+    from bot.services.config_store import ConfigStore
+    from bot.services.notifications import Subscriptions, deliver
+
+    path = str(tmp_path / "data.db")
+    await init_db(path)
+    subs = Subscriptions(path)
+    now = datetime.now(UTC)
+
+    async def configure(*args: str) -> str:
+        return await subs.configure(10, 5, list(args), now)
+
+    assert await configure("on") == "notify_saved"
+    assert await configure("quiet", "07-07") == "notify_usage"
+    for cmd in [("quiet", "22-07"), ("quiet", "off"), ("outages", "on"), ("outages", "off")]:
+        assert await configure(*cmd) == "notify_saved"
+    _, _, state = (await subs.all())[0]
+    assert "quiet" not in state and "down" not in state
+    client = AsyncMock()
+    client.health_check.return_value = False
+    client.reminders.return_value = [dict(id=1, metric="date", duedate="2000-01-01")]
+    ctx = SimpleNamespace(
+        bot=AsyncMock(),
+        bot_data=dict(
+            allowed_user_ids=[10],
+            default_zone="UTC",
+            config_store=ConfigStore(path),
+            subscriptions=subs,
+            lubelogger_client=client,
+        ),
+    )
+    with patch.object(subs, "save", return_value=False):
+        assert await configure("monthly", "on") == "notify_retry"
+    await configure("off")
+    for outages in (True, False):
+        await deliver(ctx, 10, 5, {**state, "outages": outages}, now)
+    ctx.bot.send_message.assert_not_awaited()
+    assert await subs.all() == []
+
+
+async def test_notification_failure_isolated(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    from bot.services.config_store import ConfigStore
+    from bot.services.notifications import Subscriptions, notify
+
+    path = str(tmp_path / "data.db")
+    await init_db(path)
+    subs = Subscriptions(path)
+    for user in (10, 11):
+        await subs.save(user, 5, dict(until=0), None)
+    client = AsyncMock()
+    client.reminders.return_value = [
+        dict(id=1, metric="date", duedate="2000-01-01"),
+        dict(id=2, metric="unsupported"),
+    ]
+    ctx = SimpleNamespace(
+        bot=AsyncMock(),
+        bot_data=dict(
+            allowed_user_ids=[10, 11],
+            default_zone="UTC",
+            config_store=ConfigStore(path),
+            subscriptions=subs,
+            lubelogger_client=client,
+        ),
+    )
+    ctx.bot.send_message.side_effect = [RuntimeError("private"), None, None]
+    await notify(ctx)
+    await notify(ctx)
+    calls = [c.kwargs["chat_id"] for c in ctx.bot.send_message.await_args_list]
+    assert set(calls[:2]) == {10, 11} and calls[2:] == calls[:1]
+    assert "private" not in caplog.text
