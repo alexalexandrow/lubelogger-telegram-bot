@@ -1,5 +1,7 @@
 # TrueNAS Community catalog integration review
 
+See the [current release evidence](release-readiness.md) for v1.9.x and outstanding live checks.
+
 **Release plan.** Keep the [Custom App](installation/truenas-scale.md)
 available. Prepare the integration during 1.x, starting with SQLite compatibility
 in v1.2.0. Submit the ready v2.0.0 build for review and target v2.0.1 for

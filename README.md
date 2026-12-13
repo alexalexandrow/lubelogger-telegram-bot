@@ -51,7 +51,8 @@ the Custom App template.
 The [TrueNAS catalog package](catalog/README.md) is in development and
 has not been submitted to the Community catalog. See the [offline NAS test results](docs/platform-regression.md)
 and [migration rehearsal guide](docs/installation/custom-app-migration.md)
-before testing on a separate dataset.
+before testing on a separate dataset. The [pre-submission checklist](docs/release-readiness.md)
+tracks current validation results and pending live tests.
 
 ## Quick start
 

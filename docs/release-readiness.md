@@ -51,3 +51,36 @@ The Custom App clone rollback passed separately.
 Use a stopped, backed-up dataset and test on a clone before a live upgrade.
 Do not start two pollers with the same token. See the
 [migration procedure](installation/custom-app-migration.md).
+
+## Catalog evidence for v1.9.2
+
+The [release](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2)
+and [release run](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49110321861)
+identify the tested commit, checksums and offline downloads. Both published
+platform manifests matched the architecture and revision checks. The AMD64
+digest in the catalog job matched the published AMD64 manifest.
+
+| Evidence | Result on 2026-12-13 |
+| --- | --- |
+| [TrueNAS apps revision](https://github.com/truenas/apps/tree/ca83c6a5a95b0825d1431d02cde121bfaedeb645) | Upstream HEAD matched the pin. Library 2.3.23 and its hash passed. |
+| Local upstream check and pinned CI | API key, Basic, anonymous and host path each passed production and offline rendering. All 21 invalid cases failed as expected. |
+| AMD64 offline candidate | Recreated both storage configurations and passed clone rollback. No Telegram polling. |
+| Release files | Verified SHA256SUMS, both Compose files and the AMD64 and ARM64 archive metadata. |
+
+Reproduce the upstream check with `ENGINE=podman bash .github/scripts/check-catalog.sh --upstream`.
+See [catalog validation](../catalog/README.md) for prerequisites. The pinned
+package keeps its historical baseline. The [prior NAS lab](platform-regression.md)
+used v1.2.16 and v1.2.17. It does not establish a live v1.9.2 installation.
+
+## Before submitting v2.0.0
+
+- [ ] Refresh the package image, digest, listing date and [media](../catalog/media/README.md).
+- [ ] Rerun release and upstream checks. Record the new commit, workflow URLs,
+  manifest digests, validator revision and release checksums.
+- [ ] On a test NAS record SCALE version, identities and storage type. Test
+  fresh ixVolume setup, a stopped Custom App clone, persistence and rollback.
+- [ ] Use a dedicated test bot for a private exchange. Confirm authorized
+  access and rejection of an unlisted test user. Remove identifying data
+  from evidence and keep real credentials out of screenshots.
+- [ ] Check duplicate requests, then follow the [submission sequence](../ROADMAP.md#v200--ready-for-integration-and-submission).
+  Record the App Request and review links when available.
