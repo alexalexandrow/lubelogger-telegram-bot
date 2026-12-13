@@ -1,8 +1,11 @@
 {
+  "notify_down": "Veicolo {vehicle} · Verifica API LubeLogger fallita.",
+  "notify_up": "Veicolo {vehicle} · API LubeLogger di nuovo disponibile.",
+  "notify_month": "Veicolo {vehicle} · Resoconto {month}",
   "notify_off": "Notifiche veicolo {vehicle} disattivate.",
   "notify_saved": "Impostazioni notifiche veicolo {vehicle} salvate.",
   "notify_retry": "Impostazioni modificate. Riprova.",
-  "notify_usage": "Usa /reminders on, off o snooze ORE (1–720 dopo l’attivazione).",
+  "notify_usage": "Usa /reminders on, off o snooze ORE (1–720 dopo l’attivazione). Opzioni: quiet HH-HH o off, monthly on o off, outages on o off.",
   "help_reminders": "Consulta promemoria in privato",
   "help_hint_reminders": "Mostra i promemoria del veicolo attivo.",
   "rem_empty": "Nessun promemoria.",

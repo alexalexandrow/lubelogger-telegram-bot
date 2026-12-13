@@ -949,3 +949,45 @@ async def test_notifications(app: Application, tmp_path: Path) -> None:
     assert ctx.bot.send_message.await_count == 5
     await send(app, "/reminders off")
     assert await Subscriptions(path).all() == []
+
+
+async def test_quiet_monthly_outages(app: Application, tmp_path: Path) -> None:
+    from datetime import UTC, datetime, timedelta
+    from types import SimpleNamespace
+
+    from bot.services.notifications import Subscriptions, deliver
+
+    await settings_store(app, tmp_path)
+    subs = Subscriptions(str(tmp_path / "data.db"))
+    data = app.bot_data
+    data.update(default_zone="UTC", subscriptions=subs, allowed_user_ids={10})
+    ctx = SimpleNamespace(bot_data=data, bot=AsyncMock())
+    now = datetime(2026, 1, 1, 23, tzinfo=UTC)
+    client = data["lubelogger_client"]
+    client.reminders.return_value = []
+    client.history.return_value = []
+    client.health_check.return_value = False
+    for cmd in ("on", "quiet 22-07", "monthly on", "outages on"):
+        assert "saved" in (await send(app, "/reminders " + cmd))["text"]
+    assert "Use" in (await send(app, "/reminders quiet 24-07"))["text"]
+
+    async def tick(hours: int) -> None:
+        for args in await subs.all():
+            await deliver(ctx, *args, now + timedelta(hours=hours))
+
+    await tick(0)
+    await tick(7)
+    client.health_check.assert_not_awaited()
+    await tick(8)
+    await tick(9)
+    assert ctx.bot.send_message.await_count == 1
+    client.health_check.return_value = True
+    ctx.bot.send_message.side_effect = RuntimeError()
+    with pytest.raises(RuntimeError):
+        await tick(10)
+    ctx.bot.send_message.side_effect = None
+    await tick(11)
+    await tick(12)
+    assert ctx.bot.send_message.await_count == 4
+    assert "2025-12" in ctx.bot.send_message.await_args.kwargs["text"]
+    assert client.history.await_count == 2

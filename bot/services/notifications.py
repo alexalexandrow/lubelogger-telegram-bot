@@ -2,13 +2,16 @@
 
 import json
 import logging
-from datetime import UTC, datetime
+import re
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from telegram.ext import ContextTypes
 
 from bot.handlers.access import permitted
+from bot.handlers.report import KINDS, summary
 from bot.i18n import get_text
+from bot.services.analytics import history, select_period
 from bot.services.database import get_db
 from bot.services.reminders import reminders
 from bot.units import get_display_units
@@ -55,6 +58,27 @@ class Subscriptions:
         if args == ["on"]:
             data["until"] = 0
         elif (
+            current
+            and len(args) == 2
+            and args[0] in ("monthly", "outages")
+            and args[1] in ("on", "off")
+        ):
+            data[args[0]] = args[1] == "on"
+            if args == ["outages", "off"]:
+                data.pop("down", None)
+        elif current and args == ["quiet", "off"]:
+            data.pop("quiet", None)
+        elif (
+            current
+            and len(args) == 2
+            and args[0] == "quiet"
+            and re.fullmatch(r"([01][0-9]|2[0-3])-([01][0-9]|2[0-3])", args[1])
+        ):
+            start, end = map(int, args[1].split("-"))
+            if start == end:
+                return "notify_usage"
+            data["quiet"] = [start, end]
+        elif (
             len(args) == 2
             and args[0] == "snooze"
             and args[1].isascii()
@@ -88,6 +112,31 @@ async def deliver(
     units = prefs.labels(get_display_units(data))
     client = data["lubelogger_client"]
     subscriptions = data["subscriptions"]
+    if "quiet" in state:
+        start, end = state["quiet"]
+        if (local.hour - start) % 24 < (end - start) % 24:
+            return
+
+    async def send(changed: dict, text: str) -> bool:
+        nonlocal state
+        if not allowed() or not await subscriptions.save(user, vehicle, changed, state):
+            return False
+        try:
+            await context.bot.send_message(chat_id=user, text=text)
+        except Exception:
+            await subscriptions.save(user, vehicle, state, changed)
+            raise
+        state = changed
+        return True
+
+    if state.get("outages"):
+        down = not await client.health_check()
+        if down != state.get("down", False):
+            text = get_text("notify_down" if down else "notify_up", lang, vehicle=vehicle)
+            if not await send({**state, "down": down}, text):
+                return
+        if down:
+            return
     items = await reminders(client, vehicle)
     seen = state.get("seen", {})
     for item in items:
@@ -96,20 +145,19 @@ async def deliver(
         if not item.due(local.date()) or seen.get(key) == target:
             continue
         changed = {**state, "seen": {**seen, key: target}}
-        if not allowed() or not await subscriptions.save(user, vehicle, changed, state):
+        text = get_text("rem_title", lang, vehicle=vehicle) + "\n● " + item.label(units.distance)
+        if not await send(changed, text):
             return
-        try:
-            await context.bot.send_message(
-                chat_id=user,
-                text=get_text("rem_title", lang, vehicle=vehicle)
-                + "\n● "
-                + item.label(units.distance),
-            )
-        except Exception:
-            await subscriptions.save(user, vehicle, state, changed)
-            raise
-        state = changed
         seen = state["seen"]
+
+    month = (local.date().replace(day=1) - timedelta(days=1)).isoformat()[:7]
+    if state.get("monthly") and state.get("last_month") != month:
+        rows = []
+        for kind in KINDS:
+            rows.extend(await history(client, vehicle, kind, units))
+        header = get_text("notify_month", lang, vehicle=vehicle, month=month)
+        text = "\n".join([header, *summary(select_period(rows, month), lang)])
+        await send({**state, "last_month": month}, text[:4096])
 
 
 async def notify(context: ContextTypes.DEFAULT_TYPE) -> None:
