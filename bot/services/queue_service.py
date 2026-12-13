@@ -75,6 +75,24 @@ class QueueService:
             await db.commit()
             return cursor.lastrowid  # type: ignore[return-value]
 
+    async def has_pending(self, user: int, vehicle: int, payload: RecordPayload) -> bool:
+        kind = next(name for name, model in _PAYLOAD_TYPES.items() if isinstance(payload, model))
+        async with (
+            get_db(self._db_path) as db,
+            db.execute(
+                "SELECT payload FROM queue WHERE status='pending' AND user_id=? AND vehicle_id=? "
+                "AND record_type=?",
+                (user, vehicle, kind),
+            ) as rows,
+        ):
+            async for row in rows:
+                try:
+                    if type(payload).model_validate_json(row["payload"]) == payload:
+                        return True
+                except ValueError:
+                    continue
+        return False
+
     async def get_pending(self) -> list[QueueItem]:
         """Retrieve all pending queue items in FIFO order (oldest first).
 
@@ -210,7 +228,7 @@ class QueueService:
                 continue
 
             try:
-                if not await _exists(client, item.vehicle_id, payload):
+                if not await record_exists(client, item.vehicle_id, payload):
                     await _write_and_verify(client, item.vehicle_id, payload)
             except LubeLoggerUnreachableError:
                 # A server outage must not exhaust the retry budget.
@@ -240,7 +258,7 @@ _PAYLOAD_TYPES = {
 }
 
 
-async def _exists(client: LubeLoggerClient, vehicle_id: int, payload: RecordPayload) -> bool:
+async def record_exists(client: LubeLoggerClient, vehicle_id: int, payload: RecordPayload) -> bool:
     if isinstance(payload, GasRecordPayload):
         return await client.gas_record_exists(vehicle_id, payload)
     if isinstance(payload, ServiceRecordPayload):
@@ -271,7 +289,7 @@ async def _write_and_verify(
         pass
 
     try:
-        if await _exists(client, vehicle_id, payload):
+        if await record_exists(client, vehicle_id, payload):
             return
     except LubeLoggerApiError as exc:
         # A failed GET does not mean the POST was rejected.

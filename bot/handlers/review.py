@@ -1,5 +1,7 @@
 """Private record preview and review actions."""
 
+import asyncio
+
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Message, Update
 from telegram.constants import ChatType
 from telegram.ext import ContextTypes
@@ -7,7 +9,7 @@ from telegram.ext import ContextTypes
 from bot.exceptions import LubeLoggerApiError
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
-from bot.services.assistance import last_mileage
+from bot.services.assistance import duplicate_warning, last_mileage
 from bot.services.queue_service import submit_record
 from bot.units import DisplayUnits, get_display_units
 
@@ -54,7 +56,13 @@ async def issue(
     message: Message, context: ContextTypes.DEFAULT_TYPE, draft: Draft, lang: str
 ) -> None:
     text = preview(draft, lang, get_display_units(context.bot_data))
-    latest = await last_mileage(context.bot_data["lubelogger_client"], draft.vehicle)
+    client = context.bot_data["lubelogger_client"]
+    latest, warning = await asyncio.gather(
+        last_mileage(client, draft.vehicle),
+        duplicate_warning(client, context.bot_data["queue_service"], draft),
+    )
+    if warning:
+        text += "\n\n" + get_text(warning, lang)
     if latest is None:
         text += "\n\n" + get_text("history_unknown", lang)
     elif latest > draft.record().odometer:

@@ -444,3 +444,24 @@ async def test_lower_mileage_permits_historical_record(app: Application) -> None
     assert client.add_odometer_record.await_args.args[1].date == "2024-01-01"
     review = await send(app, "/odo 1500")
     assert "1200 km" not in review["text"]
+
+
+async def test_duplicate_warning_scope(app: Application, tmp_path: Path) -> None:
+    from bot.services.database import init_db
+    from bot.services.queue_service import QueueService
+
+    path = str(tmp_path / "db")
+    await init_db(path)
+    queue = app.bot_data["queue_service"] = QueueService(path)
+    client = app.bot_data["lubelogger_client"]
+    client.odometer_record_exists.return_value = True
+    assert "already exists" in (await send(app, "/odo 123"))["text"]
+    client.odometer_record_exists.return_value = False
+    payload = app.user_data[10]["review"][0].payload().model_dump_json()
+    await queue.enqueue(11, 5, "odometer", payload)
+    await queue.enqueue(10, 6, "odometer", payload)
+    assert "already" not in (await send(app, "/odo 123"))["text"]
+    await queue.enqueue(10, 5, "odometer", payload)
+    assert "already in your queue" in (await send(app, "/odo 123"))["text"]
+    await confirm(app, "cancel")
+    client.add_odometer_record.assert_not_awaited()

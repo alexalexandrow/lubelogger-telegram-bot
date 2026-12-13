@@ -1,4 +1,7 @@
 {
+  "duplicate_remote": "⚠ Una voce identica è già presente in LubeLogger.",
+  "duplicate_pending": "⚠ Una voce identica è già nella tua coda.",
+  "duplicate_unknown": "Controllo duplicati non disponibile.",
   "lower_mileage": "⚠ Valore inferiore all’ultima lettura ({reading} {distance_unit}). Verifica la data o conferma il cambio del contachilometri.",
   "history_unknown": "Controllo chilometraggio non disponibile.",
   "review_edit": "Inserisci un nuovo valore per {field}. Usa /cancel per annullare.",

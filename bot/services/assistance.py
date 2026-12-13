@@ -4,7 +4,9 @@ import asyncio
 from decimal import Decimal, InvalidOperation
 
 from bot.exceptions import BotError
+from bot.models.draft import Draft
 from bot.services.lubelogger_client import LubeLoggerClient
+from bot.services.queue_service import QueueService, record_exists
 
 
 async def last_mileage(client: LubeLoggerClient, vehicle: int) -> int | None:
@@ -21,4 +23,19 @@ async def last_mileage(client: LubeLoggerClient, vehicle: int) -> int | None:
             return int(value)
     except (TimeoutError, BotError, InvalidOperation, ValueError, OverflowError):
         return None
+    return None
+
+
+async def duplicate_warning(
+    client: LubeLoggerClient, queue: QueueService, draft: Draft
+) -> str | None:
+    payload = draft.payload()
+    if await queue.has_pending(draft.owner, draft.vehicle, payload) is True:
+        return "duplicate_pending"
+    try:
+        async with asyncio.timeout(2):
+            if await record_exists(client, draft.vehicle, payload) is True:
+                return "duplicate_remote"
+    except (TimeoutError, BotError, ValueError, OverflowError):
+        return "duplicate_unknown"
     return None

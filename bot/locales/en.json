@@ -1,4 +1,7 @@
 {
+  "duplicate_remote": "⚠ A matching record already exists in LubeLogger.",
+  "duplicate_pending": "⚠ A matching record is already in your queue.",
+  "duplicate_unknown": "Duplicate check unavailable.",
   "lower_mileage": "⚠ Below the latest reading ({reading} {distance_unit}). Check the date or confirm a meter change.",
   "history_unknown": "Mileage check unavailable.",
   "review_edit": "Enter a new value for {field}. Use /cancel to discard.",
