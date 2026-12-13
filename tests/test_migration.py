@@ -73,3 +73,54 @@ async def test_legacy_snapshot_is_unchanged(tmp_path: Path) -> None:
     original = path.read_bytes()
     await inspect_dataset(tmp_path)
     assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("table", ["notifications_v1", "entry_drafts_v1", "preferences_v1"])
+async def test_modern_tables_affect_comparison(tmp_path: Path, table: str) -> None:
+    from bot.models.preferences import Preferences
+    from bot.services.config_store import ConfigStore
+    from bot.services.notifications import Subscriptions
+
+    path = str(tmp_path / "bot.db")
+    await init_db(path)
+    store = ConfigStore(path)
+    await store.put_draft(10, "x", "private")
+    await store.save_preferences(10, Preferences(volume="kWh"))
+    await Subscriptions(path).save(10, 5, {"until": 0}, None)
+    before = await inspect_dataset(tmp_path)
+    with closing(sqlite3.connect(path)) as db:
+        db.execute(f"DELETE FROM {table}")
+        db.commit()
+    assert before["sha256"] != (await inspect_dataset(tmp_path))["sha256"]
+
+
+async def test_integrity_failure_and_same_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from unittest.mock import patch
+
+    await init_db(str(tmp_path / "bot.db"))
+    monkeypatch.setattr(sys, "argv", ["migration", str(tmp_path)])
+    assert await main() == 0
+    with patch("bot.migration.sqlite3.connect") as connect:
+        connect.return_value.execute.return_value.fetchall.return_value = [("broken",)]
+        assert await main() == 2
+    monkeypatch.setattr(sys, "argv", ["migration", str(tmp_path), str(tmp_path)])
+    assert await main() == 2
+
+
+@pytest.mark.parametrize("raw", ["private", "null", "{}"])
+async def test_broken_subscription_isolated(
+    tmp_path: Path, raw: str, caplog: pytest.LogCaptureFixture
+) -> None:
+    from bot.services.notifications import Subscriptions
+
+    path = str(tmp_path / "bot.db")
+    await init_db(path)
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("INSERT INTO notifications_v1 VALUES (10,5,?)", (raw,))
+        db.commit()
+    subs = Subscriptions(path)
+    await subs.save(11, 5, {"until": 0}, None)
+    assert await subs.all() == [(11, 5, {"until": 0})]
+    assert "Skipping" in caplog.text and "private" not in caplog.text

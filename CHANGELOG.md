@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.13] - 2026-12-13
+
+### Added
+
+- Include preferences, drafts and subscriptions in migration fingerprints. Isolate malformed subscriptions and verify SQLite integrity errors.
+
+[Compare with 1.10.12](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.12...v1.10.13)
+
 ## [1.10.12] - 2026-12-13
 
 ### Added
@@ -891,7 +899,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.12...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.13...main
+[1.10.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.13
 [1.10.12]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.12
 [1.10.11]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.11
 [1.10.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.10

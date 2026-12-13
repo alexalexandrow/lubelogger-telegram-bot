@@ -27,7 +27,17 @@ class Subscriptions:
             rows = await db.execute_fetchall(
                 "SELECT user_id, vehicle_id, options FROM notifications_v1"
             )
-            return [(u, v, json.loads(s)) for u, v, s in rows]
+        result = []
+        for user, vehicle, raw in rows:
+            try:
+                state = json.loads(raw)
+                if not isinstance(state, dict) or not isinstance(state.get("until"), (int, float)):
+                    raise ValueError
+            except (TypeError, ValueError):
+                logging.getLogger(__name__).warning("Skipping an invalid subscription")
+                continue
+            result.append((user, vehicle, state))
+        return result
 
     async def save(self, user: int, vehicle: int, data: dict | None, previous: dict | None) -> bool:
         async with get_db(self.path) as db:

@@ -40,7 +40,13 @@ async def inspect_dataset(directory: Path) -> dict:
 
         digest = hashlib.sha256()
         with closing(sqlite3.connect(target)) as db:
-            for table, key in (("user_config", "user_id"), ("queue", "id")):
+            for table, key in (
+                ("user_config", "user_id"),
+                ("queue", "id"),
+                ("preferences_v1", "user_id"),
+                ("entry_drafts_v1", "user_id"),
+                ("notifications_v1", "user_id, vehicle_id"),
+            ):
                 digest.update(table.encode())
                 for row in db.execute(f"SELECT * FROM {table} ORDER BY {key}"):
                     digest.update(json.dumps(row, ensure_ascii=True).encode())
