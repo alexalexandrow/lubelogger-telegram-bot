@@ -1,4 +1,8 @@
 {
+  "notify_off": "Vehicle {vehicle} notifications disabled.",
+  "notify_saved": "Vehicle {vehicle} notification settings saved.",
+  "notify_retry": "Settings changed. Please retry.",
+  "notify_usage": "Use /reminders on, off or snooze HOURS (1–720 after enabling).",
   "help_reminders": "Check reminders in private",
   "help_hint_reminders": "Show reminders for the active vehicle.",
   "rem_empty": "No reminders.",

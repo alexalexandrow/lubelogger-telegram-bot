@@ -905,3 +905,47 @@ async def test_reminders_private_and_scoped(app: Application) -> None:
     assert "● Oil" in text and "123 km" in text and "Other" not in text
     await send(app, "/reminders@log_bot", chat=-101)
     client.reminders.assert_awaited_once_with(5)
+
+
+async def test_notifications(app: Application, tmp_path: Path) -> None:
+    from datetime import UTC, datetime, timedelta
+    from types import SimpleNamespace
+
+    from bot.services.notifications import Subscriptions, deliver
+
+    await settings_store(app, tmp_path)
+    path = str(tmp_path / "data.db")
+    data = app.bot_data
+    data.update(
+        default_zone="Europe/Riga", subscriptions=Subscriptions(path), allowed_user_ids={10}
+    )
+    ctx = SimpleNamespace(bot_data=data, bot=AsyncMock())
+    now = datetime(2026, 1, 1, 23, tzinfo=UTC)
+    rows = [
+        dict(id=1, metric="date", duedate="2026-01-02"),
+        dict(id=2, metric="odometer", dueodometer=100, duedistance=-2),
+    ]
+    data["lubelogger_client"].reminders.return_value = rows
+    assert "saved" in (await send(app, "/reminders on"))["text"]
+
+    async def tick(at: datetime = now) -> None:
+        for args in await Subscriptions(path).all():
+            await deliver(ctx, *args, at)
+
+    await tick()
+    await tick()
+    assert ctx.bot.send_message.await_count == 2
+    rows[1]["dueodometer"] = 101
+    data["vehicle_access"] = {10: [6]}
+    await tick()
+    assert ctx.bot.send_message.await_count == 2
+    data["vehicle_access"] = {}
+    await tick()
+    assert ctx.bot.send_message.await_count == 3
+    await data["subscriptions"].configure(10, 5, ["snooze", "2"], now)
+    await tick()
+    assert ctx.bot.send_message.await_count == 3
+    await tick(now + timedelta(hours=2))
+    assert ctx.bot.send_message.await_count == 5
+    await send(app, "/reminders off")
+    assert await Subscriptions(path).all() == []

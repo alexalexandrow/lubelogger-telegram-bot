@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.7.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.0).**
+**Released through [v1.7.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.1).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -189,7 +189,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| 1.7.1 | Opt in privately per vehicle, snooze, check local dates and mileage, suppress duplicate alerts after restart. |
+| [1.7.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.1) · shipped | Opt in privately per vehicle, snooze, check local dates and mileage, suppress duplicate alerts after restart. |
 
 ### C · Notification choices
 

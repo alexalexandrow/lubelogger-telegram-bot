@@ -1,5 +1,7 @@
 """Private reminder list and subscription management."""
 
+from datetime import UTC, datetime
+
 from telegram import Update
 from telegram.ext import ContextTypes
 
@@ -19,6 +21,12 @@ async def reminders_command(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     reply = update.message.reply_text
     if vehicle is None:
         await reply(get_text("no_vehicle", lang))
+        return
+    if context.args:
+        key = await context.bot_data["subscriptions"].configure(
+            user, vehicle, context.args, datetime.now(UTC)
+        )
+        await reply(get_text(key, lang, vehicle=vehicle))
         return
     try:
         items = await reminders(context.bot_data["lubelogger_client"], vehicle)

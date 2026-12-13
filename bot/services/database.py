@@ -89,6 +89,10 @@ async def init_db(db_path: str) -> None:
             await db.execute("""CREATE TABLE IF NOT EXISTS entry_drafts_v1 (
                 user_id INTEGER PRIMARY KEY, token TEXT NOT NULL, data TEXT NOT NULL
             )""")
+            await db.execute("""CREATE TABLE IF NOT EXISTS notifications_v1 (
+                user_id INTEGER, vehicle_id INTEGER, options TEXT NOT NULL,
+                PRIMARY KEY(user_id, vehicle_id)
+            )""")
             await db.commit()
         except BaseException:
             await db.rollback()
