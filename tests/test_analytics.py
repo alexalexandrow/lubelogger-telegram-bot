@@ -92,3 +92,31 @@ def test_energy_isolation() -> None:
     end = entry(50, volumeUnit="kWh")
     assert consumption([start, end]) == {DisplayUnits(volume="kWh"): 20}
     assert consumption([start, entry(25), end]) == {}
+
+
+def test_numeric_boundaries() -> None:
+    from bot.handlers.report import summary
+    from bot.i18n import get_text
+    from bot.services.analytics import monthly, number
+
+    assert number("9999999999999999.99") == Decimal("9999999999999999.99")
+    assert number("1e-12") == Decimal("0.000000000001")
+    for value in ("1e-13", "1e16", "NaN", "-0.01", "Infinity", False):
+        assert number(value) is None
+    rows = [entry(10, None), entry(20, 0)]
+    assert monthly(rows) == {("fuel", "€"): {"2026-01": 0}}
+    assert get_text("report_incomplete", "en") + " · 1" in summary(rows, "en")
+
+
+def test_metadata_boundaries() -> None:
+    import pytest
+
+    from bot.handlers.history import line
+    from bot.services.analytics import period_key
+
+    assert period_key(["2024", "02"]) is None
+    assert line(entry(5, volumeUnit="kWh")) == "2026-01-02 · 5 km · 10 kWh · €5"
+    assert "kWh" not in line(entry(5, volumeUnit="kWh", fuelConsumed=None))
+    for label in (" ", "abc\ndef", "x" * 17):
+        with pytest.raises(ValueError, match="Invalid unit"):
+            entry(10, distanceUnit=label)
