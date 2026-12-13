@@ -56,7 +56,9 @@ a live Telegram exchange with the release candidate. Track HexOS separately.
 
 ## v1.3.x · Telegram interface
 
-**Blocks A and B complete.** Group button restrictions and regression tests follow in block C.
+**Blocks A–C complete.** All eight releases shipped. The [private menu](README.md#private-chat-menu)
+and [group controls](README.md#groups) are covered by [dispatcher tests](tests/test_dispatch.py).
+Next up is draft preview and confirmation in the v1.4 series.
 Localization remains planned for [v2.5](#v25x--localization).
 
 ### A · Commands and navigation

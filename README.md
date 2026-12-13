@@ -140,6 +140,11 @@ By default, use `/status@your_bot` or `/odo@your_bot 45200` in a group. Replace 
 
 `ALLOWED_USER_IDS` applies to messages and buttons in every chat. `ALLOWED_CHAT_IDS` optionally restricts groups and supergroups. An empty list permits authorized users in any group. Group members can read replies. Set `GROUP_MODE=disabled` for private use.
 
+Only the sender of `/vehicle@your_bot` or `/lang@your_bot` can use its
+buttons in the original group message. A selection works once and expires
+after 15 minutes. Each chat retains up to 32 pending prompts in memory.
+After a restart, upgrade or expired selection, send the command again.
+
 ## Configuration
 
 See [configuration compatibility](docs/configuration.md) before upgrading an existing deployment.
@@ -277,6 +282,12 @@ uv run --locked ruff format --check .
 # On Linux x86_64, lint tracked Markdown and check local links
 bash .github/scripts/check-docs.sh
 ```
+
+The [Telegram dispatch tests](tests/test_dispatch.py) use a local Bot API
+transport, simulated LubeLogger responses and temporary SQLite databases.
+Run `uv run --locked pytest tests/test_dispatch.py` to check English and
+Italian navigation, group permissions and delivery after an outage.
+These tests require no bot token or live NAS.
 
 ### Adding a language
 
