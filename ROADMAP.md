@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.3.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.7).**
+**Released through [v1.4.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -58,7 +58,7 @@ a live Telegram exchange with the release candidate. Track HexOS separately.
 
 **Blocks A–C complete.** All eight releases shipped. The [private menu](README.md#private-chat-menu)
 and [group controls](README.md#groups) are covered by [dispatcher tests](tests/test_dispatch.py).
-Next up is draft preview and confirmation in the v1.4 series.
+Record review follows in v1.4.
 Localization remains planned for [v2.5](#v25x--localization).
 
 ### A · Commands and navigation
@@ -86,13 +86,31 @@ Localization remains planned for [v2.5](#v25x--localization).
 
 ## v1.4.x · Record entry
 
-- [ ] **1.4.0–1.4.3** Add drafts, preview, confirmation and field editing.
-  Only the initiating user can submit. Repeated taps must not duplicate a write.
-- [ ] **1.4.4–1.4.8** Warn about lower mileage and duplicates, suggest defaults,
-  calculate unit price and support partial fill-ups in quick commands.
-  Allow historical entries and odometer replacement.
-- [ ] **1.4.9–1.4.10** Restore unfinished drafts. Check API support, ownership
-  and uncertain writes before offering edits or undo for submitted records.
+### A · Review before saving
+
+| Release | Acceptance check |
+| --- | --- |
+| [1.4.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.0) · shipped | Bind a validated draft to one owner, private chat and vehicle. |
+| 1.4.1 | Render a localized preview with date, units and all record fields. |
+| 1.4.2 | Confirm once or discard without sending. Preserve group one-line commands. |
+| 1.4.3 | Edit individual fields and validate again before confirmation. |
+
+### B · Entry assistance
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.4.4 | Warn about lower mileage while allowing historical entries and meter changes. |
+| 1.4.5 | Warn about matching remote and queued records before submission. |
+| 1.4.6 | Offer optional defaults from vehicle history during guided input. |
+| 1.4.7 | Show unit price for a fill-up without changing the saved total. |
+| 1.4.8 | Support partial fill-ups in one-line commands. |
+
+### C · Recovery and submitted records
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.4.9 | Restore unfinished private drafts after a restart without replaying writes. |
+| 1.4.10 | Check API support, ownership and ambiguous writes before offering undo or edits. |
 
 ## v1.5.x · Personal settings
 
