@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock
 
@@ -21,6 +22,7 @@ class TelegramStub(BaseRequest):
     read_timeout = 5
 
     def __init__(self) -> None:
+        self.last_message_id = 0
         self.sent: list[dict[str, Any]] = []
         self.errors: list[Exception] = []
 
@@ -40,9 +42,13 @@ class TelegramStub(BaseRequest):
             result = BOT
         elif endpoint in ("sendMessage", "editMessageText"):
             self.sent.append(params)
+            self.last_message_id = params.get("message_id", len(self.sent))
             result = {
-                "message_id": params.get("message_id", len(self.sent)),
-                "chat": {"type": "private", "id": 10},
+                "message_id": self.last_message_id,
+                "chat": {
+                    "type": "private" if params["chat_id"] > 0 else "supergroup",
+                    "id": params["chat_id"],
+                },
                 "date": 1,
                 "from": BOT,
                 "text": params["text"],
@@ -94,7 +100,7 @@ async def send(
     transport = app.bot.request
     sender = {**USER, "id": user}
     message = {
-        "message_id": message_id if message_id is not None else len(transport.sent),
+        "message_id": message_id if message_id is not None else transport.last_message_id,
         "chat": {"type": "private" if chat > 0 else "supergroup", "id": chat},
         "date": 1,
         "from": sender,
@@ -254,3 +260,127 @@ async def test_group_selector_timeout(app: Application, monkeypatch: pytest.Monk
     monkeypatch.setattr("bot.middleware.group_guard.monotonic", lambda: float("inf"))
     await send(app, "group:lang:it", button=True, chat=-123)
     app.bot_data["config_store"].set_language.assert_not_awaited()
+
+
+@pytest.mark.parametrize("lang", ["en", "it"])
+@pytest.mark.parametrize(
+    ("command", "kind", "args"),
+    [
+        ("fuel", "gas", "45200 42.5 78.90"),
+        ("service", "service", '45200 "Oil change" 89.00'),
+        ("odo", "odometer", "45200"),
+    ],
+)
+@pytest.mark.parametrize("guided", [True, False], ids=["private-guided", "group-one-line"])
+async def test_offline_round_trip(
+    app: Application, tmp_path: Path, lang: str, command: str, kind: str, args: str, guided: bool
+) -> None:
+    """Persist real Telegram submissions, reopen SQLite, retry and notify once."""
+    from bot.exceptions import LubeLoggerUnreachableError
+    from bot.i18n import get_text
+    from bot.main import retry_queue_job
+    from bot.services.config_store import ConfigStore
+    from bot.services.database import init_db
+    from bot.services.queue_service import QueueService
+
+    path = str(tmp_path / "bot.db")
+    await init_db(path)
+    store = ConfigStore(path)
+    await store.set_active_vehicle(10, 5)
+    await store.set_language(10, lang)
+    app.bot_data.update(config_store=store, queue_service=QueueService(path))
+    client = app.bot_data["lubelogger_client"]
+    write = getattr(client, f"add_{kind}_record")
+    exists = getattr(client, f"{kind}_record_exists")
+    write.side_effect = LubeLoggerUnreachableError()
+    exists.side_effect = LubeLoggerUnreachableError()
+    if guided:
+        await send(app, "/start")
+        await send(app, "add:" + command + ":5", button=True)
+        if command == "fuel":
+            await send(app, "fuel_date_today", button=True)
+        reply = await send(app, "45200")
+        if command == "service":
+            await send(app, "Oil change")
+            reply = await send(app, "89.00")
+        if command == "fuel":
+            await send(app, "42.5")
+            await send(app, "78.90")
+            if lang == "it":
+                await send(app, "sì")
+                reply = await send(app, "no")
+            else:
+                await send(app, "fuel_full_tank_yes", button=True)
+                reply = await send(app, "fuel_missed_no", button=True)
+    else:
+        await send(app, "/start")
+        reply = await send(app, f"/{command}@log_bot {args}", chat=-1001)
+    assert reply["text"] == get_text(("fuel" if kind == "gas" else kind) + "_queued", lang)
+    assert not app.user_data[10]
+    write.assert_awaited_once()
+    vehicle, payload = write.await_args.args
+    assert vehicle == 5 and int(payload.odometer) == 45200
+    if kind == "gas":
+        assert (
+            payload.fuel_consumed == 42.5 and payload.is_fill_to_full and not payload.missed_fuel_up
+        )
+    if kind == "service":
+        assert payload.description == "Oil change"
+    queue = QueueService(path)
+    app.bot_data.update(config_store=ConfigStore(path), queue_service=queue)
+    (item,) = await queue.get_pending()
+    assert (item.user_id, item.vehicle_id, item.record_type) == (10, 5, kind)
+    await store.set_active_vehicle(10, 9)
+    exists.side_effect = None
+    exists.return_value = False
+    write.reset_mock(side_effect=True)
+    before = len(app.bot.request.sent)
+    await retry_queue_job(CallbackContext(app))
+    await retry_queue_job(CallbackContext(app))
+    write.assert_awaited_once_with(5, payload)
+    assert await queue.get_pending() == []
+    (notification,) = app.bot.request.sent[before:]
+    assert notification["chat_id"] == 10
+    assert notification["text"] == get_text("queue_synced", lang)
+
+
+@pytest.mark.parametrize("lang", ["en", "it"])
+async def test_real_menu_to_online_record_and_stale_prompt(app: Application, lang: str) -> None:
+    from bot.i18n import get_text
+    from bot.models.responses import Vehicle
+
+    app.bot_data["config_store"].get_language.return_value = lang
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = [Vehicle(id=5, make="Test")]
+    client.get_latest_odometer.return_value = None
+    client.get_latest_gas_record.return_value = None
+
+    async def tap(label: str) -> dict[str, Any]:
+        markup = app.bot.request.sent[-1]["reply_markup"]
+        if isinstance(markup, str):
+            markup = json.loads(markup)
+        (action,) = [
+            b["callback_data"]
+            for row in markup["inline_keyboard"]
+            for b in row
+            if b["text"] == get_text(label, lang)
+        ]
+        return await send(app, action, button=True)
+
+    await send(app, "/start")
+    await tap("menu_card")
+    await tap("add_fuel")
+    first = app.bot.request.last_message_id
+    await tap("menu_cancel")
+    await send(app, "/fuel")
+    await send(app, "fuel_date_today", button=True, message_id=first)
+    assert "fuel_date" not in app.user_data[10]
+    await tap("menu_home")
+    await tap("menu_card")
+    await tap("add_odo")
+    response = await send(app, "45900")
+    assert "45900" in response["text"]
+    client.add_odometer_record.assert_awaited_once()
+    client.add_gas_record.assert_not_awaited()
+    app.bot_data["queue_service"].enqueue.assert_not_awaited()
+    assert not app.user_data[10]

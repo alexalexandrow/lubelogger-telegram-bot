@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.7] - 2026-12-13
+
+### Added
+
+- Follow English and Italian keyboards through online entry and cancellation. Exercise all three record types via guided and one-line group entry, SQLite recovery, vehicle changes, retries and localized notifications.
+
+[Compare with 1.3.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.6...v1.3.7)
+
 ## [1.3.6] - 2026-12-13
 
 ### Added
@@ -451,7 +459,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.6...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.7...main
+[1.3.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.7
 [1.3.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.6
 [1.3.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.5
 [1.3.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4
