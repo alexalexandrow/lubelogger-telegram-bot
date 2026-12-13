@@ -94,12 +94,23 @@ class ConfigStore:
             await db.commit()
             return cursor.rowcount == 1
 
-    async def preferences(self, user: int) -> Preferences:
+    async def preferences(self, user: int, *, initial_language: str | None = None) -> Preferences:
         async with get_db(self._db_path) as db:
             rows = await db.execute_fetchall(
-                "SELECT data FROM preferences_v1 WHERE user_id=?", (user,)
+                """SELECT p.data, u.user_id FROM (SELECT ? AS user_id) AS sender
+                   LEFT JOIN preferences_v1 p USING (user_id)
+                   LEFT JOIN user_config u USING (user_id)""",
+                (user,),
             )
-            return Preferences.model_validate_json(rows[0][0]) if rows else Preferences()
+            data, profile = rows[0]
+            if initial_language is not None and profile is None and data is None:
+                await db.execute(
+                    """INSERT INTO user_config(user_id, language, updated_at)
+                       VALUES (?,?,?) ON CONFLICT(user_id) DO NOTHING""",
+                    (user, initial_language, datetime.now(UTC).isoformat()),
+                )
+                await db.commit()
+            return Preferences.model_validate_json(data) if data is not None else Preferences()
 
     async def save_preferences(
         self, user: int, preferences: Preferences, *, language: str | None = None

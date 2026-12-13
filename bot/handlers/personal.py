@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from telegram import Update
 from telegram.ext import Application, ContextTypes
 
+from bot.languages import detect_language
 from bot.models.preferences import Preferences
 from bot.models.validators import personal_zone
 from bot.units import DISPLAY_UNITS_KEY, DisplayUnits, get_display_units
@@ -24,7 +25,10 @@ class PersonalApplication(Application):
 
 
 async def load_personal(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    context.personal = await context.bot_data["config_store"].preferences(update.effective_user.id)
+    user = update.effective_user
+    context.personal = await context.bot_data["config_store"].preferences(
+        user.id, initial_language=detect_language(user.language_code)
+    )
     zone = personal(context).timezone
     personal_zone.set(ZoneInfo(zone) if zone else None)
 

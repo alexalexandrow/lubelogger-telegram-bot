@@ -1080,3 +1080,35 @@ async def test_language_scope(app: Application, tmp_path: Path, lang: str) -> No
         assert changed["text"] == get_text("lang_changed", lang, language=SUPPORTED_LANGUAGES[lang])
         assert await store.get_language(10) == lang
         assert await store.get_language(11) == other
+
+
+@pytest.mark.parametrize(
+    ("code", "expected"),
+    [("RU-ru", "ru"), ("lv_LV", "lv"), ("fr-CA", "fr"), ("xx", "en"), (None, "en")],
+)
+async def test_first_telegram_language(
+    app: Application,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    code: str | None,
+    expected: str,
+) -> None:
+    from bot.i18n import get_text
+    from bot.services.database import init_db
+
+    path = str(tmp_path / "language.db")
+    await init_db(path)
+    store = ConfigStore(path)
+    app.bot_data["config_store"] = store
+    monkeypatch.setitem(USER, "language_code", code)
+    assert get_text("start_no_vehicle", expected) in (await send(app, "/start"))["text"]
+    assert await store.get_language(10) == expected
+    await send(app, "/lang")
+    await send(app, "lang:pl", button=True)
+    app.bot_data["config_store"] = ConfigStore(path)
+    monkeypatch.setitem(USER, "language_code", "es-ES")
+    await send(app, "/start")
+    assert await store.get_language(10) == "pl"
+    await store.save_preferences(11, Preferences())
+    await send(app, "/start", user=11, chat=11)
+    assert await store.get_language(11) == "en"
