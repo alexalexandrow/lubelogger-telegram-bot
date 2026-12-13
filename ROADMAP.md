@@ -116,7 +116,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.5.x · Personal settings
 
-**Block A complete.** Time zones and shortcuts follow in block B.
+**Blocks A and B complete.** Family access and preference portability follow in block C.
 
 ### A · Personal settings
 

@@ -114,6 +114,15 @@ warnings only** for immediate submission when history checks succeed without
 warnings. This skips field editing on those entries. Group commands remain
 direct. Resetting personal settings preserves language and active vehicle.
 
+Choose **Record time zone** for common zones, or send
+`/settings tz Europe/Riga` with an IANA zone. **Default** follows the server
+`TZ`. This controls today and future-date validation for your records.
+Stored dates are unchanged.
+
+Under **Favorite actions**, tap actions in the order you want them to appear.
+Tap again to remove one. Open `/start` with a vehicle selected to see the
+shortcuts and vehicle ID. Reopen the menu after changing vehicles.
+
 ## Commands Reference
 
 | Command | Description |
