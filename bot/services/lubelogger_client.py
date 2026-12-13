@@ -201,7 +201,7 @@ class LubeLoggerClient:
         odo_raw = str(record.get("odometer", "0")).strip().replace(",", ".")
         try:
             odo_val = int(float(odo_raw))
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, OverflowError):
             odo_val = 0
         return (date_str, odo_val)
 

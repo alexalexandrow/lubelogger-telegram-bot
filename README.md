@@ -42,7 +42,7 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Docker with an existing LubeLogger server | [Quick start](#quick-start) or [Docker installation and updates](docs/installation/docker.md) |
 | Docker with a new LubeLogger server | [Set up both services](docs/installation/docker.md#start-a-new-server-and-bot-together) |
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
-| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.8) |
+| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.9) |
 
 The Compose templates pin a version for predictable upgrades. Keep your
 existing dataset and settings when updating. Stop the bot and back up the
@@ -56,7 +56,7 @@ tracks current validation results and pending live tests.
 
 ## Quick start
 
-1. Download and extract **Source code** from [v1.10.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.8).
+1. Download and extract **Source code** from [v1.10.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.9).
    In the extracted directory, run `cp .env.example .env`.
 
 2. Edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
@@ -295,7 +295,7 @@ See [configuration compatibility](docs/configuration.md) before upgrading an exi
 |----------|----------|---------|-------------|
 | `TELEGRAM_BOT_TOKEN` | Yes | — | Bot token from @BotFather |
 | `LUBELOGGER_URL` | Yes | — | LubeLogger base URL (e.g. `http://lubelogger:8080`) |
-| `LUBELOGGER_API_KEY` | No | — | API key for modern LubeLogger versions. Do not use as v1.10.8 Basic Auth credential. ([docs](https://docs.lubelogger.com/Advanced/API/)) |
+| `LUBELOGGER_API_KEY` | No | — | API key for modern LubeLogger versions. Do not use as v1.10.9 Basic Auth credential. ([docs](https://docs.lubelogger.com/Advanced/API/)) |
 | `LUBELOGGER_USERNAME` | No | — | Basic Auth username for older LubeLogger; must be paired with password |
 | `LUBELOGGER_PASSWORD` | No | — | Basic Auth password for older LubeLogger; must be paired with username |
 | `ALLOWED_USER_IDS` | Yes | — | Comma-separated Telegram user IDs |
@@ -367,7 +367,7 @@ and the Linux archive for your NAS from the same release. Verify the checksum
 before importing the archive. The example uses AMD64. Substitute `arm64` for ARM64.
 
 ```bash
-archive=lubelogger-telegram-bot-v1.10.8-linux-amd64.tar.gz
+archive=lubelogger-telegram-bot-v1.10.9-linux-amd64.tar.gz
 grep -F "  $archive" SHA256SUMS | sha256sum -c - && docker load -i "$archive"
 ```
 
@@ -379,7 +379,7 @@ set the pull policy to **Never** on the offline host.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.10.8 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/lubelogger-telegram-bot:v1.10.9 .` from the source directory.
 
 ### Delivery and health
 
@@ -461,7 +461,7 @@ Update the [roadmap](ROADMAP.md) when a milestone changes. Update the project
 version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
 Use exactly `vMAJOR.MINOR.PATCH` with no leading zeroes for new stable releases.
-Push the matching Git tag (for example, `v1.10.8`) with the release commit.
+Push the matching Git tag (for example, `v1.10.9`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/workflows/release.yml)
 checks the tag, runs tests and scans, publishes both Docker architectures and
 creates the GitHub Release. To retry, run the workflow manually on the same tag.
