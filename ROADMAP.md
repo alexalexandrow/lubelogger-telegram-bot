@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.10.20](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.20).**
+**Released through [v1.10.21](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.21).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -290,7 +290,7 @@ and [corrections after submission](docs/record-corrections.md).
 | --- | --- |
 | [1.10.19](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.19) · shipped | Enforce coverage floors and prevent regressions. |
 | [1.10.20](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.20) · shipped | Check coverage of changed executable lines. |
-| 1.10.21 | Test targeted mutations of critical decisions. |
+| [1.10.21](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.21) · shipped | Test targeted mutations of critical decisions. |
 | 1.10.22 | Audit final results and record reproducible checks. |
 
 ## v2.0.x · TrueNAS Community catalog

@@ -61,3 +61,6 @@ jobs:
           path: htmlcov/
           retention-days: 14
           if-no-files-found: error
+      - name: Test critical decisions in disposable copies
+        if: matrix.python == '3.15'
+        run: uv run --locked python scripts/check_mutations.py
