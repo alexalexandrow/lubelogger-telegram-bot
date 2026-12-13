@@ -311,6 +311,9 @@ The runtime ships the [third-party notices](THIRD_PARTY_NOTICES.md) and original
 
 ### B · Source access and licensing
 
+**Block B complete.** The [license guide](README.md#license) covers source access,
+modified deployments and the transition after 1.11.3.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.11.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.3) · shipped | Add localized /license and /source commands with build-specific source access. |

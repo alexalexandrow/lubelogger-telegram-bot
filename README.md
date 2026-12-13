@@ -143,6 +143,8 @@ or forbidden favorite is rejected.
 |---------|-------------|
 | `/start` | Open the main menu in private chats |
 | `/help` | Browse commands and examples in private chats |
+| `/source` | Download the source archive for the running release |
+| `/license` | Read the license, warranty notice and source link |
 | `/vehicle` | Select active vehicle via inline keyboard |
 | `/fuel <odo> <quantity> <cost> [options]` | Log a fuel fill-up; optional `--date YYYY-MM-DD`, `--missed` and `--partial` |
 | `/service <odo> "<desc>" <cost>` | Log a maintenance record |
