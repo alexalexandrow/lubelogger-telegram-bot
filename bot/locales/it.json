@@ -1,4 +1,6 @@
 {
+  "lower_mileage": "⚠ Valore inferiore all’ultima lettura ({reading} {distance_unit}). Verifica la data o conferma il cambio del contachilometri.",
+  "history_unknown": "Controllo chilometraggio non disponibile.",
   "review_edit": "Inserisci un nuovo valore per {field}. Usa /cancel per annullare.",
   "review_invalid": "Valore non valido. Riprova o usa /cancel.",
   "review_long": "Accorcia la descrizione prima di salvare.",

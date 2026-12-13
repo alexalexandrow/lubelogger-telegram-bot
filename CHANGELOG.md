@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-13
+
+### Added
+
+- Check private drafts against the latest odometer reading with a bounded wait. Allow explicit confirmation after a meter replacement or for earlier records.
+
+[Compare with 1.4.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.3...v1.4.4)
+
 ## [1.4.3] - 2026-12-13
 
 ### Added
@@ -491,7 +499,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.3...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.4...main
+[1.4.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.4
 [1.4.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.3
 [1.4.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.2
 [1.4.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.1

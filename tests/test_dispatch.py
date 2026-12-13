@@ -431,3 +431,16 @@ async def test_edit_validation_and_old_confirmation(app: Application) -> None:
     vehicle, payload = write.await_args.args
     assert vehicle == 5 and payload.fuel_consumed == 12.5 and payload.cost == 30
     assert not payload.is_fill_to_full and payload.date == "2024-01-01"
+
+
+async def test_lower_mileage_permits_historical_record(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.get_latest_odometer.return_value = {"odometer": "1200.0"}
+    review = await send(app, "/odo 40")
+    assert "1200 km" in review["text"]
+    await confirm(app, "edit:date")
+    await send(app, "2024-01-01")
+    await confirm(app)
+    assert client.add_odometer_record.await_args.args[1].date == "2024-01-01"
+    review = await send(app, "/odo 1500")
+    assert "1200 km" not in review["text"]

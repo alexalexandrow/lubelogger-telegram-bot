@@ -7,6 +7,7 @@ from telegram.ext import ContextTypes
 from bot.exceptions import LubeLoggerApiError
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
+from bot.services.assistance import last_mileage
 from bot.services.queue_service import submit_record
 from bot.units import DisplayUnits, get_display_units
 
@@ -53,6 +54,13 @@ async def issue(
     message: Message, context: ContextTypes.DEFAULT_TYPE, draft: Draft, lang: str
 ) -> None:
     text = preview(draft, lang, get_display_units(context.bot_data))
+    latest = await last_mileage(context.bot_data["lubelogger_client"], draft.vehicle)
+    if latest is None:
+        text += "\n\n" + get_text("history_unknown", lang)
+    elif latest > draft.record().odometer:
+        text += "\n\n" + get_text_with_units(
+            context.bot_data, "lower_mileage", lang, reading=latest
+        )
     if len(text.encode("utf-16-le")) > 8192:
         await message.reply_text(get_text("review_long", lang))
         return

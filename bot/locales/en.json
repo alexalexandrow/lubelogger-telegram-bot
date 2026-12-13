@@ -1,4 +1,6 @@
 {
+  "lower_mileage": "⚠ Below the latest reading ({reading} {distance_unit}). Check the date or confirm a meter change.",
+  "history_unknown": "Mileage check unavailable.",
   "review_edit": "Enter a new value for {field}. Use /cancel to discard.",
   "review_invalid": "Invalid value. Try again or use /cancel.",
   "review_long": "Shorten the description before saving.",
