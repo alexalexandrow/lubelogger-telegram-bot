@@ -1,4 +1,5 @@
 {
+  "report_chart": "Monthly spending · independent scales",
   "report_use": "Use /report, /report YYYY or /report YYYY-MM.",
   "report_per_distance": "Fuel cost",
   "report_consumption": "Consumption",

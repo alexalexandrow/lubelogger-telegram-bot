@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.7] - 2026-12-13
+
+### Added
+
+- Render compact Telegram bar charts with independent scales for each category and currency. Default to the current personal calendar year.
+
+[Compare with 1.6.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.6...v1.6.7)
+
 ## [1.6.6] - 2026-12-13
 
 ### Added
@@ -683,7 +691,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.6...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.7...main
+[1.6.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.7
 [1.6.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.6
 [1.6.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.5
 [1.6.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4

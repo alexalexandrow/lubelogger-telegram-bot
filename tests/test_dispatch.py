@@ -848,3 +848,14 @@ async def test_report_periods(app: Application) -> None:
     assert "€ 20.00" in (await send(app, "/report 2025-12"))["text"]
     assert "Use /report" in (await send(app, "/report 0000"))["text"]
     assert client.history.await_count == 4
+
+
+async def test_chart_zero_and_two_months(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.return_value = [
+        {"date": "2024-01-03", "cost": 0},
+        {"date": "2024-02-01", "cost": 42},
+    ]
+    text = (await send(app, "/report chart 2024"))["text"]
+    assert "2024-01  ·  0.00" in text
+    assert text.count("█" * 12) == 2

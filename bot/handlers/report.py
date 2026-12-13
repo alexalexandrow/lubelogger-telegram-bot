@@ -10,11 +10,13 @@ from bot.handlers.access import active_vehicle
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
+from bot.models.validators import record_today
 from bot.services.analytics import (
     Entry,
     consumption,
     fuel_per_distance,
     history,
+    monthly,
     period_key,
     select_period,
     totals,
@@ -43,6 +45,17 @@ def summary(rows: list[Entry], lang: str) -> list[str]:
     return parts or [get_text("report_empty", lang)]
 
 
+def chart(rows: list[Entry], lang: str) -> list[str]:
+    parts = [get_text("report_chart", lang)]
+    for (kind, currency), values in sorted(monthly(rows).items()):
+        parts.append(f"{get_text('hist_' + kind, lang)} · {currency}")
+        peak = max(values.values())
+        for month, value in sorted(values.items()):
+            length = max(1, round(value / peak * 12)) if value else 0
+            parts.append(f"{month}  {'█' * length or '·'}  {value:.2f}")
+    return parts if len(parts) > 1 else [get_text("report_empty", lang)]
+
+
 async def load_rows(context: ContextTypes.DEFAULT_TYPE, vehicle: int) -> list[Entry]:
     client = context.bot_data["lubelogger_client"]
     units = get_display_units(labels(context))
@@ -57,7 +70,9 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     if vehicle is None:
         await show(update, get_text("no_vehicle", lang), lang)
         return
-    key = period_key(context.args or [])
+    args = context.args or []
+    plot = args[:1] == ["chart"]
+    key = period_key((args[1:] or [str(record_today().year)]) if plot else args)
     if key is None:
         await show(update, get_text("report_use", lang), lang)
         return
@@ -66,7 +81,14 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         title = get_text(
             "report_title", lang, vehicle=vehicle, period=key or get_text("report_all", lang)
         )
-        text = "\n".join([title, *summary(rows, lang)])
+        lines = chart(rows, lang) if plot else summary(rows, lang)
+        text = "\n".join([title, *lines])
     except (ValueError, BotError):
         text = get_text("lubelogger_error", lang)
+    while len(text) > 2000:
+        cut = text.rfind("\n", 0, 2000)
+        if cut < 1:
+            cut = 2000
+        await update.message.reply_text(text[:cut])
+        text = text[cut:].lstrip("\n")
     await show(update, text, lang)

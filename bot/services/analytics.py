@@ -150,3 +150,13 @@ def period_key(args: list[str]) -> str | None:
 
 def select_period(rows: list[Entry], key: str) -> list[Entry]:
     return [r for r in rows if r.day.isoformat().startswith(key)]
+
+
+def monthly(rows: list[Entry]) -> dict[tuple[str, str], dict[str, Decimal]]:
+    groups: dict[tuple[str, str], dict[str, Decimal]] = {}
+    for row in rows:
+        if row.cost is not None:
+            series = groups.setdefault((row.kind, row.units.currency), {})
+            month = row.day.isoformat()[:7]
+            series[month] = series.get(month, Decimal(0)) + row.cost
+    return groups
