@@ -26,7 +26,7 @@ class CommandParser:
     def parse_fuel(args: str) -> FuelInput:
         """Parse fuel arguments with optional date and missed-fuel flags.
 
-        Accepted form: ``<odometer> <liters> <cost> [--date YYYY-MM-DD] [--missed]``.
+        Accepted form: ``<odometer> <liters> <cost> [--date YYYY-MM-DD] [--missed] [--partial]``.
         Options may appear anywhere after splitting into tokens.
 
         Args:
@@ -38,12 +38,13 @@ class CommandParser:
         Raises:
             ParseError: If arguments don't match expected format.
         """
-        usage = "Usage: /fuel <odometer> <liters> <cost> [--date YYYY-MM-DD] [--missed]"
+        usage = "Usage: /fuel <odometer> <liters> <cost> [--date YYYY-MM-DD] [--missed] [--partial]"
         parts = args.strip().split()
         positional: list[str] = []
         fuel_date: str | None = None
         missed_fuel_up = False
         missed_seen = False
+        partial = False
         index = 0
 
         while index < len(parts):
@@ -56,6 +57,11 @@ class CommandParser:
                     raise ParseError(command="/fuel", hint=usage)
                 fuel_date = next_token
                 index += 2
+            elif token == "--partial":
+                if partial:
+                    raise ParseError(command="/fuel", hint=usage)
+                partial = True
+                index += 1
             elif token == "--missed":
                 if missed_seen:
                     raise ParseError(command="/fuel", hint=usage)
@@ -92,6 +98,7 @@ class CommandParser:
             cost=cost,
             date=fuel_date,
             missed_fuel_up=missed_fuel_up,
+            is_fill_to_full=not partial,
         )
 
     @staticmethod
@@ -212,6 +219,8 @@ class CommandParser:
             parts.extend(["--date", record.date])
         if record.missed_fuel_up:
             parts.append("--missed")
+        if not record.is_fill_to_full:
+            parts.append("--partial")
         return " ".join(parts)
 
     @staticmethod

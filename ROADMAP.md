@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.4.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7).**
+**Released through [v1.4.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -105,7 +105,7 @@ Localization remains planned for [v2.5](#v25x--localization).
 | [1.4.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.5) · shipped | Warn about matching remote and queued records before submission. |
 | [1.4.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.6) · shipped | Offer optional defaults from vehicle history during guided input. |
 | [1.4.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7) · shipped | Show unit price for a fill-up without changing the saved total. |
-| 1.4.8 | Support partial fill-ups in one-line commands. |
+| [1.4.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8) · shipped | Support partial fill-ups in one-line commands. |
 
 ### C · Recovery and submitted records
 

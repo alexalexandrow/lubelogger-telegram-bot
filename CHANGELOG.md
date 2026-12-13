@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.8] - 2026-12-13
+
+### Added
+
+- Parse and format --partial independently of --missed, the date and vehicle overrides. Include the option in English and Italian help.
+
+[Compare with 1.4.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.7...v1.4.8)
+
 ## [1.4.7] - 2026-12-13
 
 ### Added
@@ -523,7 +531,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.7...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.8...main
+[1.4.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8
 [1.4.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7
 [1.4.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.6
 [1.4.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.5

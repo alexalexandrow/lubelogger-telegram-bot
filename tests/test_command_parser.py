@@ -219,3 +219,11 @@ class TestRoundTrip:
 
         assert formatted == "45000 42.5 78.9 --date 2024-01-15 --missed"
         assert CommandParser.parse_fuel(formatted) == record
+
+
+def test_partial_flag_round_trip() -> None:
+    record = CommandParser.parse_fuel("--partial 100 25 40 --missed")
+    assert record.missed_fuel_up and not record.is_fill_to_full
+    assert CommandParser.parse_fuel(CommandParser.format_fuel(record)) == record
+    with pytest.raises(ParseError):
+        CommandParser.parse_fuel("100 25 40 --partial --partial")

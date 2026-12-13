@@ -483,3 +483,10 @@ async def test_mileage_requires_opt_in(app: Application, kind: str) -> None:
         assert int(app.user_data[10][kind + "_odometer"]) == 199
     await send(app, "/cancel")
     assert not app.user_data[10]
+
+
+async def test_partial_one_line(app: Application) -> None:
+    await send(app, "/fuel 123 12 23 --missed --partial --vehicle 8")
+    await confirm(app)
+    vehicle, payload = app.bot_data["lubelogger_client"].add_gas_record.await_args.args
+    assert vehicle == 8 and payload.missed_fuel_up and not payload.is_fill_to_full

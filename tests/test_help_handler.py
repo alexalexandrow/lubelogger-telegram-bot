@@ -38,7 +38,8 @@ class TestHelpCommand:
             if command.show_in_help:
                 assert f"/{command.name}" in message
         assert (
-            "<code>&lt;odo&gt; &lt;quantity&gt; &lt;cost&gt; [--date YYYY-MM-DD] [--missed]</code>"
+            "<code>&lt;odo&gt; &lt;quantity&gt; &lt;cost&gt; [--date YYYY-MM-DD] "
+            "[--missed] [--partial]</code>"
         ) in message
         assert "/odo <code>&lt;odo&gt;</code>" in message
         assert "/km" not in message
