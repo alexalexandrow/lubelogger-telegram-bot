@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.6.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.5).**
+**Released through [v1.6.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.6).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -164,7 +164,7 @@ and [corrections after submission](docs/record-corrections.md).
 | Release | Acceptance check |
 | --- | --- |
 | [1.6.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.5) · shipped | Select a calendar month. |
-| 1.6.6 | Select a calendar year. |
+| [1.6.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.6) · shipped | Select a calendar year. |
 | 1.6.7 | Plot monthly spending by category. |
 | 1.6.8 | Compare authorized vehicles without combining incompatible units. |
 

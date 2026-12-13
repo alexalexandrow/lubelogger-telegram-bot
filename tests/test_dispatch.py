@@ -835,3 +835,16 @@ async def test_report_costs_are_separate(app: Application) -> None:
     assert "Maintenance · € 32.00" in text
     assert "Fuel · € 12.00" in text
     assert client.history.await_count == 2
+
+
+async def test_report_periods(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.return_value = [
+        {"date": "2024-12-31", "cost": 9},
+        {"date": "2025-01-01", "cost": 10},
+        {"date": "2025-12-31", "cost": 20},
+    ]
+    assert "€ 30.00" in (await send(app, "/report 2025"))["text"]
+    assert "€ 20.00" in (await send(app, "/report 2025-12"))["text"]
+    assert "Use /report" in (await send(app, "/report 0000"))["text"]
+    assert client.history.await_count == 4

@@ -1,5 +1,5 @@
 {
-  "report_use": "Use /report or /report YYYY-MM.",
+  "report_use": "Use /report, /report YYYY or /report YYYY-MM.",
   "report_per_distance": "Fuel cost",
   "report_consumption": "Consumption",
   "report_gap": "No complete full-tank interval.",

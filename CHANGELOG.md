@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.6] - 2026-12-13
+
+### Added
+
+- Accept /report YYYY and keep totals and interval calculations inside that calendar year.
+
+[Compare with 1.6.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.5...v1.6.6)
+
 ## [1.6.5] - 2026-12-13
 
 ### Added
@@ -675,7 +683,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.5...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.6...main
+[1.6.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.6
 [1.6.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.5
 [1.6.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4
 [1.6.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3

@@ -138,6 +138,8 @@ def period_key(args: list[str]) -> str | None:
     if len(args) != 1:
         return None
     key = args[0]
+    if len(key) == 4 and key.isascii() and key.isdigit() and int(key) > 0:
+        return key
     try:
         if len(key) == 7 and date.fromisoformat(key + "-01").isoformat()[:7] == key:
             return key
