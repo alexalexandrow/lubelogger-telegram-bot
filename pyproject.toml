@@ -1,7 +1,7 @@
 [project]
 name = "odobot"
-version = "1.11.3"
-license = "MIT"
+version = "1.11.4"
+license = "AGPL-3.0-only"
 description = "OdoBot — self-hosted Telegram companion for LubeLogger"
 readme = "README.md"
 requires-python = ">=3.11"

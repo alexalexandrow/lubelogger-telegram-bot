@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.11.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.3).**
+**Released through [v1.11.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.4).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization expands in
@@ -314,7 +314,7 @@ The runtime ships the [third-party notices](THIRD_PARTY_NOTICES.md) and original
 | Target | Acceptance check |
 | --- | --- |
 | [1.11.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.3) · shipped | Add localized /license and /source commands with build-specific source access. |
-| 1.11.4 | Adopt AGPL-3.0-only, verify source distribution and retain prior MIT rights. |
+| [1.11.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.4) · shipped | Adopt AGPL-3.0-only, verify source distribution and retain prior MIT rights. |
 
 ### C · Identity and maintenance
 

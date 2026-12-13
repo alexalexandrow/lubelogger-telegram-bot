@@ -1,5 +1,10 @@
 # Third-party notices
 
+OdoBot modifications © 2026 alexalexandrow and contributors. As of
+2026-12-13, release 1.11.4 distributes the combined application under
+[AGPL-3.0-only](LICENSE). Changes include the Telegram interface, storage,
+reporting and NAS deployment. Keep this change notice with the application.
+
 OdoBot derives from [LubeLogger Telegram Bot](https://github.com/19eddie/lubelogger-telegram-bot).
 Copyright (c) 2026 Eddie Barzi. The [complete MIT notice](LICENSES/MIT.txt)
 applies to the inherited code. Keep it with redistributed copies.

@@ -6,7 +6,7 @@ RUN uv sync --locked --no-dev --no-install-project --no-build
 
 FROM docker.io/library/python:3.15-alpine3.25 AS runtime
 LABEL org.opencontainers.image.source="https://github.com/alexalexandrow/odobot" \
-      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.title="OdoBot"
 
 RUN apk upgrade --no-cache \

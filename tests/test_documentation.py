@@ -44,3 +44,12 @@ def test_odobot_identity() -> None:
     catalog = ROOT / "catalog/ix-dev/community/odobot"
     assert "title: OdoBot" in (catalog / "app.yaml").read_text()
     assert IMAGE.rstrip(":") in (catalog / "ix_values.yaml").read_text()
+
+
+def test_distribution_terms() -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    assert project["license"] == "AGPL-3.0-only"
+    assert 'org.opencontainers.image.licenses="AGPL-3.0-only"' in (ROOT / "Dockerfile").read_text()
+    assert "GNU AFFERO GENERAL PUBLIC LICENSE" in (ROOT / "LICENSE").read_text()
+    assert "Copyright (c) 2026 Eddie Barzi" in (ROOT / "LICENSES/MIT.txt").read_text()
+    assert "AGPL-3.0-only" in (ROOT / "README.md").read_text()

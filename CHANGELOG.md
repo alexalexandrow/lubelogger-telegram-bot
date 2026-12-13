@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.11.4] - 2026-12-13
+
+### Changed
+
+- Distribute OdoBot under AGPL-3.0-only starting with this release. Preserve the MIT notice for inherited code and the terms of earlier releases. Use /source for matching sources.
+
+[Compare with 1.11.3](https://github.com/alexalexandrow/odobot/compare/v1.11.3...v1.11.4)
+
 ## [1.11.3] - 2026-12-13
 
 ### Changed
@@ -1013,7 +1021,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.3...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.4...main
+[1.11.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.4
 [1.11.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.3
 [1.11.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.2
 [1.11.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.1

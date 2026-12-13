@@ -22,7 +22,8 @@ for arch in amd64 arm64; do
   docker load -i "$file"
   docker image inspect "$tag" | jq -e --arg arch "$arch" --arg id "$id" --arg sha "$GITHUB_SHA" '
     .[0] | .Id == $id and .Architecture == $arch and .Os == "linux"
-    and .Config.Labels["org.opencontainers.image.revision"] == $sha'
+    and .Config.Labels["org.opencontainers.image.revision"] == $sha
+    and .Config.Labels["org.opencontainers.image.licenses"] == "AGPL-3.0-only"'
   docker image rm "$tag"
 done
 cd "$out"
