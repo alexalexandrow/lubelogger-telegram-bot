@@ -20,6 +20,7 @@ from telegram.ext import (
 from bot.command_catalog import register_commands
 from bot.config import BotConfig, load_config
 from bot.exceptions import ConfigurationError
+from bot.handlers.export import export_command
 from bot.handlers.help import help_command
 from bot.handlers.history import history_command
 from bot.handlers.menu import menu_callback
@@ -152,6 +153,9 @@ def register_handlers(app: Application, config: BotConfig) -> None:
     )
     app.add_handler(
         CommandHandler("report", report_command, filters=auth & filters.ChatType.PRIVATE)
+    )
+    app.add_handler(
+        CommandHandler("export", export_command, filters=auth & filters.ChatType.PRIVATE)
     )
     app.add_handler(CommandHandler("help", help_command, filters=auth))
 

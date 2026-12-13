@@ -60,3 +60,16 @@ def test_month_boundaries() -> None:
     assert period_key(["2024-13"]) is None
     leap = entry(1, date="2024-02-29")
     assert select_period([leap, entry(2, date="2024-03-01")], "2024-02") == [leap]
+
+
+def test_csv_escaping() -> None:
+    import csv
+    from io import StringIO
+
+    from bot.handlers.export import csv_file
+
+    data = csv_file([entry(20, description=' =HYPERLINK("bad")\n,è', currency="@x")])
+    header, row = csv.reader(StringIO(data.decode("utf-8-sig")))
+    assert len(header) == len(row)
+    assert row[8].startswith("' =") and row[7] == "'@x"
+    assert row[2] == "20"

@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.9] - 2026-12-13
+
+### Added
+
+- Export fuel and maintenance rows for all dates, a year or a month. Guard spreadsheet cells, enforce vehicle permissions and deliver protected documents in private only.
+
+[Compare with 1.6.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.8...v1.6.9)
+
 ## [1.6.8] - 2026-12-13
 
 ### Added
@@ -699,7 +707,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.8...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.9...main
+[1.6.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.9
 [1.6.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.8
 [1.6.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.7
 [1.6.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.6

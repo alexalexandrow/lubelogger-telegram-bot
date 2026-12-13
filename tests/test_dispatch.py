@@ -43,7 +43,7 @@ class TelegramStub(BaseRequest):
         result: Any = True
         if endpoint == "getMe":
             result = BOT
-        elif endpoint in ("sendMessage", "editMessageText"):
+        elif endpoint in ("sendMessage", "editMessageText", "sendDocument"):
             self.sent.append(params)
             self.last_message_id = params.get("message_id", len(self.sent))
             result = {
@@ -54,7 +54,7 @@ class TelegramStub(BaseRequest):
                 },
                 "date": 1,
                 "from": BOT,
-                "text": params["text"],
+                "text": params.get("text", ""),
             }
         else:
             assert endpoint == "answerCallbackQuery"
@@ -872,3 +872,15 @@ async def test_compare_access_before_history(app: Application) -> None:
     text = (await send(app, "/report compare 9 2026"))["text"]
     assert "#5" in text and "#9" in text and "$ 9.00" in text and "€ 5.00" in text
     assert "14.00" not in text
+
+
+async def test_private_export(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.return_value = [{"date": "2026-01-03", "cost": 9}]
+    doc = await send(app, "/export csv 2026")
+    assert doc["protect_content"] and doc["chat_id"] == 10
+    await send(app, "/export@log_bot csv", chat=-101)
+    assert len(app.bot.request.sent) == 1
+    app.bot_data["vehicle_access"] = {10: [6]}
+    assert "text" in await send(app, "/export csv")
+    assert client.history.await_count == 2

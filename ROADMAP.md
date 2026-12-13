@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.6.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.8).**
+**Released through [v1.6.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.9).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -172,7 +172,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| 1.6.9 | Export spreadsheet-safe CSV by period. |
+| [1.6.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.9) · shipped | Export spreadsheet-safe CSV by period. |
 | 1.6.10 | Export a PDF summary with monthly breakdown and verify file delivery. |
 
 ## v1.7.x · Reminders and notifications
