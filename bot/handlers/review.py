@@ -8,6 +8,7 @@ from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
 from bot.exceptions import LubeLoggerApiError
+from bot.handlers.personal import labels
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
 from bot.models.validators import GasRecordModel
@@ -62,7 +63,7 @@ def controls(draft: Draft, lang: str) -> InlineKeyboardMarkup:
 async def issue(
     message: Message, context: ContextTypes.DEFAULT_TYPE, draft: Draft, lang: str
 ) -> None:
-    text = preview(draft, lang, get_display_units(context.bot_data))
+    text = preview(draft, lang, get_display_units(labels(context)))
     client = context.bot_data["lubelogger_client"]
     latest, warning = await asyncio.gather(
         last_mileage(client, draft.vehicle),
@@ -73,9 +74,7 @@ async def issue(
     if latest is None:
         text += "\n\n" + get_text("history_unknown", lang)
     elif latest > draft.record().odometer:
-        text += "\n\n" + get_text_with_units(
-            context.bot_data, "lower_mileage", lang, reading=latest
-        )
+        text += "\n\n" + get_text_with_units(labels(context), "lower_mileage", lang, reading=latest)
     if len(text.encode("utf-16-le")) > 8192:
         await message.reply_text(get_text("review_long", lang))
         return
@@ -167,7 +166,7 @@ async def review_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         text = get_text("lubelogger_error", lang)
     else:
         text = (
-            get_text_with_units(context.bot_data, kind + "_saved", lang, **draft.fields)
+            get_text_with_units(labels(context), kind + "_saved", lang, **draft.fields)
             if saved
             else get_text(kind + "_queued", lang)
         )

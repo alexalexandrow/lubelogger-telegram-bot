@@ -20,6 +20,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.personal import labels
 from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
@@ -103,7 +104,7 @@ async def _submit_odometer(
         return
     if saved:
         await update.message.reply_text(
-            get_text_with_units(context.bot_data, "odometer_saved", lang, odometer=record.odometer)
+            get_text_with_units(labels(context), "odometer_saved", lang, odometer=record.odometer)
         )
     else:
         await update.message.reply_text(get_text("odometer_queued", lang))
@@ -114,7 +115,7 @@ async def begin_odo(
 ) -> int:
     context.user_data["odo_vehicle_override"] = vehicle_id
     await mileage_prompt(
-        update, context, lang, get_text_with_units(context.bot_data, "prompt_odometer", lang)
+        update, context, lang, get_text_with_units(labels(context), "prompt_odometer", lang)
     )
     return ODOMETER
 

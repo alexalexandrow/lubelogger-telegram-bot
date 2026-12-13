@@ -21,6 +21,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.personal import labels
 from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
@@ -145,7 +146,7 @@ def _fuel_saved_message(
 ) -> str:
     """Build the confirmation message for a saved fuel record."""
     return get_text_with_units(
-        context.bot_data,
+        labels(context),
         "fuel_saved",
         lang,
         liters=str(record.liters),
@@ -261,7 +262,7 @@ async def fuel_today_date_step(update: Update, context: ContextTypes.DEFAULT_TYP
         update,
         context,
         lang,
-        get_text_with_units(context.bot_data, "fuel_ask_odometer", lang),
+        get_text_with_units(labels(context), "fuel_ask_odometer", lang),
         edit=True,
     )
     return ODOMETER
@@ -283,7 +284,7 @@ async def fuel_date_step(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
     context.user_data["fuel_date"] = validated_date
     await mileage_prompt(
-        update, context, lang, get_text_with_units(context.bot_data, "fuel_ask_odometer", lang)
+        update, context, lang, get_text_with_units(labels(context), "fuel_ask_odometer", lang)
     )
     return ODOMETER
 
@@ -301,7 +302,7 @@ async def fuel_odometer_step(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
     context.user_data["fuel_odometer"] = value
     await prompt(
-        update, context, lang, get_text_with_units(context.bot_data, "fuel_ask_liters", lang)
+        update, context, lang, get_text_with_units(labels(context), "fuel_ask_liters", lang)
     )
     return LITERS
 
@@ -321,9 +322,7 @@ async def fuel_liters_step(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         return LITERS
 
     context.user_data["fuel_liters"] = value
-    await prompt(
-        update, context, lang, get_text_with_units(context.bot_data, "fuel_ask_cost", lang)
-    )
+    await prompt(update, context, lang, get_text_with_units(labels(context), "fuel_ask_cost", lang))
     return COST
 
 

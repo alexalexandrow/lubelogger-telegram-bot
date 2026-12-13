@@ -12,7 +12,7 @@ class Preferences(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
     favorite_vehicle: int | None = Field(default=None, gt=0, le=2**63 - 1)
     distance: Literal["km", "mi"] | None = None
-    volume: Literal["L", "gal", "imp gal"] | None = None
+    volume: Literal["L", "gal", "imp gal", "kWh"] | None = None
     currency: Literal["€", "$", "£", "₽", "CHF", "PLN"] | None = None
     confirm: bool = True
     timezone: str | None = None

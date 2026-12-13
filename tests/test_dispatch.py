@@ -603,3 +603,19 @@ async def test_favorite_and_active_are_independent(app: Application, tmp_path: P
     assert await store.get_active_vehicle(10) == 5
     await send(app, "menu:pref:clear", button=True)
     assert (await store.preferences(10)).favorite_vehicle is None
+
+
+async def test_unit_labels_isolated_between_users(app: Application, tmp_path: Path) -> None:
+    store = await settings_store(app, tmp_path)
+    await store.set_active_vehicle(11, 7)
+    await send(app, "/settings")
+    for field in ("distance", "volume", "currency"):
+        for _ in range(2):
+            await send(app, "menu:pref:unit:" + field, button=True)
+    app.bot_data["config_store"] = ConfigStore(str(tmp_path / "data.db"))
+    first = await send(app, "/fuel 30 5 10")
+    assert all(value in first["text"] for value in ("30 mi", "5.0 gal", "$2.000/gal"))
+    second = await send(app, "/fuel 30 5 10", chat=11, user=11)
+    assert all(value in second["text"] for value in ("30 km", "5.0 L", "€2.000/L"))
+    await confirm(app)
+    assert app.bot_data["lubelogger_client"].add_gas_record.await_args.args[1].fuel_consumed == 5

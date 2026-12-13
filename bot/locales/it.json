@@ -1,4 +1,9 @@
 {
+  "pref_labels": "Solo etichette. I valori non vengono convertiti. Tocca per cambiare.",
+  "pref_distance": "Distanza",
+  "pref_volume": "Volume",
+  "pref_currency": "Valuta",
+  "pref_default": "Predefinito",
   "pref_favorite": "Veicolo preferito",
   "pref_pin": "Salva n. {vehicle}",
   "pref_use": "Usa n. {vehicle}",

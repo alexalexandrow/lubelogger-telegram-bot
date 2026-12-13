@@ -20,6 +20,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.personal import labels
 from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
@@ -88,7 +89,7 @@ async def _submit_service_record(
     if saved:
         await update.message.reply_text(
             get_text_with_units(
-                context.bot_data,
+                labels(context),
                 "service_saved",
                 lang,
                 description=record.description,
@@ -108,7 +109,7 @@ async def begin_service(
         update,
         context,
         lang,
-        get_text_with_units(context.bot_data, "service_prompt_odometer", lang),
+        get_text_with_units(labels(context), "service_prompt_odometer", lang),
     )
     return ODOMETER
 
@@ -182,7 +183,7 @@ async def service_description(update: Update, context: ContextTypes.DEFAULT_TYPE
 
     context.user_data["service_description"] = text
     await prompt(
-        update, context, lang, get_text_with_units(context.bot_data, "service_prompt_cost", lang)
+        update, context, lang, get_text_with_units(labels(context), "service_prompt_cost", lang)
     )
     return COST
 

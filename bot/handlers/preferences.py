@@ -38,6 +38,7 @@ async def settings_command(
     if notice:
         lines.append(notice)
     rows = [[InlineKeyboardButton(get_text("menu_lang", lang), callback_data="menu:lang")]]
+    rows.append([button(get_text("pref_units", lang), "units")])
     if active and active != favorite:
         rows.append([button(get_text("pref_pin", lang, vehicle=active), f"pin:{active}")])
     if favorite:
@@ -55,6 +56,27 @@ async def preference_action(
     user = update.effective_user.id
     lang = await store.get_language(user)
     prefs = await store.preferences(user)
+    if action == "units" or action.startswith("unit:"):
+        options = {
+            "distance": (None, "km", "mi"),
+            "volume": (None, "L", "gal", "imp gal", "kWh"),
+            "currency": (None, "€", "$", "£", "₽", "CHF", "PLN"),
+        }
+        field = action.partition(":")[2]
+        if field in options:
+            choices = options[field]
+            value = choices[(choices.index(getattr(prefs, field)) + 1) % len(choices)]
+            prefs = prefs.updated(**{field: value})
+            await store.save_preferences(user, prefs)
+        rows = []
+        for key in options:
+            label = get_text("pref_" + key, lang)
+            current = getattr(prefs, key) or get_text("pref_default", lang)
+            rows.append([button(f"{label} · {current} ↻", "unit:" + key)])
+        await show(
+            update, get_text("pref_labels", lang), lang, InlineKeyboardMarkup(rows), back="settings"
+        )
+        return
     if action == "clear":
         await store.save_preferences(user, prefs.updated(favorite_vehicle=None))
         await settings_command(update, context)

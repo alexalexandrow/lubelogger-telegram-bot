@@ -6,6 +6,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatType, ParseMode
 from telegram.ext import ContextTypes
 
+from bot.handlers.personal import labels
 from bot.i18n import get_text, get_text_with_units
 from bot.middleware.group_guard import group_choice
 from bot.services.assistance import last_mileage
@@ -147,7 +148,7 @@ async def mileage_prompt(
         if latest:
             context.user_data["draft_mileage"] = latest
             text += "\n" + get_text_with_units(
-                context.bot_data, "reuse_mileage", lang, reading=latest
+                labels(context), "reuse_mileage", lang, reading=latest
             )
     await prompt(update, context, lang, text, edit=edit)
 

@@ -6,6 +6,7 @@ from telegram import Update
 from telegram.ext import ContextTypes, ConversationHandler
 
 from bot.handlers import fuel, odometer, service
+from bot.handlers.personal import labels
 from bot.handlers.review import issue
 from bot.handlers.screens import mileage_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
@@ -55,7 +56,7 @@ async def resume(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
         return ConversationHandler.END
     context.user_data.update({k: fields[k] for k in keys})
     state, key = _STEPS[keys[-1]]
-    text = get_text_with_units(context.bot_data, key, lang)
+    text = get_text_with_units(labels(context), key, lang)
     if state in (fuel.ODOMETER, service.ODOMETER, odometer.ODOMETER):
         await mileage_prompt(update, context, lang, text)
         return state

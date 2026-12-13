@@ -1,4 +1,9 @@
 {
+  "pref_labels": "Labels only. Values are never converted. Tap to cycle.",
+  "pref_distance": "Distance",
+  "pref_volume": "Volume",
+  "pref_currency": "Currency",
+  "pref_default": "Default",
   "pref_favorite": "Favorite vehicle",
   "pref_pin": "Favorite #{vehicle}",
   "pref_use": "Use #{vehicle}",

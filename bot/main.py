@@ -22,6 +22,7 @@ from bot.config import BotConfig, load_config
 from bot.exceptions import ConfigurationError
 from bot.handlers.help import help_command
 from bot.handlers.menu import menu_callback
+from bot.handlers.personal import load_personal
 from bot.handlers.preferences import settings_command
 from bot.handlers.query import last_command, queue_command, status_command
 from bot.handlers.records import cancel_record, guard_prompt, records
@@ -130,6 +131,7 @@ class _SecretFormatter(logging.Formatter):
 def register_handlers(app: Application, config: BotConfig) -> None:
     auth = create_auth_filter(config.allowed_user_ids)
     app.add_handler(TypeHandler(Update, GroupGuard(config)), group=-100)
+    app.add_handler(TypeHandler(Update, load_personal), group=-90)
     app.add_handler(CallbackQueryHandler(guard_prompt, pattern=r"^fuel_"), group=-2)
     app.add_handler(TypeHandler(Update, invalidate), group=-4)
     app.add_handler(
