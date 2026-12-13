@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.5] - 2026-12-13
+
+### Changed
+
+- Translate the interface, private reports and delivery notices into Polish with typed tak and nie.
+
+[Compare with 1.12.4](https://github.com/alexalexandrow/odobot/compare/v1.12.4...v1.12.5)
+
 ## [1.12.4] - 2026-12-13
 
 ### Changed
@@ -1093,7 +1101,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.4...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.5...main
+[1.12.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.5
 [1.12.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.4
 [1.12.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.3
 [1.12.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.2

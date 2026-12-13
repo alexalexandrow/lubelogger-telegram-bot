@@ -6,4 +6,5 @@ SUPPORTED_LANGUAGES = {
     "ru": "Русский",
     "lv": "Latviešu",
     "de": "Deutsch",
+    "pl": "Polski",
 }
