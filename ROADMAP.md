@@ -346,10 +346,8 @@ The rename preserved the existing repository and history.
 
 ## v1.12.x · Localization
 
-This brings the former v2.5 plan forward. English and Italian are available
-today through `/lang`. Each has 203 message keys in v1.11.8. English is
-the fallback. The six new languages below are proposed in delivery order.
-Russian and Latvian come first for the existing installation in Latvia.
+English is the fallback. Russian and Latvian joined Italian and English in block B.
+Use `/lang` to change the language for your account.
 
 ### A · Language infrastructure
 
@@ -361,6 +359,8 @@ Russian and Latvian come first for the existing installation in Latvia.
 | [1.12.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.1) · shipped | Run CI for every registered locale. Reject missing, extra, empty or duplicate keys and incompatible placeholders. Verify English fallback. |
 
 ### B · Russian and Latvian
+
+**Block B complete.** Russian and Latvian include guided answers and embedded PDF fonts.
 
 | Target | Acceptance check |
 | --- | --- |

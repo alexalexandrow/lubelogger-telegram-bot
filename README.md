@@ -97,7 +97,7 @@ to the menu or choosing **Cancel** discards unfinished input. Saved and
 queued records are unaffected. Use the latest prompt for fuel answers.
 
 At startup the bot registers the same commands used by `/help`. Telegram
-uses its client language for the command list (Italian or English fallback).
+uses its client language for the command list (English fallback).
 `/lang` controls the bot's replies and buttons separately. If registration
 fails, typed commands remain available.
 
@@ -158,7 +158,7 @@ or forbidden favorite is rejected.
 | `/status` | Check LubeLogger connectivity and queue status |
 | `/queue` | Show your pending records and failures requiring review |
 | `/settings` | Manage private preferences |
-| `/lang` | Change bot language (English / Italian) |
+| `/lang` | Choose English, Italian, Russian or Latvian |
 | `/cancel` | Cancel active conversation |
 | `/resume` | Recover your private draft after a restart |
 
@@ -443,13 +443,13 @@ The full suite must cover all measured statements and branches in `bot/`.
 
 The [Telegram dispatch tests](tests/test_dispatch.py) use a local Bot API
 transport, simulated LubeLogger responses and temporary SQLite databases.
-Run `uv run --locked pytest tests/test_dispatch.py` to check English and
-Italian navigation, group permissions and delivery after an outage.
+Run `uv run --locked pytest tests/test_dispatch.py` to check localized
+navigation, group permissions and delivery after an outage.
 These tests require no bot token or live NAS.
 
 ### Adding a language
 
-English and Italian are available through `/lang`. The
+English, Italian, Russian and Latvian are available through `/lang`. The
 [v1.12.x localization plan](ROADMAP.md#v112x--localization) lists proposed languages.
 
 Register the two-letter code and native name in [the registry](bot/languages.py).
