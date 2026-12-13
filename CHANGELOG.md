@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-13
+
+### Added
+
+- Exercise v1.0.0 and v1.1.14 SQLite upgrades locally. Require preferences, drafts, notification targets and queue state to survive release rollback tests.
+
+[Compare with 1.9.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.0...v1.9.1)
+
 ## [1.9.0] - 2026-12-13
 
 ### Added
@@ -771,7 +779,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.0...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.1...main
+[1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.1
 [1.9.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.0
 [1.8.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.2
 [1.8.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.1

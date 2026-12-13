@@ -2,13 +2,33 @@
 
 import asyncio
 import sys
+from pathlib import Path
 
 from bot.services.config_store import ConfigStore
 from bot.services.database import get_db, init_db
 from bot.services.queue_service import QueueService
 
 PATH = "/data/bot.db" if sys.argv[2:] == ["--app-db"] else "/data/rollback-test.db"
+if "--temporary-dir" in sys.argv:
+    PATH = str(Path(sys.argv[-1]) / "test.db")
 PAYLOAD = '{"date":"2026-01-01","odometer":12345}'
+
+
+async def modern_state(store: ConfigStore, write: bool) -> None:
+    # Import only on the candidate. Legacy images predate these modules.
+    from bot.models.preferences import Preferences
+    from bot.services.notifications import Subscriptions
+
+    subscriptions = Subscriptions(PATH)
+    preferences = Preferences(timezone="Europe/Riga", volume="kWh", favorite_vehicle=42)
+    state = {"until": 12345, "seen": {"1": ["2026-01-01", 100]}, "quiet": [22, 7]}
+    if write:
+        await store.save_preferences(7, preferences)
+        await store.put_draft(7, "probe", PAYLOAD)
+        assert await subscriptions.save(7, 42, state, None)
+    assert await store.preferences(7) == preferences
+    assert await store.get_draft(7) == PAYLOAD
+    assert await subscriptions.all() == [(7, 42, state)]
 
 
 async def probe(stage: str) -> None:
@@ -24,6 +44,9 @@ async def probe(stage: str) -> None:
                 await queue.increment_retry(item)
             if retries == 0:
                 await queue.mark_sent(item)
+            elif retries == 2 and "--v1-0" in sys.argv:
+                # v1.0 records terminal failure separately from the retry count.
+                await queue.mark_failed(item)
     elif stage == "verify":
         assert await store.get_language(7) == "it"
         assert await store.get_active_vehicle(7) == 42
@@ -31,6 +54,7 @@ async def probe(stage: str) -> None:
         assert await store.get_language(7) == "it"
         assert await store.get_active_vehicle(7) == 42
         await store.set_active_vehicle(7, 81)
+        await modern_state(store, write=True)
         # Simulate a future preference stored outside the legacy writer's row.
         async with get_db(PATH) as db:
             await db.execute("CREATE TABLE probe_preferences (user_id INTEGER, unit TEXT)")
@@ -42,6 +66,7 @@ async def probe(stage: str) -> None:
         await store.set_active_vehicle(7, 99)
         await queue.enqueue(7, 99, "odometer", PAYLOAD)
     elif stage == "restore":
+        await modern_state(store, write=False)
         assert await store.get_active_vehicle(7) == 99
         assert await store.get_language(7) == "en"
         async with get_db(PATH) as db:
