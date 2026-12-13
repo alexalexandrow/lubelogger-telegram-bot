@@ -153,3 +153,33 @@ async def test_mileage_retries(app: Application) -> None:
     assert await odometer.cancel(update, ctx) == ConversationHandler.END
     assert not ctx.user_data
     update.message.reply_text.assert_awaited_once_with(get_text("conversation_cancelled", "en"))
+
+
+@pytest.mark.parametrize("case", ["offline", "api", "empty"])
+async def test_vehicle_failures(app: Application, case: str) -> None:
+    from bot.exceptions import LubeLoggerUnreachableError
+
+    client = app.bot_data["lubelogger_client"]
+    store = app.bot_data["config_store"]
+    client.get_vehicles.return_value = []
+    client.get_vehicles.side_effect = {
+        "api": LubeLoggerApiError(403, "private"),
+        "offline": LubeLoggerUnreachableError("offline"),
+        "empty": None,
+    }[case]
+    expected = {
+        "api": "lubelogger_error",
+        "offline": "lubelogger_unreachable",
+        "empty": "no_vehicles",
+    }[case]
+    assert get_text(expected, "en") in (await send(app, "/vehicle"))["text"]
+    answer = await send(app, "vehicle:8", button=True)
+    if case == "offline":
+        store.set_active_vehicle.assert_awaited_once_with(10, 8)
+        assert "Vehicle #8" in answer["text"]
+    else:
+        store.set_active_vehicle.assert_not_awaited()
+        assert (
+            get_text("vehicle_not_found" if case == "empty" else "lubelogger_error", "en")
+            in answer["text"]
+        )
