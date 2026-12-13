@@ -1,4 +1,6 @@
 {
+  "report_consumption": "Consumo",
+  "report_gap": "Nessun intervallo completo tra pieni.",
   "help_report": "Rapporto privato delle spese",
   "help_hint_report": "Mostra i totali del veicolo attivo.",
   "report_title": "Veicolo n. {vehicle} · {period}",

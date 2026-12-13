@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-13
+
+### Added
+
+- Use weighted full-tank intervals including partial purchases. Break the calculation at missed entries, incompatible units and mileage resets.
+
+[Compare with 1.6.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.2...v1.6.3)
+
 ## [1.6.2] - 2026-12-13
 
 ### Added
@@ -651,7 +659,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.2...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.3...main
+[1.6.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3
 [1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.2
 [1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.1
 [1.6.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.0

@@ -10,7 +10,7 @@ from bot.handlers.access import active_vehicle
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
-from bot.services.analytics import Entry, history, totals
+from bot.services.analytics import Entry, consumption, history, totals
 from bot.units import get_display_units
 
 KINDS = ("fuel", "service")
@@ -23,6 +23,12 @@ def summary(rows: list[Entry], lang: str) -> list[str]:
     missing = sum(r.cost is None for r in rows)
     if missing:
         parts.append(f"{get_text('report_incomplete', lang)} · {missing}")
+    rates = consumption(rows)
+    for unit, rate in rates.items():
+        label = get_text("report_consumption", lang)
+        parts.append(f"{label} · {rate:.2f} {unit.volume}/100 {unit.distance}")
+    if not rates and any(r.kind == "fuel" for r in rows):
+        parts.append(get_text("report_gap", lang))
     return parts or [get_text("report_empty", lang)]
 
 

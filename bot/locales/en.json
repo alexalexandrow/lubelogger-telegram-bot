@@ -1,4 +1,6 @@
 {
+  "report_consumption": "Consumption",
+  "report_gap": "No complete full-tank interval.",
   "help_report": "Private spending report",
   "help_hint_report": "Show totals for your current vehicle.",
   "report_title": "Vehicle #{vehicle} · {period}",

@@ -71,3 +71,52 @@ def totals(rows: list[Entry]) -> dict[tuple[str, str], Decimal]:
             key = r.kind, r.units.currency
             result[key] = result.get(key, Decimal(0)) + r.cost
     return result
+
+
+@dataclass(frozen=True)
+class Interval:
+    units: DisplayUnits
+    distance: Decimal
+    volume: Decimal
+    cost: Decimal | None
+
+
+def intervals(rows: list[Entry]) -> list[Interval]:
+    """Close each interval on a full tank. Never bridge a gap or counter reset."""
+    result = []
+    start: Entry | None = None
+    last = Decimal(0)
+    volume = Decimal(0)
+    cost: Decimal | None = Decimal(0)
+    for row in rows:
+        if row.kind != "fuel":
+            continue
+        if row.mileage is None:
+            start = None
+            continue
+        if (
+            row.missed
+            or row.mileage < last
+            or not row.volume
+            or (start and row.units != start.units)
+        ):
+            start = None
+        last = row.mileage
+        if start is not None and start.mileage is not None and row.volume:
+            volume += row.volume
+            cost = cost + row.cost if cost is not None and row.cost is not None else None
+            if row.full and row.mileage > start.mileage:
+                result.append(Interval(row.units, row.mileage - start.mileage, volume, cost))
+        if row.full:
+            start = row
+            volume = Decimal(0)
+            cost = Decimal(0)
+    return result
+
+
+def consumption(rows: list[Entry]) -> dict[DisplayUnits, Decimal]:
+    groups: dict[DisplayUnits, tuple[Decimal, Decimal]] = {}
+    for segment in intervals(rows):
+        quantity, distance = groups.get(segment.units, (Decimal(0), Decimal(0)))
+        groups[segment.units] = (quantity + segment.volume, distance + segment.distance)
+    return {u: 100 * q / d for u, (q, d) in groups.items()}

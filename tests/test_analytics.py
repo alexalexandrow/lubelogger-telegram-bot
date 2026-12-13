@@ -22,3 +22,22 @@ def entry(odo: int, cost: object = 5, **kwargs: object) -> Entry:
 def test_currency_and_missing_cost() -> None:
     rows = [entry(10, "1,1"), entry(20, "0.20"), entry(30, 4, currency="$"), entry(40, "NaN")]
     assert totals(rows) == {("fuel", "€"): Decimal("1.30"), ("fuel", "$"): Decimal(4)}
+
+
+def test_full_intervals_and_gaps() -> None:
+    from bot.services.analytics import consumption
+
+    assert consumption([entry(100), entry(200, isFillToFull=False), entry(500)]) == {
+        DisplayUnits(): 5
+    }
+    assert consumption([entry(100), entry(300, missedFuelUp=True)]) == {}
+    assert consumption([entry(100), entry(300, missedFuelUp=True), entry(400)]) == {
+        DisplayUnits(): 10
+    }
+    assert consumption([entry(100), entry(100)]) == {}
+    assert consumption([entry(100), entry(15)]) == {}
+    assert consumption([entry(100), entry(200, volumeUnit="gal")]) == {}
+    assert (
+        consumption([entry(100), entry(150, fuelConsumed=None, isFillToFull=False), entry(400)])
+        == {}
+    )
