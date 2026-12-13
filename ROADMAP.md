@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.11.6](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.6).**
+**Released through [v1.11.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.7).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization expands in
@@ -333,7 +333,7 @@ for the retained upstream branch and rollback images.
 
 | Target | Acceptance check |
 | --- | --- |
-| 1.11.7 | Document architecture, contributions and release checks. |
+| [1.11.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.7) · shipped | Document architecture, contributions and release checks. |
 | 1.11.8 | Verify independent builds, registry, notices, rollback and installation links. |
 
 Leaving the GitHub fork network requires a separate owner decision.

@@ -95,3 +95,25 @@ preferences in a separate table if they must survive a rollback to 1.1.
 The probe exercises this design with a test-only table. Before a production
 rollback, preserve the current dataset and check pending entries against
 LubeLogger before restoring an older snapshot.
+
+## Interface and read-only features
+
+- The [command catalog](../bot/command_catalog.py) supplies Telegram menu
+  descriptions and help. [Routing](../bot/main.py) and the
+  [conversation exits](../bot/handlers/records.py) must agree when a
+  command interrupts a draft. [Screens](../bot/handlers/screens.py) add
+  private navigation. Group replies omit that navigation.
+- [PersonalApplication](../bot/handlers/personal.py) scopes the user's
+  calendar to one update and restores it even after an exception.
+  [Preferences](../bot/models/preferences.py) control display overrides.
+- [Analytics](../bot/services/analytics.py) reads vehicle records for
+  [reports](../bot/handlers/report.py) and [exports](../bot/handlers/export.py).
+  [PDF rendering](../bot/services/pdf.py) uses the bundled Vera fonts
+  and an in-memory buffer. These reads bypass the write queue.
+- [Notifications](../bot/services/notifications.py) checks explicit
+  subscriptions every 15 minutes. It combines reports and
+  [reminder data](../bot/services/reminders.py) for private delivery.
+- [Source and license commands](../bot/handlers/help.py) use the version,
+  repository and license in [project metadata](../pyproject.toml). The
+  [archive step](../.github/scripts/archive-images.sh) packages the tagged
+  Git tree and publishes its checksum alongside the two image archives.

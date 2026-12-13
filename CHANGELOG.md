@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.11.7] - 2026-12-13
+
+### Changed
+
+- Document Telegram dispatch, personal context, reporting, notifications and maintainer checks.
+
+[Compare with 1.11.6](https://github.com/alexalexandrow/odobot/compare/v1.11.6...v1.11.7)
+
 ## [1.11.6] - 2026-12-13
 
 ### Changed
@@ -1037,7 +1045,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.6...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.7...main
+[1.11.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.7
 [1.11.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.6
 [1.11.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.5
 [1.11.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.4
