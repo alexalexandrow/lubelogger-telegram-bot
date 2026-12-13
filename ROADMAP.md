@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.8.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.2).**
+**Released through [v1.9.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -221,9 +221,23 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.9.x · Release preparation
 
-Review security, performance and database compatibility. Test upgrades from
-early 1.x releases. Repeat the catalog tests against the current TrueNAS
-library, refresh documentation and assemble the submission evidence.
+### A · Security and performance
+
+| Release | Acceptance check |
+| --- | --- |
+| [1.9.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.0) · shipped | Audit runtime dependencies and authorization, measure subscription lookup and bound redundant API calls. |
+
+### B · Upgrade compatibility
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.9.1 | Upgrade early 1.x data, roll back and re-upgrade while preserving queue state and modern user data. |
+
+### C · Catalog evidence
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.9.2 | Validate the current TrueNAS library, refresh deployment guidance and assemble evidence and remaining live checks. |
 
 ## v2.0.x · TrueNAS Community catalog
 

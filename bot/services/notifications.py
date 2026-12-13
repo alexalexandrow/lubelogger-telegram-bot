@@ -3,6 +3,7 @@
 import json
 import logging
 import re
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -13,7 +14,7 @@ from bot.handlers.report import KINDS, summary
 from bot.i18n import get_text
 from bot.services.analytics import history, select_period
 from bot.services.database import get_db
-from bot.services.reminders import reminders
+from bot.services.reminders import Reminder, reminders
 from bot.units import get_display_units
 
 
@@ -53,7 +54,12 @@ class Subscriptions:
         if args == ["off"]:
             await self.save(user, vehicle, None, None)
             return "notify_off"
-        current = next((s for u, v, s in await self.all() if (u, v) == (user, vehicle)), None)
+        async with get_db(self.path) as db:
+            rows = await db.execute_fetchall(
+                "SELECT options FROM notifications_v1 WHERE user_id=? AND vehicle_id=?",
+                (user, vehicle),
+            )
+        current = json.loads(rows[0][0]) if rows else None
         data = dict(current or {})
         if args == ["on"]:
             data["until"] = 0
@@ -95,8 +101,21 @@ class Subscriptions:
         return "notify_saved"
 
 
+@dataclass
+class Poll:
+    """Share only raw server data within a single polling cycle."""
+
+    down: bool | None = None
+    items: dict[int, list[Reminder]] = field(default_factory=dict)
+
+
 async def deliver(
-    context: ContextTypes.DEFAULT_TYPE, user: int, vehicle: int, state: dict, now: datetime
+    context: ContextTypes.DEFAULT_TYPE,
+    user: int,
+    vehicle: int,
+    state: dict,
+    now: datetime,
+    poll: Poll | None = None,
 ) -> None:
     data = context.bot_data
 
@@ -129,15 +148,20 @@ async def deliver(
         state = changed
         return True
 
+    poll = poll or Poll()
     if state.get("outages"):
-        down = not await client.health_check()
+        if poll.down is None:
+            poll.down = not await client.health_check()
+        down = poll.down
         if down != state.get("down", False):
             text = get_text("notify_down" if down else "notify_up", lang, vehicle=vehicle)
             if not await send({**state, "down": down}, text):
                 return
         if down:
             return
-    items = await reminders(client, vehicle)
+    if vehicle not in poll.items:
+        poll.items[vehicle] = await reminders(client, vehicle)
+    items = poll.items[vehicle]
     seen = state.get("seen", {})
     for item in items:
         key = str(item.identifier)
@@ -162,8 +186,9 @@ async def deliver(
 
 async def notify(context: ContextTypes.DEFAULT_TYPE) -> None:
     now = datetime.now(UTC)
+    poll = Poll()
     for user, vehicle, state in await context.bot_data["subscriptions"].all():
         try:
-            await deliver(context, user, vehicle, state, now)
+            await deliver(context, user, vehicle, state, now, poll)
         except Exception:
             logging.getLogger(__name__).warning("Notification check failed, retrying next cycle")

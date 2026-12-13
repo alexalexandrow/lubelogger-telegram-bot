@@ -1011,3 +1011,32 @@ async def test_history_extra(app: Application, kind: str) -> None:
     assert "Annual" in text and "23.40" in text and "private" not in text
     await send(app, "/history@log_bot " + kind, chat=-101)
     client.history.assert_awaited_once_with(5, kind)
+
+
+async def test_poll_scoping(app: Application, tmp_path: Path) -> None:
+    from types import SimpleNamespace
+
+    from bot.services.notifications import Subscriptions, notify
+
+    await settings_store(app, tmp_path)
+    subs = Subscriptions(str(tmp_path / "data.db"))
+    data = app.bot_data
+    data.update(
+        default_zone="UTC",
+        subscriptions=subs,
+        allowed_user_ids={10, 11, 12},
+        vehicle_access={10: [5], 11: [5], 12: [6], 13: [5]},
+    )
+    ctx = SimpleNamespace(bot_data=data, bot=AsyncMock())
+    client = data["lubelogger_client"]
+    client.reminders.return_value = [dict(id=1, metric="date", duedate="2000-01-02")]
+    client.health_check.return_value = True
+    for user in range(10, 14):
+        await subs.save(user, 5, dict(until=0, outages=True), None)
+    await notify(ctx)
+    client.reminders.assert_awaited_once_with(5)
+    client.health_check.assert_awaited_once()
+    assert [c.kwargs["chat_id"] for c in ctx.bot.send_message.await_args_list] == [10, 11]
+    await notify(ctx)
+    assert client.reminders.await_count == 2
+    assert ctx.bot.send_message.await_count == 2
