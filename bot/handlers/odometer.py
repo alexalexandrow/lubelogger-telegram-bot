@@ -20,6 +20,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import OdometerRecordPayload
@@ -86,6 +87,8 @@ async def _submit_odometer(
         await update.message.reply_text(get_text("invalid_odometer", lang))
         return
 
+    if await stage(update.message, context, record, user_id, vehicle_id, lang):
+        return
     payload = OdometerRecordPayload.from_validated(record)
     try:
         saved = await submit_record(

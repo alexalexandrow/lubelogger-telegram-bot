@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-13
+
+### Added
+
+- Review and confirm private guided and one-line submissions. Bind each confirmation to a single message and reject repeated or unrelated taps. Group one-line writes remain direct.
+
+[Compare with 1.4.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.1...v1.4.2)
+
 ## [1.4.1] - 2026-12-13
 
 ### Added
@@ -475,7 +483,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.2...main
+[1.4.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.2
 [1.4.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.1
 [1.4.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.0
 [1.3.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.7

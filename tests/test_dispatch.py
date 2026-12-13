@@ -315,6 +315,9 @@ async def test_offline_round_trip(
     else:
         await send(app, "/start")
         reply = await send(app, f"/{command}@log_bot {args}", chat=-1001)
+    if guided:
+        write.assert_not_awaited()
+        reply = await confirm(app)
     assert reply["text"] == get_text(("fuel" if kind == "gas" else kind) + "_queued", lang)
     assert not app.user_data[10]
     write.assert_awaited_once()
@@ -380,7 +383,30 @@ async def test_real_menu_to_online_record_and_stale_prompt(app: Application, lan
     await tap("add_odo")
     response = await send(app, "45900")
     assert "45900" in response["text"]
+    await tap("review_save")
     client.add_odometer_record.assert_awaited_once()
     client.add_gas_record.assert_not_awaited()
     app.bot_data["queue_service"].enqueue.assert_not_awaited()
+    assert not app.user_data[10]
+
+
+async def confirm(app: Application, action: str = "save") -> dict[str, Any]:
+    draft, message_id = app.user_data[10]["review"]
+    return await send(app, f"review:{draft.token}:{action}", button=True, message_id=message_id)
+
+
+async def test_review_scope_and_replay(app: Application) -> None:
+    await send(app, "/odo 123")
+    draft, message_id = app.user_data[10]["review"]
+    data = f"review:{draft.token}:save"
+    write = app.bot_data["lubelogger_client"].add_odometer_record
+    await send(app, data, button=True, user=11, chat=11)
+    await send(app, data, button=True, message_id=999)
+    write.assert_not_awaited()
+    await confirm(app)
+    await send(app, data, button=True, message_id=message_id)
+    write.assert_awaited_once()
+    await send(app, "/odo 124")
+    await confirm(app, "cancel")
+    write.assert_awaited_once()
     assert not app.user_data[10]

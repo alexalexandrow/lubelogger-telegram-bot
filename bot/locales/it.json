@@ -1,4 +1,7 @@
 {
+  "review_save": "Conferma e salva",
+  "review_expired": "Questo riepilogo non è più attivo.",
+  "review_ready": "Dati del rifornimento inseriti.",
   "review_title": "Riepilogo · {kind} · Veicolo n. {vehicle}",
   "field_date": "Data",
   "field_odometer": "Chilometraggio",

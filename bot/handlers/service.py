@@ -20,6 +20,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import ServiceRecordPayload
@@ -69,6 +70,8 @@ async def _submit_service_record(
 ) -> None:
     """Submit a validated service record or queue it when offline."""
     user_id = update.effective_user.id
+    if await stage(update.message, context, record, user_id, vehicle_id, lang):
+        return
     payload = ServiceRecordPayload.from_validated(record)
 
     try:

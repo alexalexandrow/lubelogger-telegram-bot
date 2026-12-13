@@ -21,6 +21,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, prompt
 from bot.i18n import get_text, get_text_with_units
 from bot.models.payloads import GasRecordPayload
@@ -162,6 +163,8 @@ async def _submit_fuel_record(
     reply_message: Message,
 ) -> None:
     """Submit fuel, reconcile ambiguous writes, or enqueue when offline."""
+    if await stage(reply_message, context, record, user_id, vehicle_id, lang):
+        return
     payload = GasRecordPayload.from_validated(record)
     try:
         saved = await submit_record(
@@ -498,7 +501,7 @@ async def fuel_missed_fuel_up_callback(
         _clear_fuel_context(context)
         return ConversationHandler.END
 
-    await query.edit_message_text(get_text("fuel_submitting", lang))
+    await query.edit_message_text(get_text("review_ready", lang))
     missed_fuel_up = query.data == FUEL_MISSED_YES_CALLBACK
     return await _finish_fuel_record(
         context,
