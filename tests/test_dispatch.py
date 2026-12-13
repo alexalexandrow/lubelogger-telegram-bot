@@ -59,7 +59,7 @@ async def app() -> AsyncIterator[Application]:
     config = BotConfig(
         telegram_bot_token="100:test",
         lubelogger_url="http://test",
-        allowed_user_ids=[10],
+        allowed_user_ids=[10, 11],
         _env_file=None,
     )
     register_handlers(app, config)
@@ -68,7 +68,7 @@ async def app() -> AsyncIterator[Application]:
     store.get_active_vehicle.return_value = 5
     app.bot_data.update(
         config_store=store,
-        allowed_user_ids=[10],
+        allowed_user_ids=[10, 11],
         lubelogger_client=AsyncMock(),
         queue_service=AsyncMock(),
     )
@@ -82,20 +82,29 @@ async def app() -> AsyncIterator[Application]:
     assert not transport.errors
 
 
-async def send(app: Application, text: str, *, button: bool = False) -> dict[str, Any]:
+async def send(
+    app: Application,
+    text: str,
+    *,
+    button: bool = False,
+    chat: int = 10,
+    user: int = 10,
+    message_id: int | None = None,
+) -> dict[str, Any]:
     transport = app.bot.request
+    sender = {**USER, "id": user}
     message = {
-        "message_id": len(transport.sent),
-        "chat": {"type": "private", "id": 10},
+        "message_id": message_id if message_id is not None else len(transport.sent),
+        "chat": {"type": "private" if chat > 0 else "supergroup", "id": chat},
         "date": 1,
-        "from": USER,
+        "from": sender,
         "text": text,
     }
     data: dict[str, Any] = {"update_id": 1}
     if button:
         data["callback_query"] = {
             "id": "1",
-            "from": USER,
+            "from": sender,
             "chat_instance": "a",
             "message": {**message, "from": BOT},
             "data": text,
@@ -204,3 +213,44 @@ async def test_all_help_examples_are_read_only(app: Application, lang: str) -> N
         page = await send(app, "menu:help", button=True)
     assert not app.user_data[10]
     assert not app.bot_data["lubelogger_client"].mock_calls
+
+
+@pytest.mark.parametrize(("command", "action"), [("lang", "lang:it"), ("vehicle", "vehicle:5")])
+async def test_group_selector_owner_chat_message_and_replay(
+    app: Application, command: str, action: str
+) -> None:
+    from bot.models.responses import Vehicle
+
+    app.bot_data["lubelogger_client"].get_vehicles.return_value = [Vehicle(id=5)]
+    store = app.bot_data["config_store"]
+    page = await send(app, f"/{command}@log_bot", chat=-101)
+    data = "group:" + action
+    assert data in str(page["reply_markup"])
+    for user, chat, msg, value in [
+        (11, -101, 1, data),
+        (10, -102, 1, data),
+        (10, -101, 2, data),
+        (10, -101, 1, action),
+        (10, 10, 1, data),
+        (10, -101, 1, "group:vehicle:8"),
+        (10, -101, 1, "menu:card"),
+        (10, -101, 1, "add:fuel:5"),
+    ]:
+        await send(app, value, button=True, chat=chat, user=user, message_id=msg)
+    store.set_language.assert_not_awaited()
+    store.set_active_vehicle.assert_not_awaited()
+    assert len(app.bot.request.sent) == 1
+    for _ in range(2):
+        await send(app, data, button=True, chat=-101, message_id=1)
+    if command == "lang":
+        store.set_language.assert_awaited_once_with(10, "it")
+    else:
+        store.set_active_vehicle.assert_awaited_once_with(10, 5)
+    assert len(app.bot.request.sent) == 2
+
+
+async def test_group_selector_timeout(app: Application, monkeypatch: pytest.MonkeyPatch) -> None:
+    await send(app, "/lang@log_bot", chat=-123)
+    monkeypatch.setattr("bot.middleware.group_guard.monotonic", lambda: float("inf"))
+    await send(app, "group:lang:it", button=True, chat=-123)
+    app.bot_data["config_store"].set_language.assert_not_awaited()

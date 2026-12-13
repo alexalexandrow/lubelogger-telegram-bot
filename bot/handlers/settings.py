@@ -5,7 +5,7 @@ from __future__ import annotations
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, filters
 
-from bot.handlers.screens import show
+from bot.handlers.screens import selector, show
 from bot.i18n import get_text
 from bot.services.config_store import ConfigStore
 
@@ -35,11 +35,12 @@ async def lang_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         [InlineKeyboardButton(name, callback_data=f"lang:{code}")]
         for code, name in SUPPORTED_LANGUAGES.items()
     ]
-    await show(
+    await selector(
         update,
+        context,
         "Select language / Seleziona lingua:",
         lang,
-        reply_markup=InlineKeyboardMarkup(keyboard),
+        keyboard=InlineKeyboardMarkup(keyboard),
     )
 
 
@@ -53,7 +54,7 @@ async def lang_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         return
 
     await query.answer()
-    callback_data = query.data or ""
+    callback_data = (query.data or "").removeprefix("group:")
     lang_code = callback_data.split(":", 1)[1] if ":" in callback_data else ""
     if lang_code not in SUPPORTED_LANGUAGES:
         await show(update, get_text("invalid_language", "en"), "en", back="lang", edit=True)
@@ -77,5 +78,5 @@ def get_settings_handlers(
     return (
         CommandHandler("start", start_command, filters=auth_filter),
         CommandHandler("lang", lang_command, filters=auth_filter),
-        CallbackQueryHandler(lang_callback, pattern=r"^lang:(?:en|it)$"),
+        CallbackQueryHandler(lang_callback, pattern=r"^(?:group:)?lang:(?:en|it)$"),
     )

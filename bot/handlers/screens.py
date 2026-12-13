@@ -5,6 +5,7 @@ from telegram.constants import ChatType, ParseMode
 from telegram.ext import ContextTypes
 
 from bot.i18n import get_text
+from bot.middleware.group_guard import group_choice
 
 
 def menu_keyboard(lang: str) -> InlineKeyboardMarkup:
@@ -100,3 +101,16 @@ async def prompt(
 def clear_prompt(context: ContextTypes.DEFAULT_TYPE) -> None:
     context.user_data.pop("draft_prompt", None)
     context.user_data.pop("draft_back", None)
+
+
+async def selector(
+    update: Update,
+    context: ContextTypes.DEFAULT_TYPE,
+    text: str,
+    lang: str,
+    keyboard: InlineKeyboardMarkup,
+) -> None:
+    if update.effective_chat.type in (ChatType.GROUP, ChatType.SUPERGROUP):
+        await group_choice(update, context, text, keyboard)
+    else:
+        await show(update, text, lang, keyboard)

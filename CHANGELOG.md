@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.3.6] - 2026-12-13
+
+### Added
+
+- Limit group language and vehicle buttons to the original requester, message, chat and displayed choices. Consume successful selections once and expire pending prompts after 15 minutes.
+
+[Compare with 1.3.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.5...v1.3.6)
+
 ## [1.3.5] - 2026-12-13
 
 ### Added
@@ -443,7 +451,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.5...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.3.6...main
+[1.3.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.6
 [1.3.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.5
 [1.3.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.4
 [1.3.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.3.3

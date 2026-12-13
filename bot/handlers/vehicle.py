@@ -6,7 +6,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, filters
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerUnreachableError
-from bot.handlers.screens import show
+from bot.handlers.screens import selector, show
 from bot.i18n import get_text
 from bot.services.config_store import ConfigStore
 from bot.services.lubelogger_client import LubeLoggerClient
@@ -35,8 +35,12 @@ async def vehicle_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     keyboard = [
         [InlineKeyboardButton(v.display_name, callback_data=f"vehicle:{v.id}")] for v in vehicles
     ]
-    await show(
-        update, get_text("vehicle_prompt", lang), lang, reply_markup=InlineKeyboardMarkup(keyboard)
+    await selector(
+        update,
+        context,
+        get_text("vehicle_prompt", lang),
+        lang,
+        keyboard=InlineKeyboardMarkup(keyboard),
     )
 
 
@@ -50,7 +54,7 @@ async def vehicle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         return
 
     await query.answer()
-    callback_data = query.data or ""
+    callback_data = (query.data or "").removeprefix("group:")
     vehicle_id = int(callback_data.split(":", 1)[1])
 
     config_store: ConfigStore = context.bot_data["config_store"]
@@ -88,5 +92,5 @@ def get_vehicle_handlers(
     """Return the command and callback handlers for vehicle selection."""
     return (
         CommandHandler("vehicle", vehicle_command, filters=auth_filter),
-        CallbackQueryHandler(vehicle_callback, pattern=r"^vehicle:[1-9]\d*$"),
+        CallbackQueryHandler(vehicle_callback, pattern=r"^(?:group:)?vehicle:[1-9]\d*$"),
     )

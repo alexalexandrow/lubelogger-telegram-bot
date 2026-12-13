@@ -1,7 +1,7 @@
 """Access checks apply before Telegram dispatch, including inline buttons."""
 
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from pydantic import ValidationError
@@ -58,7 +58,9 @@ async def test_group_callback_and_private_access(config: BotConfig) -> None:
     update.effective_user.id = 10
     update.effective_chat = SimpleNamespace(type="group", id=-1002)
     guard = GroupGuard(config)
-    await guard(update, MagicMock())
+    update.callback_query.answer = AsyncMock()
+    with pytest.raises(ApplicationHandlerStop):
+        await guard(update, MagicMock())
     update.effective_chat.id = -1003
     with pytest.raises(ApplicationHandlerStop):
         await guard(update, MagicMock())
