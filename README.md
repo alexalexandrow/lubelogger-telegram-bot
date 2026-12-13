@@ -427,6 +427,9 @@ uv run --locked ruff format --check .
 bash .github/scripts/check-docs.sh
 ```
 
+See the [coverage and mutation guide](docs/testing.md) for the CI checks.
+The full suite must cover all measured statements and branches in `bot/`.
+
 The [Telegram dispatch tests](tests/test_dispatch.py) use a local Bot API
 transport, simulated LubeLogger responses and temporary SQLite databases.
 Run `uv run --locked pytest tests/test_dispatch.py` to check English and

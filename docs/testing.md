@@ -5,7 +5,7 @@ storage. CI tests Python 3.11 and 3.15. Download the corresponding coverage
 artifact within 14 days and open index.html locally.
 
 ```bash
-uv run --locked pytest --cov=bot --cov-branch --cov-report=term-missing \
+uv run --locked pytest --cov=bot --cov-branch --cov-fail-under=100 --cov-report=term-missing \
   --cov-report=html:htmlcov --cov-report=json:htmlcov/coverage.json
 ```
 
@@ -49,3 +49,33 @@ show zero missed statements and branches. The four baseline exclusions are
 unchanged. Python 3.11 counts 3,250 statements and 3.15 counts 3,226.
 
 Local Python 3.15 results with 595 passing tests covered 100.00% of lines, 100.00% of branches and 100.00% combined.
+
+### Block E · v1.10.22
+
+The [final CI run](https://github.com/alexalexandrow/lubelogger-telegram-bot/actions/runs/49132844341)
+passed on both interpreters. All 53 bot modules were measured, including
+830 branch outcomes. Four excluded lines belong to static type imports.
+Tests and development scripts are outside this metric. The Telegram library
+still warns about callback tracking with per-message mode disabled.
+
+CI enforces 100% combined coverage for the full suite. Focused test runs
+may omit the threshold. To check a committed change locally, generate the
+JSON report above, then run these commands from the repository root.
+Replace HEAD^ with the comparison commit for a larger change.
+
+```bash
+uv run --locked python scripts/check_changed_coverage.py HEAD^ htmlcov/coverage.json
+uv run --locked python scripts/check_mutations.py
+```
+
+The audit rejects missing modules, uncovered code and runtime exclusions.
+The diff check reports uncovered changed lines and branch origins. The
+mutation check first runs unmodified controls. It then changes one decision
+at a time in a temporary copy. All eight selected changes caused assertion
+failures. They exercise vehicle and queue authorization, duplicate delivery,
+consumption, cost, reminder deduplication and draft ownership. When a
+refactor removes a mutation target, update its exact match and confirm the
+test still detects the change. These eight probes sample critical behavior
+and do not establish exhaustive correctness.
+
+Local Python 3.15 results with 598 passing tests covered 100.00% of lines, 100.00% of branches and 100.00% combined.
