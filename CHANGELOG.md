@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.20] - 2026-12-13
+
+### Added
+
+- Identify uncovered statements and branches in added or modified bot code and reject changed modules absent from the coverage report.
+
+[Compare with 1.10.19](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.19...v1.10.20)
+
 ## [1.10.19] - 2026-12-13
 
 ### Added
@@ -947,7 +955,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.19...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.20...main
+[1.10.20]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.20
 [1.10.19]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.19
 [1.10.18]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.18
 [1.10.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.17

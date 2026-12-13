@@ -31,8 +31,7 @@ jobs:
         if: matrix.python == '3.15'
         run: bash .github/scripts/check-truenas.sh
       - run: uv sync --locked
-      - name: Check for dependency downgrades
-        if: matrix.python == '3.15'
+      - name: Resolve comparison commit
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
@@ -40,7 +39,11 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/* || -z "$BASE" || "$BASE" == 0000000000000000000000000000000000000000 ]]; then
             BASE=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)
           fi
-          git show "$BASE:uv.lock" > "$RUNNER_TEMP/base.lock"
+          echo "COVERAGE_BASE=$BASE" >> "$GITHUB_ENV"
+      - name: Check for dependency downgrades
+        if: matrix.python == '3.15'
+        run: |
+          git show "$COVERAGE_BASE:uv.lock" > "$RUNNER_TEMP/base.lock"
           uv run --locked python scripts/check_lock.py "$RUNNER_TEMP/base.lock"
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
@@ -48,6 +51,9 @@ jobs:
         run: >-
           uv run --locked pytest --cov=bot --cov-branch --cov-fail-under=100 --cov-report=term-missing
           --cov-report=html:htmlcov --cov-report=json:htmlcov/coverage.json
+      - name: Check changed statements and branches
+        if: always() && !cancelled() && hashFiles('htmlcov/coverage.json') != ''
+        run: python3 scripts/check_changed_coverage.py "$COVERAGE_BASE" htmlcov/coverage.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && !cancelled()
         with:
