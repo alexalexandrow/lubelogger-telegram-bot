@@ -469,6 +469,7 @@ backup validation in `bot/models/preferences.py` and typed answers in
 
 [alexalexandrow](https://github.com/alexalexandrow/odobot) maintains this fork independently.
 It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubelogger-telegram-bot).
+See [OdoBot branding](BRANDING.md) for icon use, attribution and naming independent builds.
 
 ## License
 

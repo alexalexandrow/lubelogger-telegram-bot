@@ -321,6 +321,9 @@ modified deployments and the transition after 1.11.3.
 
 ### C · Identity and maintenance
 
+**Block C complete.** See [branding](BRANDING.md) and [historical references](docs/release-recovery.md#historical-references)
+for the retained upstream branch and rollback images.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.11.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.5) · shipped | Document use of the name and icon, attribution and independent forks. |
