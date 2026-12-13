@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.17] - 2026-12-13
+
+### Added
+
+- Check currency conservation, partial charge aggregation and formula escaping with Hypothesis.
+
+[Compare with 1.10.16](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.16...v1.10.17)
+
 ## [1.10.16] - 2026-12-13
 
 ### Added
@@ -923,7 +931,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.16...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.17...main
+[1.10.17]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.17
 [1.10.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.16
 [1.10.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.15
 [1.10.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.14
