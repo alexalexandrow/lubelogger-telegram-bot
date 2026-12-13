@@ -741,3 +741,73 @@ async def test_revoked_entries_stay_pending_without_retries(tmp_path: Path) -> N
     client.add_odometer_record.assert_awaited_once()
     assert client.add_odometer_record.await_args.args[0] == 8
     assert all(item.retry_count == 0 for item in await queue.get_pending())
+
+
+async def test_export_import_requires_confirmation_and_preserves_identity(
+    app: Application, tmp_path: Path
+) -> None:
+    from html import unescape
+
+    store = await settings_store(app, tmp_path)
+    prefs = Preferences(
+        shortcuts=("fuel", "service"),
+        favorite_vehicle=8,
+        timezone="Europe/Riga",
+        confirm=False,
+        volume="imp gal",
+    )
+    await store.save_preferences(10, prefs, language="it")
+    page = await send(app, "menu:pref:export", button=True)
+    command = unescape(page["text"].split("<code>")[1].split("</code>")[0])
+    assert "user_id" not in command and "token" not in command
+    await store.save_preferences(10, Preferences(), language="en")
+    await send(app, command)
+    token, mid, _ = app.user_data[10]["restore"]
+    data = "menu:pref:apply:" + token
+    await send(app, data, button=True, chat=11, user=11, message_id=mid)
+    assert await store.preferences(11) == Preferences()
+    assert await store.preferences(10) == Preferences()
+    await send(app, data, button=True, message_id=mid)
+    assert await store.preferences(10) == prefs
+    assert await store.get_language(10) == "it"
+    assert await store.get_active_vehicle(10) == 5
+    await store.save_preferences(10, Preferences())
+    await send(app, data, button=True, message_id=mid)
+    assert await store.preferences(10) == Preferences()
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        '{"version":2,"language":"en","preferences":{}}',
+        '{"version":1,"language":"it","preferences":{"vehicle_access":{"10":[5]}}}',
+        '{"version":1,"language":"it","preferences":{"favorite_vehicle":8}}',
+        '{"version":1,"language":"it","preferences":{"timezone":"bad/zone"}}',
+        "junk",
+    ],
+)
+async def test_import_cannot_grant_access(app: Application, tmp_path: Path, data: str) -> None:
+    store = await settings_store(app, tmp_path)
+    app.bot_data["vehicle_access"] = {10: [5]}
+    reply = await send(app, "/settings import " + data)
+    assert "No changes" in reply["text"]
+    assert "restore" not in app.user_data[10]
+    assert await store.get_language(10) == "en"
+
+
+async def test_restore_rechecks_access_and_cancel(app: Application, tmp_path: Path) -> None:
+    from bot.models.preferences import PreferenceBackup
+
+    store = await settings_store(app, tmp_path)
+    backup = PreferenceBackup(version=1, language="it", preferences=Preferences(favorite_vehicle=9))
+    command = "/settings import " + backup.model_dump_json()
+    for cancel in (True, False):
+        await send(app, command)
+        token, mid, _ = app.user_data[10]["restore"]
+        if cancel:
+            await send(app, "menu:settings", button=True)
+        else:
+            app.bot_data["vehicle_access"] = {10: [5]}
+        await send(app, "menu:pref:apply:" + token, button=True, message_id=mid)
+        assert await store.preferences(10) == Preferences()
+        assert await store.get_language(10) == "en"

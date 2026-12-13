@@ -1,4 +1,10 @@
 {
+  "pref_export": "Export settings",
+  "pref_copy": "Copy this command to restore your settings in a private chat. Keep it private.",
+  "pref_import": "Replace your personal settings and language? Check the vehicle ID and confirmation mode.",
+  "pref_apply": "Apply settings",
+  "pref_invalid": "Invalid settings or inaccessible vehicle. No changes applied.",
+  "pref_applied": "Personal settings restored.",
   "pref_shortcuts": "Favorite actions",
   "pref_pick": "Choose actions to pin for your active vehicle.",
   "pref_zone": "Record time zone",

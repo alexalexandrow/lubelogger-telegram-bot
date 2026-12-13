@@ -101,10 +101,19 @@ class ConfigStore:
             )
             return Preferences.model_validate_json(rows[0][0]) if rows else Preferences()
 
-    async def save_preferences(self, user: int, preferences: Preferences) -> None:
+    async def save_preferences(
+        self, user: int, preferences: Preferences, *, language: str | None = None
+    ) -> None:
         async with get_db(self._db_path) as db:
             await db.execute(
                 "INSERT OR REPLACE INTO preferences_v1 VALUES (?,?)",
                 (user, preferences.model_dump_json()),
             )
+            if language is not None:
+                await db.execute(
+                    """INSERT INTO user_config(user_id,language,updated_at)
+                    VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+                    language=excluded.language,updated_at=excluded.updated_at""",
+                    (user, language, datetime.now(UTC).isoformat()),
+                )
             await db.commit()

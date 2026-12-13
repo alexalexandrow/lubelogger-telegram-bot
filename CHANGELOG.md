@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.5.9] - 2026-12-13
+
+### Added
+
+- Export a portable settings command. Validate language, preferences and favorite access before confirmation and again before committing the restore. Keep operator policies, credentials and active selection separate.
+
+[Compare with 1.5.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.8...v1.5.9)
+
 ## [1.5.8] - 2026-12-13
 
 ### Added
@@ -619,7 +627,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.8...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.9...main
+[1.5.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9
 [1.5.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.8
 [1.5.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.7
 [1.5.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.6

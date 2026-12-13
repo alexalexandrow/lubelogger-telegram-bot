@@ -119,6 +119,8 @@ async def invalidate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     if update.effective_chat.type != ChatType.PRIVATE:
         return
     query = update.callback_query
+    if not query or not (query.data or "").startswith("menu:pref:apply:"):
+        context.user_data.pop("restore", None)
     if (
         update.message
         and (update.message.text or "").lower().split("@")[0].split(" ")[0] == "/resume"

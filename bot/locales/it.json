@@ -1,4 +1,10 @@
 {
+  "pref_export": "Esporta impostazioni",
+  "pref_copy": "Copia questo comando per ripristinare le impostazioni in una chat privata. Non condividerlo.",
+  "pref_import": "Sostituire impostazioni personali e lingua? Verifica il veicolo e la modalità di conferma.",
+  "pref_apply": "Applica impostazioni",
+  "pref_invalid": "Impostazioni non valide o veicolo non accessibile. Nessuna modifica applicata.",
+  "pref_applied": "Impostazioni personali ripristinate.",
   "pref_shortcuts": "Azioni preferite",
   "pref_pick": "Scegli le azioni da fissare per il veicolo attivo.",
   "pref_zone": "Fuso orario delle registrazioni",

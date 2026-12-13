@@ -15,7 +15,7 @@ class Preferences(BaseModel):
     volume: Literal["L", "gal", "imp gal", "kWh"] | None = None
     currency: Literal["€", "$", "£", "₽", "CHF", "PLN"] | None = None
     confirm: bool = True
-    timezone: str | None = None
+    timezone: str | None = Field(default=None, max_length=96)
     shortcuts: tuple[Literal["fuel", "service", "odo"], ...] = Field(default=(), max_length=3)
 
     @field_validator("shortcuts")
@@ -31,7 +31,7 @@ class Preferences(BaseModel):
         if value is not None:
             try:
                 ZoneInfo(value)
-            except (ZoneInfoNotFoundError, ValueError) as exc:
+            except (ZoneInfoNotFoundError, ValueError, OSError) as exc:
                 raise ValueError("Unknown timezone") from exc
         return value
 
@@ -44,3 +44,12 @@ class Preferences(BaseModel):
 
     def updated(self, **changes: object) -> "Preferences":
         return Preferences.model_validate({**self.model_dump(), **changes})
+
+
+class PreferenceBackup(BaseModel):
+    """Portable values only. Chat, user and vehicle authorizations never travel."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    version: Literal[1]
+    language: Literal["en", "it"]
+    preferences: Preferences

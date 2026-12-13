@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.5.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.8).**
+**Released through [v1.5.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -141,7 +141,7 @@ and [corrections after submission](docs/record-corrections.md).
 | --- | --- |
 | [1.5.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.7) · shipped | Configure family chat membership and read-only or write access per group. |
 | [1.5.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.8) · shipped | Enforce per-user vehicle permissions on selection, queries, writes and retries. |
-| 1.5.9 | Export and restore validated personal preferences without transferring privileges. |
+| [1.5.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.9) · shipped | Export and restore validated personal preferences without transferring privileges. |
 
 ## v1.6.x · History and analytics
 
