@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.7] - 2026-12-13
+
+### Added
+
+- Calculate price per configured volume unit to three decimal places. Preserve the submitted total and quantity.
+
+[Compare with 1.4.6](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.6...v1.4.7)
+
 ## [1.4.6] - 2026-12-13
 
 ### Added
@@ -515,7 +523,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.6...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.7...main
+[1.4.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7
 [1.4.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.6
 [1.4.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.5
 [1.4.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.4

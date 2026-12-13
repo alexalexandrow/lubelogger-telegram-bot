@@ -1,6 +1,7 @@
 """Private record preview and review actions."""
 
 import asyncio
+from decimal import Decimal
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Message, Update
 from telegram.constants import ChatType
@@ -9,6 +10,7 @@ from telegram.ext import ContextTypes
 from bot.exceptions import LubeLoggerApiError
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
+from bot.models.validators import GasRecordModel
 from bot.services.assistance import duplicate_warning, last_mileage
 from bot.services.queue_service import submit_record
 from bot.units import DisplayUnits, get_display_units
@@ -19,7 +21,8 @@ def preview(draft: Draft, lang: str, units: DisplayUnits) -> str:
         "review_title", lang, kind=get_text("add_" + draft.kind, lang), vehicle=draft.vehicle
     )
     lines = [title, ""]
-    for field, value in draft.record().model_dump().items():
+    record = draft.record()
+    for field, value in record.model_dump().items():
         if isinstance(value, bool):
             value = get_text("fuel_yes_button" if value else "fuel_no_button", lang)
         elif field == "odometer":
@@ -29,6 +32,10 @@ def preview(draft: Draft, lang: str, units: DisplayUnits) -> str:
         elif field == "cost":
             value = f"{units.currency}{value}"
         lines.append(f"{get_text('field_' + field, lang)} · {value}")
+    if isinstance(record, GasRecordModel):
+        price = Decimal(str(record.cost)) / Decimal(str(record.liters))
+        shown = format(price, ".3f")
+        lines.append(f"{get_text('unit_price', lang)} · {units.currency}{shown}/{units.volume}")
     return "\n".join(lines)
 
 

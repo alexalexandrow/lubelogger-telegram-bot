@@ -41,3 +41,14 @@ def test_preview(lang: str) -> None:
     assert "field_" not in text
     service = ServiceRecordModel(odometer=42, description="Oil & filter", cost=19)
     assert service.description in preview(Draft.create(10, 10, 8, service), lang, DisplayUnits())
+
+
+@pytest.mark.parametrize(("total", "shown"), [(0, "0.000"), (10, "3.333"), (20, "6.667")])
+def test_unit_price_display_only(total: int, shown: str) -> None:
+    from bot.handlers.review import preview
+    from bot.units import DisplayUnits
+
+    record = GasRecordModel(odometer=756, liters=3, cost=total)
+    draft = Draft.create(1, 1, 7, record)
+    assert f"${shown}/gal" in preview(draft, "en", DisplayUnits("mi", "gal", "$"))
+    assert draft.payload().cost == total
