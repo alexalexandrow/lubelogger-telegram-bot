@@ -1,5 +1,6 @@
 """Report uncovered executable additions using the same JSON as the HTML report."""
 
+import ast
 import json
 import re
 import subprocess
@@ -47,9 +48,42 @@ def changes_since(base: str) -> dict[str, set[int]]:
     }
 
 
+def audit(report: dict, root: Path) -> list[str]:
+    """Account for every module. Only static import guards may be excluded."""
+    errors = []
+    modules = sorted((root / "bot").rglob("*.py"))
+    if not modules:
+        raise ValueError("No bot modules found")
+    for module in modules:
+        path = module.relative_to(root).as_posix()
+        data = report["files"].get(path)
+        if data is None:
+            errors.append(f"{path} missing from coverage report")
+            continue
+        if data["missing_lines"] or data["missing_branches"]:
+            errors.append(f"{path} has incomplete coverage")
+        if not data["excluded_lines"]:
+            continue
+        allowed = set()
+        for node in ast.parse(module.read_text()).body:
+            if (
+                isinstance(node, ast.If)
+                and isinstance(node.test, ast.Name)
+                and node.test.id == "TYPE_CHECKING"
+                and not node.orelse
+                and all(isinstance(item, (ast.Import, ast.ImportFrom)) for item in node.body)
+            ):
+                allowed.add(node.lineno)
+                allowed.update(item.lineno for item in node.body)
+        for line in sorted(set(data["excluded_lines"]) - allowed):
+            errors.append(f"{path}:{line} unexpected coverage exclusion")
+    return errors
+
+
 if __name__ == "__main__":
     changes = changes_since(sys.argv[1])
-    errors = gaps(json.loads(Path(sys.argv[2]).read_text()), changes)
+    report = json.loads(Path(sys.argv[2]).read_text())
+    errors = gaps(report, changes) + audit(report, Path("."))
     for error in errors:
         print(error)
     print(f"Checked {len(changes)} changed bot modules, {len(errors)} coverage gaps")

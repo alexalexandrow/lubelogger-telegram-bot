@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.22] - 2026-12-13
+
+### Added
+
+- Require every Python module in bot to appear in the report and reject runtime exclusions outside type-only imports. Add negative tests for gaps and unreported modules.
+
+[Compare with 1.10.21](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.21...v1.10.22)
+
 ## [1.10.21] - 2026-12-13
 
 ### Added
@@ -963,7 +971,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.21...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.22...main
+[1.10.22]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.22
 [1.10.21]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.21
 [1.10.20]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.20
 [1.10.19]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.19

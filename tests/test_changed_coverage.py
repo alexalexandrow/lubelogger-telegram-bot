@@ -48,3 +48,21 @@ def test_git_diff_scope(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     git("add", ".")
     git("commit", "-qm", "change")
     assert changes_since("HEAD^") == {"bot/new file.py": {1, 2}}
+
+
+def test_scope_and_exclusions(tmp_path: Path) -> None:
+    from scripts.check_changed_coverage import audit
+
+    (tmp_path / "bot").mkdir()
+    path = tmp_path / "bot/app.py"
+    path.write_text("if TYPE_CHECKING:\n    import os\nrun()\n")
+    record = dict(excluded_lines=[1, 2], missing_lines=[], missing_branches=[])
+    report = {"files": {"bot/app.py": record}}
+    assert not audit(report, tmp_path)
+    record["excluded_lines"].append(3)
+    assert audit(report, tmp_path) == ["bot/app.py:3 unexpected coverage exclusion"]
+    path.write_text("if TYPE_CHECKING:\n    run()\n")
+    assert len(audit(report, tmp_path)) == 3
+    assert audit({"files": {}}, tmp_path) == ["bot/app.py missing from coverage report"]
+    record.update(excluded_lines=[], missing_branches=[[2, 3]])
+    assert audit(report, tmp_path) == ["bot/app.py has incomplete coverage"]
