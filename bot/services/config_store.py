@@ -68,3 +68,27 @@ class ConfigStore:
                 (user_id, language, now),
             )
             await db.commit()
+
+    async def put_draft(self, user: int, token: str, data: str) -> None:
+        async with get_db(self._db_path) as db:
+            await db.execute(
+                "INSERT OR REPLACE INTO entry_drafts_v1 VALUES (?,?,?)", (user, token, data)
+            )
+            await db.commit()
+
+    async def get_draft(self, user: int) -> str | None:
+        async with get_db(self._db_path) as db:
+            rows = await db.execute_fetchall(
+                "SELECT data FROM entry_drafts_v1 WHERE user_id=?", (user,)
+            )
+            return rows[0][0] if rows else None
+
+    async def discard_draft(self, user: int, token: str | None = None) -> bool:
+        """Consume the exact review before sending it, including across restarts."""
+        async with get_db(self._db_path) as db:
+            cursor = await db.execute(
+                "DELETE FROM entry_drafts_v1 WHERE user_id=? AND (? IS NULL OR token=?)",
+                (user, token, token),
+            )
+            await db.commit()
+            return cursor.rowcount == 1

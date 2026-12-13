@@ -1,4 +1,7 @@
 {
+  "help_resume": "Resume an unfinished private record",
+  "help_hint_resume": "Restore the last step or preview after a restart.",
+  "no_draft": "No private draft to resume.",
   "unit_price": "Unit price",
   "reuse_mileage": "Last reading · {reading} {distance_unit}. Send = to reuse it or enter a new value.",
   "duplicate_remote": "⚠ A matching record already exists in LubeLogger.",

@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.4.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8).**
+**Released through [v1.4.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.9).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -111,7 +111,7 @@ Localization remains planned for [v2.5](#v25x--localization).
 
 | Release | Acceptance check |
 | --- | --- |
-| 1.4.9 | Restore unfinished private drafts after a restart without replaying writes. |
+| [1.4.9](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.9) · shipped | Restore unfinished private drafts after a restart without replaying writes. |
 | 1.4.10 | Check API support, ownership and ambiguous writes before offering undo or edits. |
 
 ## v1.5.x · Personal settings

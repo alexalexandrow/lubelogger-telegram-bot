@@ -1,4 +1,7 @@
 {
+  "help_resume": "Riprendi una registrazione privata",
+  "help_hint_resume": "Ripristina l’ultimo passaggio o il riepilogo dopo un riavvio.",
+  "no_draft": "Nessuna bozza da riprendere.",
   "unit_price": "Prezzo unitario",
   "reuse_mileage": "Ultima lettura · {reading} {distance_unit}. Invia = per riutilizzarla o inserisci un nuovo valore.",
   "duplicate_remote": "⚠ Una voce identica è già presente in LubeLogger.",

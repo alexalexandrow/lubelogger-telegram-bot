@@ -13,6 +13,7 @@ from telegram.ext import (
 
 from bot.handlers.fuel import begin_fuel, fuel_command, fuel_states
 from bot.handlers.odometer import begin_odo, odo_command, odometer_states
+from bot.handlers.recovery import resume
 from bot.handlers.screens import show
 from bot.handlers.service import begin_service, service_command, service_states
 from bot.i18n import get_text
@@ -78,6 +79,7 @@ def records(auth: filters.BaseFilter) -> ConversationHandler:
     # States are keyed by user and chat. Navigation continues in group 0.
     return ConversationHandler(
         entry_points=[
+            CommandHandler("resume", resume, filters=auth & filters.ChatType.PRIVATE),
             CommandHandler(list(WRITES), start_record, filters=auth),
             CallbackQueryHandler(quick_entry, pattern=r"^add:(fuel|service|odo):[1-9][0-9]*$"),
         ],

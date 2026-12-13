@@ -490,3 +490,49 @@ async def test_partial_one_line(app: Application) -> None:
     await confirm(app)
     vehicle, payload = app.bot_data["lubelogger_client"].add_gas_record.await_args.args
     assert vehicle == 8 and payload.missed_fuel_up and not payload.is_fill_to_full
+
+
+async def test_resume_guided_then_review_across_restarts(app: Application, tmp_path: Path) -> None:
+    from bot.services.config_store import ConfigStore
+    from bot.services.database import init_db
+
+    path = str(tmp_path / "bot.db")
+    await init_db(path)
+    store = app.bot_data["config_store"] = ConfigStore(path)
+    await store.set_active_vehicle(10, 8)
+    await send(app, "/service")
+    await send(app, "1234")
+    await send(app, "Oil change")
+    assert await store.get_draft(11) is None
+    app.user_data[10].clear()
+    app.bot_data["config_store"] = ConfigStore(path)
+    await send(app, "/resume")
+    assert app.user_data[10]["service_description"] == "Oil change"
+    await send(app, "45")
+    old, mid = app.user_data[10]["review"]
+    app.user_data[10].clear()
+    await send(app, "/resume")
+    await send(app, f"review:{old.token}:save", button=True, message_id=mid)
+    write = app.bot_data["lubelogger_client"].add_service_record
+    write.assert_not_awaited()
+    await confirm(app)
+    assert await store.get_draft(10) is None
+    await send(app, "/resume")
+    write.assert_awaited_once()
+    assert write.await_args.args[0] == 8
+
+
+async def test_cancel_removes_persisted_draft(app: Application, tmp_path: Path) -> None:
+    from bot.services.config_store import ConfigStore
+    from bot.services.database import init_db
+
+    path = str(tmp_path / "bot.db")
+    await init_db(path)
+    store = app.bot_data["config_store"] = ConfigStore(path)
+    await send(app, "/fuel --vehicle 8")
+    await send(app, "fuel_date_today", button=True)
+    await send(app, "1200")
+    await send(app, "/resume")
+    assert app.user_data[10]["fuel_odometer"] == 1200
+    await send(app, "/cancel")
+    assert await store.get_draft(10) is None

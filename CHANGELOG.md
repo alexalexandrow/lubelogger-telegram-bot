@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.4.9] - 2026-12-13
+
+### Added
+
+- Persist guided steps and reviews in an additive SQLite table. Use /resume to restore the next question or a fresh preview. Consume each review token atomically before delivery.
+
+[Compare with 1.4.8](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.8...v1.4.9)
+
 ## [1.4.8] - 2026-12-13
 
 ### Added
@@ -531,7 +539,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.8...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.9...main
+[1.4.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.9
 [1.4.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8
 [1.4.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.7
 [1.4.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.6

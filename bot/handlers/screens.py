@@ -1,5 +1,7 @@
 """Private Telegram screens shared by commands and inline buttons."""
 
+import json
+
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatType, ParseMode
 from telegram.ext import ContextTypes
@@ -97,6 +99,14 @@ async def prompt(
         message = await update.message.reply_text(text, **kwargs)
     if private:
         context.user_data["draft_prompt"] = message.message_id
+        fields = {
+            k: v
+            for k, v in context.user_data.items()
+            if k.startswith(("fuel_", "service_", "odo_"))
+        }
+        await context.bot_data["config_store"].put_draft(
+            update.effective_user.id, "guided", json.dumps({"guided": fields})
+        )
 
 
 def clear_prompt(context: ContextTypes.DEFAULT_TYPE) -> None:

@@ -79,6 +79,9 @@ async def issue(
     if len(text.encode("utf-16-le")) > 8192:
         await message.reply_text(get_text("review_long", lang))
         return
+    await context.bot_data["config_store"].put_draft(
+        draft.owner, draft.token, draft.model_dump_json()
+    )
     sent = await message.reply_text(text, reply_markup=controls(draft, lang))
     context.user_data["review"] = (draft, sent.message_id)
 
@@ -102,9 +105,15 @@ async def invalidate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     if update.effective_chat.type != ChatType.PRIVATE:
         return
     query = update.callback_query
+    if (
+        update.message
+        and (update.message.text or "").lower().split("@")[0].split(" ")[0] == "/resume"
+    ):
+        return
     if (update.message and (update.message.text or "").startswith("/")) or (
         query and (query.data or "").startswith(("menu:", "lang:", "vehicle:", "add:"))
     ):
+        await context.bot_data["config_store"].discard_draft(update.effective_user.id)
         context.user_data.pop("review", None)
         context.user_data.pop("editing", None)
 
@@ -139,6 +148,9 @@ async def review_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     if context.user_data.get("editing"):
         return
     context.user_data.pop("review")
+    if not await context.bot_data["config_store"].discard_draft(user, draft.token):
+        await query.edit_message_text(get_text("review_expired", lang))
+        return
     if action != "save":
         await query.edit_message_text(get_text("conversation_cancelled", lang))
         return

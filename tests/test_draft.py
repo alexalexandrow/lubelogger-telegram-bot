@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from bot.models.draft import Draft, Record
@@ -52,3 +54,19 @@ def test_unit_price_display_only(total: int, shown: str) -> None:
     draft = Draft.create(1, 1, 7, record)
     assert f"${shown}/gal" in preview(draft, "en", DisplayUnits("mi", "gal", "$"))
     assert draft.payload().cost == total
+
+
+async def test_atomic_draft_claim(tmp_path: Path) -> None:
+    import asyncio
+
+    from bot.services.config_store import ConfigStore
+    from bot.services.database import init_db
+
+    path = str(tmp_path / "data.db")
+    await init_db(path)
+    store = ConfigStore(path)
+    await store.put_draft(10, "token", "data")
+    await init_db(path)
+    assert not await store.discard_draft(10, "old")
+    claims = await asyncio.gather(*(ConfigStore(path).discard_draft(10, "token") for _ in range(2)))
+    assert sorted(claims) == [False, True]
