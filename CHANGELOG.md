@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.3] - 2026-12-13
+
+### Changed
+
+- Translate the full catalog into Latvian, including guided jā and nē answers, notifications and PDF reports.
+
+[Compare with 1.12.2](https://github.com/alexalexandrow/odobot/compare/v1.12.2...v1.12.3)
+
 ## [1.12.2] - 2026-12-13
 
 ### Changed
@@ -1077,7 +1085,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.2...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.3...main
+[1.12.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.3
 [1.12.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.2
 [1.12.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.1
 [1.12.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.0
