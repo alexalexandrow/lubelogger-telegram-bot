@@ -208,3 +208,60 @@ async def test_settings_boundaries(app: Application, tmp_path: Path) -> None:
     page = await send(app, "menu:pref:export", button=True)
     assert '"favorite_vehicle":null' in page["text"]
     assert (await store.preferences(10)).favorite_vehicle == 9
+
+
+async def test_stale_review_and_refusal(app: Application, tmp_path: Path) -> None:
+    from tests.test_dispatch import confirm, settings_store
+
+    store = await settings_store(app, tmp_path)
+    write = app.bot_data["lubelogger_client"].add_odometer_record
+    await send(app, "/odo 123")
+    await confirm(app, "edit:odometer")
+    await confirm(app)
+    write.assert_not_awaited()
+    await send(app, "/odo 125")
+    await store.discard_draft(10)
+    assert (await confirm(app))["text"] == get_text("review_expired", "en")
+    write.assert_not_awaited()
+    await send(app, "/odo 126")
+    write.side_effect = LubeLoggerApiError(403, "private")
+    assert (await confirm(app))["text"] == get_text("lubelogger_error", "en")
+    write.assert_awaited_once()
+
+
+@pytest.mark.parametrize("command", ["/report", "/reminders", "/history", "/export csv", "/resume"])
+async def test_revoked_vehicle(app: Application, tmp_path: Path, command: str) -> None:
+    from tests.test_dispatch import settings_store
+
+    store = await settings_store(app, tmp_path)
+    await store.put_draft(10, "x", '{"guided":{"fuel_vehicle_id":5}}')
+    app.bot_data["vehicle_access"] = {10: [6]}
+    assert get_text("no_vehicle", "en") in (await send(app, command))["text"]
+    assert not app.bot_data["lubelogger_client"].mock_calls
+
+
+async def test_staging_rechecks_permission(app: Application) -> None:
+    from bot.handlers.review import stage
+    from bot.models.validators import OdometerRecordModel
+
+    update, ctx = dialog(app)
+    ctx.bot_data["vehicle_access"] = {11: [5]}
+    assert await stage(update.message, ctx, OdometerRecordModel(odometer=123), 10, 5, "en")
+    update.message.reply_text.assert_awaited_once_with(get_text("no_vehicle", "en"))
+
+
+async def test_group_choice_limits(app: Application) -> None:
+    from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+
+    from bot.middleware.group_guard import group_choice, group_command_allowed
+
+    assert group_command_allowed("/odo 123", "log_bot", "commands")
+    update, ctx = dialog(app)
+    ctx.chat_data = {}
+    keyboard = InlineKeyboardMarkup([[InlineKeyboardButton("Vehicle", callback_data="vehicle:5")]])
+    for mid in range(33):
+        update.message.reply_text.return_value.message_id = mid
+        await group_choice(update, ctx, "Select", keyboard)
+    choices = ctx.chat_data["group_choices"]
+    assert list(choices) == list(range(1, 33))
+    assert choices[32].owner == 10 and choices[32].options == {"group:vehicle:5"}
