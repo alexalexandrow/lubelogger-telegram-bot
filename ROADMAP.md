@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.9.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2).**
+**Released through [v1.10.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -240,6 +240,56 @@ and [corrections after submission](docs/record-corrections.md).
 | Release | Acceptance check |
 | --- | --- |
 | [1.9.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2) · shipped | Validate the current TrueNAS library, refresh deployment guidance and assemble evidence and remaining live checks. |
+
+## v1.10.x · Quality and test coverage
+
+### A · Runtime and diagnostics
+
+| Release | Acceptance check |
+| --- | --- |
+| [1.10.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.0) · shipped | Publish branch and line reports in CI. |
+| 1.10.1 | Exercise startup and shutdown without live credentials. |
+| 1.10.2 | Test storage diagnostics, signals and exit codes. |
+| 1.10.3 | Verify scheduled work, cleanup and error handling. |
+
+### B · Conversations
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.10.4 | Exercise fuel validation, corrections and cancellation. |
+| 1.10.5 | Exercise service entry, recovery and invalid input. |
+| 1.10.6 | Exercise mileage entry and cancellation. |
+| 1.10.7 | Check vehicle selection and access boundaries. |
+| 1.10.8 | Test personal settings and backup recovery. |
+
+### C · Reliability and access
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.10.9 | Verify API errors, timeouts and malformed responses. |
+| 1.10.10 | Cover retry boundaries and duplicate prevention. |
+| 1.10.11 | Check revoked permissions and user isolation. |
+| 1.10.12 | Test notification delivery failures and stale state. |
+| 1.10.13 | Check corrupt data and database failure handling. |
+
+### D · Analytics and boundaries
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.10.14 | Test numeric limits, mileage and costs. |
+| 1.10.15 | Verify CSV and PDF failure handling. |
+| 1.10.16 | Cover leap dates and clock changes. |
+| 1.10.17 | Check invariants with generated inputs. |
+| 1.10.18 | Audit residual coverage gaps. |
+
+### E · Quality gates
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.10.19 | Enforce coverage floors and prevent regressions. |
+| 1.10.20 | Check coverage of changed executable lines. |
+| 1.10.21 | Test targeted mutations of critical decisions. |
+| 1.10.22 | Audit final results and record reproducible checks. |
 
 ## v2.0.x · TrueNAS Community catalog
 
