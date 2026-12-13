@@ -199,7 +199,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.8.x · Candidate integrations
 
-**Blocks A and B complete.** See [integration decisions](docs/integrations.md).
+**Complete through v1.8.2.** See [integration decisions](docs/integrations.md).
 
 ### A · Record integrations
 

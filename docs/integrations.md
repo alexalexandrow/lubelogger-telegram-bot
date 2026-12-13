@@ -54,3 +54,35 @@ can be pass, degraded or fail. Treat unavailable and unknown as inconclusive.
 A failed HTTP request may leave the sensor unavailable. This check covers
 server health only. Keep the endpoint private and avoid forwarding vehicle
 data or credentials to the sensor.
+
+## Interaction and priorities
+
+The fork had zero public non-PR [issues](https://github.com/alexalexandrow/lubelogger-telegram-bot/issues)
+across open and closed states on 2026-12-13. Demand is unknown for every
+candidate. The [request form](../.github/ISSUE_TEMPLATE/feature_request.yml)
+asks for the workflow, integration and frequency. Review distinct requests
+and recurring use cases before scheduling work. This order favors supported
+interfaces, limited exposure and low maintenance.
+
+| Rank | Candidate | API fit | Maintenance | Decision |
+| --- | --- | --- | --- | --- |
+| 1 | Repairs | Scoped GET | Low | Keep read-only history |
+| 2 | EV charging | Gas records | Medium | Verify per-vehicle energy units before mixed-fleet support |
+| 3 | Expenses | Separate record types | Medium | Keep tax history, define duplicate cost rules first |
+| 4 | Home Assistant | Health GET | Low | Offer the optional sensor outside the bot |
+| 5 | Multiple servers | Separate clients | High | Use separate deployments |
+| 6 | Webhooks | Server-wide events | High | Keep polling and test event isolation before accepting pushes |
+| 7 | Attachments | Metadata and uploads | High | Keep private files in LubeLogger |
+| 8 | Telegram Mini App | Separate web frontend | High | Wait for a workflow that chat cannot handle well |
+
+[LubeLogger webhooks](https://docs.lubelogger.com/Advanced/Webhook/) send
+events from multiple vehicles to one receiver. Before adding an inbound
+service, require authenticated delivery, replay handling, a bounded queue
+and per-recipient vehicle authorization. Consider a scoped outbound event
+connection first. Current installations need no inbound port.
+
+A [Telegram Mini App](https://core.telegram.org/bots/webapps) would require
+HTTPS hosting, backend validation of fresh signed launch data, the existing
+allowlists on every operation and a browser test matrix. Keep credentials
+on the server. Revisit when repeated requests for a multi-step workflow
+justify operating another service.
