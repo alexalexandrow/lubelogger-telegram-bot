@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.4] - 2026-12-13
+
+### Added
+
+- Verify invalid readings, repeated prompts, cancellation, stale callbacks, draft validation and rejected submissions.
+
+[Compare with 1.10.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.3...v1.10.4)
+
 ## [1.10.3] - 2026-12-13
 
 ### Added
@@ -819,7 +827,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.3...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.4...main
+[1.10.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.4
 [1.10.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.3
 [1.10.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.2
 [1.10.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.1

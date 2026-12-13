@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.10.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.3).**
+**Released through [v1.10.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.4).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -258,7 +258,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| 1.10.4 | Exercise fuel validation, corrections and cancellation. |
+| [1.10.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.4) · shipped | Exercise fuel validation, corrections and cancellation. |
 | 1.10.5 | Exercise service entry, recovery and invalid input. |
 | 1.10.6 | Exercise mileage entry and cancellation. |
 | 1.10.7 | Check vehicle selection and access boundaries. |
