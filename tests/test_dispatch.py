@@ -12,6 +12,7 @@ from telegram.ext import Application, CallbackContext
 from telegram.request import BaseRequest, RequestData
 
 from bot.config import BotConfig
+from bot.handlers.personal import PersonalApplication
 from bot.main import register_handlers
 from bot.models.preferences import Preferences
 from bot.services.config_store import ConfigStore
@@ -63,7 +64,13 @@ class TelegramStub(BaseRequest):
 @pytest.fixture
 async def app() -> AsyncIterator[Application]:
     transport = TelegramStub()
-    app = Application.builder().token("100:test").request(transport).build()
+    app = (
+        Application.builder()
+        .application_class(PersonalApplication)
+        .token("100:test")
+        .request(transport)
+        .build()
+    )
     config = BotConfig(
         telegram_bot_token="100:test",
         lubelogger_url="http://test",
@@ -645,3 +652,24 @@ async def test_personal_confirmation_and_forced_warning(app: Application, tmp_pa
     await send(app, "/odo 459")
     assert "review" in app.user_data[10]
     client.add_odometer_record.assert_awaited_once()
+
+
+async def test_personal_calendar_across_midnight(app: Application, tmp_path: Path) -> None:
+    from datetime import date
+
+    from bot.models.validators import personal_zone
+
+    store = await settings_store(app, tmp_path)
+    await store.set_active_vehicle(11, 7)
+    await send(app, "/settings tz Pacific/Kiritimati")
+    await send(app, "/settings tz Etc/GMT+12", chat=11, user=11)
+    await send(app, "/settings tz Bad/Invalid")
+    assert (await store.preferences(10)).timezone == "Pacific/Kiritimati"
+    await send(app, "/odo 123")
+    await send(app, "/service 345 Oil 22", chat=11, user=11)
+    east = app.user_data[10]["review"][0].fields["date"]
+    west = app.user_data[11]["review"][0].fields["date"]
+    assert date.fromisoformat(east) > date.fromisoformat(west)
+    await send(app, f"/fuel 45 12 23 --date {east}", chat=11, user=11)
+    assert "review" not in app.user_data[11]
+    assert personal_zone.get() is None

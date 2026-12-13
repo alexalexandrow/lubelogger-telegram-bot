@@ -42,7 +42,8 @@ def test_startup_logs_hide_tokens(capsys: pytest.CaptureFixture[str]) -> None:
             patch("bot.main.Application") as application,
             pytest.raises(SystemExit, match="1"),
         ):
-            app = application.builder.return_value.bot.return_value.build.return_value
+            builder = application.builder.return_value.application_class.return_value
+            app = builder.bot.return_value.build.return_value
             app.run_polling.side_effect = reject_token
             main()
     finally:

@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.5.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.4).**
+**Released through [v1.5.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.5).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -132,7 +132,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 | Release | Acceptance check |
 | --- | --- |
-| 1.5.5 | Apply personal time zones to record dates and validation. |
+| [1.5.5](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.5) · shipped | Apply personal time zones to record dates and validation. |
 | 1.5.6 | Pin favorite vehicle actions to the private menu. |
 
 ### C · Family access and portability

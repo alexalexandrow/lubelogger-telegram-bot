@@ -1,4 +1,7 @@
 {
+  "pref_zone": "Fuso orario delle registrazioni",
+  "pref_zone_info": "Scegli un fuso o invia /settings tz Europe/Riga con un nome IANA.",
+  "pref_zone_invalid": "Fuso sconosciuto. Prova /settings tz Europe/Riga.",
   "pref_confirm": "Rivedi ogni voce",
   "pref_direct": "Rivedi solo in caso di avvisi",
   "pref_confirm_info": "Le voci private senza avvisi saranno inviate subito. Mantieni il riepilogo per modificarle prima del salvataggio.",

@@ -22,7 +22,7 @@ from bot.config import BotConfig, load_config
 from bot.exceptions import ConfigurationError
 from bot.handlers.help import help_command
 from bot.handlers.menu import menu_callback
-from bot.handlers.personal import load_personal
+from bot.handlers.personal import PersonalApplication, load_personal
 from bot.handlers.preferences import settings_command
 from bot.handlers.query import last_command, queue_command, status_command
 from bot.handlers.records import cancel_record, guard_prompt, records
@@ -183,7 +183,9 @@ def main() -> None:
     logger.info("Starting bot: allowed users=%d", len(config.allowed_user_ids))
 
     set_record_timezone(config.tz)
-    app = Application.builder().bot(PollingBot(token)).build()
+    app = (
+        Application.builder().application_class(PersonalApplication).bot(PollingBot(token)).build()
+    )
 
     async def cleanup(context: ContextTypes.DEFAULT_TYPE) -> None:
         queue: QueueService = context.bot_data["queue_service"]

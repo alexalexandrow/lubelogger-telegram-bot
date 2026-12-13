@@ -1,4 +1,7 @@
 {
+  "pref_zone": "Record time zone",
+  "pref_zone_info": "Choose a zone or send /settings tz Europe/Riga with any IANA zone name.",
+  "pref_zone_invalid": "Unknown time zone. Try /settings tz Europe/Riga.",
   "pref_confirm": "Review every entry",
   "pref_direct": "Review on warnings only",
   "pref_confirm_info": "Private entries without warnings will be sent immediately. Keep full review to edit before saving.",

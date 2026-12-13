@@ -21,6 +21,16 @@ async def settings_command(
     user = update.effective_user.id
     lang = await store.get_language(user)
     prefs = await store.preferences(user)
+    if update.message and context.args and context.args[0] == "tz":
+        if len(context.args) != 2:
+            notice = get_text("pref_zone_invalid", lang)
+        else:
+            try:
+                prefs = prefs.updated(timezone=context.args[1])
+            except ValueError:
+                notice = get_text("pref_zone_invalid", lang)
+            else:
+                await store.save_preferences(user, prefs)
     units = prefs.labels(get_display_units(context.bot_data))
     lines = [
         get_text("menu_settings", lang),
@@ -42,6 +52,8 @@ async def settings_command(
     rows.append(
         [button(get_text("pref_confirm" if prefs.confirm else "pref_direct", lang), "confirm")]
     )
+    zone = prefs.timezone or get_text("pref_default", lang)
+    rows.append([button(get_text("pref_zone", lang) + " · " + zone, "tz")])
     if active and active != favorite:
         rows.append([button(get_text("pref_pin", lang, vehicle=active), f"pin:{active}")])
     if favorite:
@@ -59,6 +71,26 @@ async def preference_action(
     user = update.effective_user.id
     lang = await store.get_language(user)
     prefs = await store.preferences(user)
+    zones = ("UTC", "Europe/Riga", "Europe/Rome", "America/New_York", "Asia/Tokyo")
+    if action == "tz":
+        rows = [[button(zone, "zone:" + zone)] for zone in zones]
+        rows.append([button(get_text("pref_default", lang), "zone:default")])
+        await show(
+            update,
+            get_text("pref_zone_info", lang),
+            lang,
+            InlineKeyboardMarkup(rows),
+            back="settings",
+        )
+        return
+    if action.startswith("zone:"):
+        name = action[5:]
+        if name in (*zones, "default"):
+            await store.save_preferences(
+                user, prefs.updated(timezone=None if name == "default" else name)
+            )
+            await settings_command(update, context)
+        return
     if action == "confirm":
         keyboard = InlineKeyboardMarkup(
             [

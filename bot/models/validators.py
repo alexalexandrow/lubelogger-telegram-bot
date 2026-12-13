@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import re
+from contextvars import ContextVar
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 _record_zone: ZoneInfo | None = None
+personal_zone: ContextVar[ZoneInfo | None] = ContextVar("personal_zone", default=None)
 
 
 def set_record_timezone(name: str) -> None:
@@ -18,7 +20,7 @@ def set_record_timezone(name: str) -> None:
 
 
 def record_today() -> date:
-    return datetime.now(_record_zone).date()
+    return datetime.now(personal_zone.get() or _record_zone).date()
 
 
 def validate_fuel_date(value: str) -> str:
