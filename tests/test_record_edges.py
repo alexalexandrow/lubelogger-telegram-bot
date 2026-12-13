@@ -1,5 +1,6 @@
 """Guided retries, direct submissions and final model validation."""
 
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -183,3 +184,27 @@ async def test_vehicle_failures(app: Application, case: str) -> None:
             get_text("vehicle_not_found" if case == "empty" else "lubelogger_error", "en")
             in answer["text"]
         )
+
+
+async def test_settings_boundaries(app: Application, tmp_path: Path) -> None:
+    from bot.models.preferences import Preferences
+    from tests.test_dispatch import settings_store
+
+    store = await settings_store(app, tmp_path)
+    assert get_text("pref_zone_invalid", "en") in (await send(app, "/settings tz"))["text"]
+    for menu in ("units", "shortcuts", "tz"):
+        assert "reply_markup" in await send(app, "menu:pref:" + menu, button=True)
+    for name, value in [("UTC", "UTC"), ("Invalid", "UTC"), ("default", None)]:
+        await send(app, "menu:pref:zone:" + name, button=True)
+        assert (await store.preferences(10)).timezone == value
+    await store.save_preferences(10, Preferences(favorite_vehicle=9))
+    app.bot_data["lubelogger_client"].get_vehicles.side_effect = ValueError
+    page = await send(app, "menu:pref:use:9", button=True)
+    assert get_text("lubelogger_error", "en") in page["text"]
+    assert await store.get_active_vehicle(10) == 5
+    app.bot_data["vehicle_access"] = {10: [5]}
+    page = await send(app, "menu:pref:use:9", button=True)
+    assert get_text("card_changed", "en") in page["text"]
+    page = await send(app, "menu:pref:export", button=True)
+    assert '"favorite_vehicle":null' in page["text"]
+    assert (await store.preferences(10)).favorite_vehicle == 9

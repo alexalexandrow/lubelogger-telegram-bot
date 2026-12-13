@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.8] - 2026-12-13
+
+### Added
+
+- Test menu navigation, invalid time zones, stale favorite buttons and removal of inaccessible vehicles from exports.
+
+[Compare with 1.10.7](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.7...v1.10.8)
+
 ## [1.10.7] - 2026-12-13
 
 ### Added
@@ -851,7 +859,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.7...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.8...main
+[1.10.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.8
 [1.10.7]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.7
 [1.10.6]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.6
 [1.10.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.5
