@@ -120,3 +120,13 @@ def consumption(rows: list[Entry]) -> dict[DisplayUnits, Decimal]:
         quantity, distance = groups.get(segment.units, (Decimal(0), Decimal(0)))
         groups[segment.units] = (quantity + segment.volume, distance + segment.distance)
     return {u: 100 * q / d for u, (q, d) in groups.items()}
+
+
+def fuel_per_distance(rows: list[Entry]) -> dict[DisplayUnits, Decimal]:
+    groups: dict[DisplayUnits, tuple[Decimal, Decimal]] = {}
+    for segment in intervals(rows):
+        if segment.cost is None:
+            continue
+        amount, distance = groups.get(segment.units, (Decimal(0), Decimal(0)))
+        groups[segment.units] = (amount + segment.cost, distance + segment.distance)
+    return {u: c / d for u, (c, d) in groups.items()}

@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.6.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3).**
+**Released through [v1.6.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -155,7 +155,7 @@ and [corrections after submission](docs/record-corrections.md).
 | [1.6.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.1) · shipped | Total fuel purchases without mixing currencies. |
 | [1.6.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.2) · shipped | Show maintenance costs separately. |
 | [1.6.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3) · shipped | Measure consumption between full tanks, accounting for partial and missed entries. |
-| 1.6.4 | Calculate fuel cost per recorded distance over valid intervals. |
+| [1.6.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4) · shipped | Calculate fuel cost per recorded distance over valid intervals. |
 
 ### B · Reporting
 

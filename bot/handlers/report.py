@@ -10,7 +10,7 @@ from bot.handlers.access import active_vehicle
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
-from bot.services.analytics import Entry, consumption, history, totals
+from bot.services.analytics import Entry, consumption, fuel_per_distance, history, totals
 from bot.units import get_display_units
 
 KINDS = ("fuel", "service")
@@ -29,6 +29,9 @@ def summary(rows: list[Entry], lang: str) -> list[str]:
         parts.append(f"{label} · {rate:.2f} {unit.volume}/100 {unit.distance}")
     if not rates and any(r.kind == "fuel" for r in rows):
         parts.append(get_text("report_gap", lang))
+    for unit, rate in fuel_per_distance(rows).items():
+        label = get_text("report_per_distance", lang)
+        parts.append(f"{label} · {unit.currency} {rate:.3f}/{unit.distance}")
     return parts or [get_text("report_empty", lang)]
 
 

@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.4] - 2026-12-13
+
+### Added
+
+- Divide known fuel costs by their complete interval distance, excluding the opening purchase and intervals with missing costs.
+
+[Compare with 1.6.3](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.3...v1.6.4)
+
 ## [1.6.3] - 2026-12-13
 
 ### Added
@@ -659,7 +667,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.3...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.4...main
+[1.6.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4
 [1.6.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3
 [1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.2
 [1.6.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.1

@@ -1,4 +1,5 @@
 {
+  "report_per_distance": "Fuel cost",
   "report_consumption": "Consumption",
   "report_gap": "No complete full-tank interval.",
   "help_report": "Private spending report",

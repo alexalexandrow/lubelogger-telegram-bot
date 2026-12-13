@@ -41,3 +41,13 @@ def test_full_intervals_and_gaps() -> None:
         consumption([entry(100), entry(150, fuelConsumed=None, isFillToFull=False), entry(400)])
         == {}
     )
+
+
+def test_cost_per_distance() -> None:
+    from bot.services.analytics import fuel_per_distance
+
+    assert fuel_per_distance([entry(1, 99), entry(51, 5, isFillToFull=False), entry(101, 10)]) == {
+        DisplayUnits(): Decimal("0.15")
+    }
+    assert not fuel_per_distance([entry(1), entry(11, None)])
+    assert not fuel_per_distance([entry(1), entry(11, currency="USD")])
