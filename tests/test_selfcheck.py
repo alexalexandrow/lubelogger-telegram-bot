@@ -73,3 +73,56 @@ def test_independent_health(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     health.refresh(poll)
     assert health.healthy()
     assert selfcheck.main() == 1
+
+
+@pytest.mark.parametrize("result", [None, OSError("disk"), selfcheck.ConfigurationError("invalid")])
+def test_once_exit_codes(
+    result: Exception | None, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(sys, "argv", ["selfcheck", "--once"])
+    with patch.object(selfcheck, "run", side_effect=result) as run:
+        code = selfcheck.main()
+    run.assert_awaited_once_with(True)
+    assert code == (0 if result is None else 1 if isinstance(result, OSError) else 2)
+    assert bool(capsys.readouterr().err) == bool(result)
+
+
+async def test_diagnostic_loop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import asyncio
+    import signal
+    from collections.abc import Awaitable
+    from types import SimpleNamespace
+
+    marker = tmp_path / "heartbeat"
+    config = SimpleNamespace(db_path=str(marker))
+    monkeypatch.setattr(selfcheck, "load_config", lambda: config)
+    monkeypatch.setattr(selfcheck, "DIAGNOSTIC", marker)
+    loop = asyncio.get_running_loop()
+    with patch.object(loop, "add_signal_handler") as register:
+        with pytest.raises(selfcheck.ConfigurationError):
+            await selfcheck.run(False)
+        config.db_path = str(tmp_path / "data.db")
+        await selfcheck.run(True)
+        assert not marker.exists()
+        register.reset_mock()
+        calls = 0
+
+        async def tick(wait: Awaitable[bool], timeout: int) -> None:
+            nonlocal calls
+            calls += 1
+            assert timeout == 30 and selfcheck.fresh(marker)
+            callbacks = {c.args[0]: c.args[1] for c in register.call_args_list}
+            assert set(callbacks) == {signal.SIGINT, signal.SIGTERM}
+            if calls == 1:
+                future = asyncio.ensure_future(wait)
+                future.cancel()
+                with pytest.raises(asyncio.CancelledError):
+                    await future
+                raise TimeoutError
+            callbacks[signal.SIGTERM]()
+            assert await wait
+
+        with patch.object(asyncio, "wait_for", tick):
+            await selfcheck.run(False)
+        assert calls == 2
+        assert not list(tmp_path.iterdir())

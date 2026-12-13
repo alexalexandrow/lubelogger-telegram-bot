@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.2] - 2026-12-13
+
+### Added
+
+- Check storage exit codes, reserved paths, heartbeat refresh after timeout and cleanup on termination.
+
+[Compare with 1.10.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.1...v1.10.2)
+
 ## [1.10.1] - 2026-12-13
 
 ### Added
@@ -803,7 +811,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.2...main
+[1.10.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.2
 [1.10.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.1
 [1.10.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.0
 [1.9.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2
