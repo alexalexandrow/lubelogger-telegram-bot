@@ -46,7 +46,7 @@ jobs:
       - run: uv run --locked ruff format --check .
       - name: Test with branch coverage
         run: >-
-          uv run --locked pytest --cov=bot --cov-branch --cov-report=term-missing
+          uv run --locked pytest --cov=bot --cov-branch --cov-fail-under=100 --cov-report=term-missing
           --cov-report=html:htmlcov --cov-report=json:htmlcov/coverage.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && !cancelled()
