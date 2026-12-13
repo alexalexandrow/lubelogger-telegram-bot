@@ -1,0 +1,93 @@
+"""Paginated private PDF report, generated entirely in memory."""
+
+from io import BytesIO
+from pathlib import Path
+
+import reportlab
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+from bot.i18n import get_text
+from bot.services.analytics import Entry, monthly
+
+
+def pdf_report(
+    rows: list[Entry], vehicle: int, period: str, lang: str, summary: list[str]
+) -> bytes:
+    buffer = BytesIO()
+    fonts = Path(reportlab.__file__).parent / "fonts"
+    for font in ("Vera", "VeraBd"):
+        pdfmetrics.registerFont(TTFont(font, str(fonts / (font + ".ttf"))))
+    page = Canvas(buffer, pagesize=A4)
+    page.setTitle(f"LubeLogger · #{vehicle}")
+    navy = "#132E48"
+    teal = "#007D75"
+    muted = "#506779"
+
+    def label(
+        x: int,
+        y: int,
+        text: str,
+        size: int = 10,
+        color: str = navy,
+        bold: bool = False,
+        right: bool = False,
+    ) -> None:
+        face = "VeraBd" if bold else "Vera"
+        text = text.replace("₽", "RUB")
+        page.setFont(face, size)
+        page.setFillColor(color)
+        if right:
+            page.drawRightString(x, y, text)
+        else:
+            page.drawString(x, y, text)
+
+    def header() -> int:
+        if page.getPageNumber() > 100:
+            raise OverflowError
+        page.setFillColor(navy)
+        page.rect(0, 727, 596, 116, stroke=0, fill=1)
+        label(40, 800, "LUBELOGGER   /   TELEGRAM", 10, "#77EAD5", True)
+        title = get_text(
+            "report_title", lang, vehicle=vehicle, period=period or get_text("report_all", lang)
+        )
+        label(40, 754, title, 21, "#ffffff", True)
+        page.setStrokeColor("#D7E4ED")
+        page.line(40, 53, 555, 53)
+        label(40, 33, "LubeLogger Telegram Bot", 9, muted)
+        label(555, 33, str(page.getPageNumber()), 9, muted, right=True)
+        return 692
+
+    y = header()
+    for line in summary:
+        if y < 90:
+            page.showPage()
+            y = header()
+        size = min(
+            12, 510 * 12 / max(1, pdfmetrics.stringWidth(line.replace("₽", "RUB"), "VeraBd", 12))
+        )
+        label(40, y, line, size, navy, True)
+        y -= 25
+    for (kind, currency), values in sorted(monthly(rows).items()):
+        peak = max(values.values())
+        for i, (month, value) in enumerate(sorted(values.items())):
+            if y < (130 if i == 0 else 76):
+                page.showPage()
+                y = header()
+                i = 0
+            if i == 0:
+                y -= 14
+                label(40, y, get_text("hist_" + kind, lang) + "  /  " + currency, 12, teal, True)
+                y -= 28
+            label(40, y, month, 10, muted)
+            page.setFillColor("#E8F0F6")
+            page.rect(116, y - 1, 276, 10, fill=1, stroke=0)
+            if peak:
+                page.setFillColor(teal if kind == "fuel" else "#367AC1")
+                page.rect(116, y - 1, float(value / peak) * 276, 10, fill=1, stroke=0)
+            label(555, y, f"{value:.2f}", 10, navy, right=True)
+            y -= 17
+    page.save()
+    return buffer.getvalue()

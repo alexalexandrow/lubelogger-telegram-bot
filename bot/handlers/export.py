@@ -1,5 +1,6 @@
 """Private in-memory history exports."""
 
+import asyncio
 import csv
 from decimal import Decimal
 from io import StringIO
@@ -10,9 +11,10 @@ from telegram.ext import ContextTypes
 
 from bot.exceptions import BotError
 from bot.handlers.access import active_vehicle
-from bot.handlers.report import load_rows
+from bot.handlers.report import load_rows, summary
 from bot.i18n import get_text
 from bot.services.analytics import Entry, period_key, select_period
+from bot.services.pdf import pdf_report
 
 
 def cell(value: object) -> str:
@@ -81,7 +83,7 @@ async def export_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     if not vehicle:
         await update.message.reply_text(get_text("no_vehicle", lang))
         return
-    if key is None or args[:1] != ["csv"]:
+    if key is None or not args or args[0] not in ("csv", "pdf"):
         await update.message.reply_text(get_text("export_use", lang))
         return
     try:
@@ -89,9 +91,14 @@ async def export_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         if not rows:
             await update.message.reply_text(get_text("report_empty", lang))
             return
-        data = csv_file(rows)
+        if args[0] == "pdf":
+            data = await asyncio.to_thread(
+                pdf_report, rows, vehicle, key, lang, summary(rows, lang)
+            )
+        else:
+            data = csv_file(rows)
         await update.message.reply_document(
-            data, filename=f"vehicle-{vehicle}-{key or 'all'}.csv", protect_content=True
+            data, filename=f"vehicle-{vehicle}-{key or 'all'}.{args[0]}", protect_content=True
         )
     except OverflowError:
         await update.message.reply_text(get_text("export_limit", lang))

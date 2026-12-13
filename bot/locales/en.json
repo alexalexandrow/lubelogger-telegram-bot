@@ -1,7 +1,7 @@
 {
   "help_export": "Export private history",
-  "help_hint_export": "Try /export csv 2026-03 or /export csv 2026.",
-  "export_use": "Use /export csv [YYYY or YYYY-MM].",
+  "help_hint_export": "Try /export csv 2026-03 or /export pdf 2026.",
+  "export_use": "Use /export csv, /export pdf [YYYY or YYYY-MM].",
   "export_limit": "Too much data. Choose a shorter period.",
   "report_chart": "Monthly spending · independent scales",
   "report_use": "Use /report, /report YYYY or /report YYYY-MM.",

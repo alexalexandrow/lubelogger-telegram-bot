@@ -1,7 +1,7 @@
 {
   "help_export": "Esporta storico privato",
-  "help_hint_export": "Prova /export csv 2026-03 o /export csv 2026.",
-  "export_use": "Usa /export csv [AAAA o AAAA-MM].",
+  "help_hint_export": "Prova /export csv 2026-03 o /export pdf 2026.",
+  "export_use": "Usa /export csv, /export pdf [AAAA o AAAA-MM].",
   "export_limit": "Troppi dati. Scegli un periodo più breve.",
   "report_chart": "Spese mensili · scale indipendenti",
   "report_use": "Usa /report, /report AAAA o /report AAAA-MM.",

@@ -874,10 +874,11 @@ async def test_compare_access_before_history(app: Application) -> None:
     assert "14.00" not in text
 
 
-async def test_private_export(app: Application) -> None:
+@pytest.mark.parametrize("fmt", ["csv", "pdf"])
+async def test_private_export(app: Application, fmt: str) -> None:
     client = app.bot_data["lubelogger_client"]
     client.history.return_value = [{"date": "2026-01-03", "cost": 9}]
-    doc = await send(app, "/export csv 2026")
+    doc = await send(app, f"/export {fmt} 2026")
     assert doc["protect_content"] and doc["chat_id"] == 10
     await send(app, "/export@log_bot csv", chat=-101)
     assert len(app.bot.request.sent) == 1

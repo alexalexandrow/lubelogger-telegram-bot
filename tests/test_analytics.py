@@ -73,3 +73,13 @@ def test_csv_escaping() -> None:
     assert len(header) == len(row)
     assert row[8].startswith("' =") and row[7] == "'@x"
     assert row[2] == "20"
+
+
+def test_pdf_export() -> None:
+    from bot.handlers.report import summary
+    from bot.services.pdf import pdf_report
+
+    rows = [entry(i, date=f"202{year}-{i:02d}-01") for year in range(5) for i in range(1, 13)]
+    data = pdf_report(rows, 8, "", "it", summary(rows, "it"))
+    assert data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
+    assert data.count(b"/Type /Page\n") >= 2
