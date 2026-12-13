@@ -21,6 +21,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.access import permitted
 from bot.handlers.personal import labels
 from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
@@ -211,7 +212,7 @@ async def fuel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
         if vehicle_override is not None
         else await config_store.get_active_vehicle(user_id)
     )
-    if vehicle_id is None:
+    if not permitted(context, user_id, vehicle_id):
         await update.message.reply_text(get_text("no_vehicle", lang))
         return ConversationHandler.END
 

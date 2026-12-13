@@ -93,6 +93,7 @@ class BotConfig(BaseSettings):
     lubelogger_password: SecretStr = SecretStr("")
     allowed_user_ids: list[int] = Field(min_length=1)
     allowed_chat_ids: list[int] = Field(default_factory=list)
+    vehicle_access: dict[PositiveInt, list[PositiveInt]] = Field(default_factory=dict)
     family_groups: dict[NegativeInt, FamilyGroup] = Field(default_factory=dict)
     group_mode: Literal["mention_only", "commands", "disabled"] = "mention_only"
     tz: str = "Europe/Riga"

@@ -6,6 +6,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, filters
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerUnreachableError
+from bot.handlers.access import permitted
 from bot.handlers.screens import selector, show
 from bot.i18n import get_text
 from bot.services.config_store import ConfigStore
@@ -28,6 +29,7 @@ async def vehicle_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await show(update, get_text("lubelogger_error", lang), lang)
         return
 
+    vehicles = [v for v in vehicles if permitted(context, user_id, v.id)]
     if not vehicles:
         await show(update, get_text("no_vehicles", lang), lang)
         return
@@ -61,6 +63,9 @@ async def vehicle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     lang = await config_store.get_language(user_id)
     client: LubeLoggerClient = context.bot_data["lubelogger_client"]
 
+    if not permitted(context, user_id, vehicle_id):
+        await show(update, get_text("vehicle_not_found", lang), lang, edit=True)
+        return
     try:
         vehicles = await client.get_vehicles()
     except LubeLoggerUnreachableError:

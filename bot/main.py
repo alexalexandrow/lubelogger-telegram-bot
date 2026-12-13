@@ -129,6 +129,7 @@ class _SecretFormatter(logging.Formatter):
 
 
 def register_handlers(app: Application, config: BotConfig) -> None:
+    app.bot_data["vehicle_access"] = config.vehicle_access
     auth = create_auth_filter(config.allowed_user_ids)
     app.add_handler(TypeHandler(Update, GroupGuard(config)), group=-100)
     app.add_handler(TypeHandler(Update, load_personal), group=-90)
@@ -200,7 +201,12 @@ def main() -> None:
             username=config.lubelogger_username,
             password=config.lubelogger_password.get_secret_value(),
         )
-        queue_service = QueueService(config.db_path, config.max_retry_attempts)
+        queue_service = QueueService(
+            config.db_path,
+            config.max_retry_attempts,
+            allowed_users=config.allowed_user_ids,
+            vehicle_access=config.vehicle_access,
+        )
         config_store = ConfigStore(config.db_path)
 
         application.bot_data["lubelogger_client"] = client

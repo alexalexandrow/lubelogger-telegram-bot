@@ -11,6 +11,7 @@ from telegram.ext import (
     filters,
 )
 
+from bot.handlers.access import active_vehicle
 from bot.handlers.fuel import begin_fuel, fuel_command, fuel_states
 from bot.handlers.odometer import begin_odo, odo_command, odometer_states
 from bot.handlers.recovery import resume
@@ -41,7 +42,7 @@ async def end_record(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
 
 async def cancel_record(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang = await context.bot_data["config_store"].get_language(update.effective_user.id)
-    vehicle = await context.bot_data["config_store"].get_active_vehicle(update.effective_user.id)
+    vehicle = await active_vehicle(context, update.effective_user.id)
     await home_screen(update, context, lang, get_text("conversation_cancelled", lang), vehicle)
 
 
@@ -63,7 +64,7 @@ async def quick_entry(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int
     _, action, vehicle = query.data.split(":")
     store = context.bot_data["config_store"]
     lang = await store.get_language(user)
-    active = await store.get_active_vehicle(user)
+    active = await active_vehicle(context, user)
     if active != int(vehicle):
         await show(update, get_text("card_changed", lang), lang, back="card")
         return None

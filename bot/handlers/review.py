@@ -8,6 +8,7 @@ from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
 from bot.exceptions import LubeLoggerApiError
+from bot.handlers.access import permitted
 from bot.handlers.personal import labels, personal
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
@@ -68,6 +69,9 @@ async def issue(
     *,
     allow_direct: bool = False,
 ) -> bool:
+    if not permitted(context, draft.owner, draft.vehicle):
+        await message.reply_text(get_text("no_vehicle", lang))
+        return True
     text = preview(draft, lang, get_display_units(labels(context)))
     client = context.bot_data["lubelogger_client"]
     latest, warning = await asyncio.gather(
@@ -102,6 +106,9 @@ async def stage(
     vehicle: int,
     lang: str,
 ) -> bool:
+    if not permitted(context, user, vehicle):
+        await message.reply_text(get_text("no_vehicle", lang))
+        return True
     if message.chat.type != ChatType.PRIVATE:
         return False
     draft = Draft.create(user, message.chat.id, vehicle, record)
@@ -133,6 +140,7 @@ async def review_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     current = context.user_data.get("review")
     if (
         not current
+        or not permitted(context, user, current[0].vehicle)
         or not current[0].matches(user, update.effective_chat.id, token)
         or current[1] != query.message.message_id
     ):

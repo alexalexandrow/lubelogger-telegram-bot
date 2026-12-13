@@ -693,3 +693,51 @@ async def test_personal_shortcuts_bind_current_vehicle(app: Application, tmp_pat
     assert "add:fuel:" not in str(page["reply_markup"])
     await send(app, "add:odo:9", button=True)
     assert app.user_data[10]["odo_vehicle_override"] == 9
+
+
+async def test_vehicle_permissions_every_path(app: Application, tmp_path: Path) -> None:
+    from bot.models.responses import Vehicle
+
+    store = await settings_store(app, tmp_path)
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = [Vehicle(id=5, make="Private"), Vehicle(id=8, make="Shared")]
+    app.bot_data["vehicle_access"] = {10: [8]}
+    page = await send(app, "/vehicle")
+    assert "Shared" in str(page["reply_markup"]) and "Private" not in str(page["reply_markup"])
+    client.reset_mock()
+    await send(app, "vehicle:5", button=True)
+    await send(app, "menu:card", button=True)
+    await send(app, "add:odo:5", button=True)
+    await send(app, "/last fuel")
+    await send(app, "/odo --vehicle 5")
+    await send(app, "/service 345 Oil 21 --vehicle 5")
+    await send(app, "/fuel@log_bot 345 25 32 --vehicle 5", chat=-101)
+    await send(app, "/odo 456 --vehicle 8", user=11, chat=11)
+    assert not client.mock_calls
+    assert await store.get_draft(10) is None
+    await send(app, "/odo 456 --vehicle 8")
+    app.bot_data["vehicle_access"] = {10: [9]}
+    client.reset_mock()
+    await confirm(app)
+    await send(app, "/resume")
+    assert not client.mock_calls
+    assert not app.user_data[10]
+
+
+async def test_revoked_entries_stay_pending_without_retries(tmp_path: Path) -> None:
+    from bot.services.database import init_db
+    from bot.services.queue_service import QueueService
+
+    path = str(tmp_path / "entries.db")
+    await init_db(path)
+    queue = QueueService(path, allowed_users=[10], vehicle_access={10: [8], 11: [9]})
+    for user, vehicle in [(10, 5), (11, 9), (10, 8)]:
+        await queue.enqueue(user, vehicle, "odometer", '{"date":"2025-01-01","odometer":33}')
+    client = AsyncMock()
+    client.odometer_record_exists.return_value = False
+    result = await queue.flush(client)
+    assert result.sent == 1 and result.remaining == 2
+    client.odometer_record_exists.assert_awaited_once()
+    client.add_odometer_record.assert_awaited_once()
+    assert client.add_odometer_record.await_args.args[0] == 8
+    assert all(item.retry_count == 0 for item in await queue.get_pending())

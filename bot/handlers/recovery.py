@@ -6,6 +6,7 @@ from telegram import Update
 from telegram.ext import ContextTypes, ConversationHandler
 
 from bot.handlers import fuel, odometer, service
+from bot.handlers.access import permitted
 from bot.handlers.personal import labels
 from bot.handlers.review import issue
 from bot.handlers.screens import mileage_prompt, prompt
@@ -53,6 +54,9 @@ async def resume(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     keys = [key for key in _STEPS if key in fields]
     if not keys or keys[0] not in ("fuel_vehicle_id", "service_vehicle_id", "odo_vehicle_override"):
         await update.message.reply_text(get_text("no_draft", lang))
+        return ConversationHandler.END
+    if not permitted(context, user, fields[keys[0]]):
+        await update.message.reply_text(get_text("no_vehicle", lang))
         return ConversationHandler.END
     context.user_data.update({k: fields[k] for k in keys})
     state, key = _STEPS[keys[-1]]

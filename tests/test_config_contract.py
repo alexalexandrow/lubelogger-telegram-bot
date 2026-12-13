@@ -34,6 +34,7 @@ def test_released_defaults(source: Path | None) -> None:
         "group_mode": "mention_only",
         "allowed_chat_ids": [],
         "family_groups": {},
+        "vehicle_access": {},
         "tz": "Europe/Riga",
         "sent_retention_days": 30,
         "queue_retry_interval": 300,

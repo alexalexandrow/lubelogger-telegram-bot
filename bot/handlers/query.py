@@ -9,6 +9,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import ContextTypes
 
 from bot.exceptions import LubeLoggerApiError, LubeLoggerResponseError, LubeLoggerUnreachableError
+from bot.handlers.access import active_vehicle
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text, get_text_with_units
@@ -24,7 +25,7 @@ async def last_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     config_store: ConfigStore = context.bot_data["config_store"]
     user_id = update.effective_user.id
     lang = await config_store.get_language(user_id)
-    vehicle_id = await config_store.get_active_vehicle(user_id)
+    vehicle_id = await active_vehicle(context, user_id)
 
     if vehicle_id is None:
         await show(update, get_text("no_vehicle", lang), lang)
@@ -134,7 +135,7 @@ async def vehicle_card(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     client: LubeLoggerClient = context.bot_data["lubelogger_client"]
     user = update.effective_user.id
     lang = await store.get_language(user)
-    vehicle_id = await store.get_active_vehicle(user)
+    vehicle_id = await active_vehicle(context, user)
     choose = InlineKeyboardMarkup(
         [[InlineKeyboardButton(get_text("menu_vehicle", lang), callback_data="menu:vehicle")]]
     )

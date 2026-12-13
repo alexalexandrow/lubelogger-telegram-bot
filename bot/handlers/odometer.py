@@ -20,6 +20,7 @@ from bot.exceptions import (
     LubeLoggerApiError,
     ParseError,
 )
+from bot.handlers.access import permitted
 from bot.handlers.personal import labels
 from bot.handlers.review import stage
 from bot.handlers.screens import clear_prompt, mileage_input, mileage_prompt, prompt
@@ -78,7 +79,7 @@ async def _submit_odometer(
     lang = await config_store.get_language(user_id)
 
     vehicle_id = await _get_vehicle_id(user_id, config_store, vehicle_override)
-    if vehicle_id is None:
+    if not permitted(context, user_id, vehicle_id):
         await update.message.reply_text(get_text("no_vehicle", lang))
         return
 
@@ -134,9 +135,9 @@ async def odo_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int
     if not remaining_args.strip():
         if vehicle_override is None:
             vehicle_override = await config_store.get_active_vehicle(user_id)
-            if vehicle_override is None:
-                await update.message.reply_text(get_text("no_vehicle", lang))
-                return ConversationHandler.END
+        if not permitted(context, user_id, vehicle_override):
+            await update.message.reply_text(get_text("no_vehicle", lang))
+            return ConversationHandler.END
         return await begin_odo(update, context, lang, vehicle_override)
 
     try:

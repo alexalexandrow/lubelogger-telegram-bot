@@ -47,7 +47,16 @@ class QueueService:
     and items are marked failed after max_retries attempts.
     """
 
-    def __init__(self, db_path: str, max_retries: int = 3) -> None:
+    def __init__(
+        self,
+        db_path: str,
+        max_retries: int = 3,
+        *,
+        allowed_users: list[int] | None = None,
+        vehicle_access: dict[int, list[int]] | None = None,
+    ) -> None:
+        self._users = set(allowed_users) if allowed_users is not None else None
+        self._access = vehicle_access or {}
         self._db_path = db_path
         self.max_retries = max_retries
         self._flush_lock = asyncio.Lock()
@@ -219,6 +228,11 @@ class QueueService:
         sent_items: list[QueueItem] = []
         failed_items: list[QueueItem] = []
         for item in pending:
+            # Hold revoked entries without reading history or consuming retries.
+            if self._users is not None and item.user_id not in self._users:
+                continue
+            if self._access and item.vehicle_id not in self._access.get(item.user_id, ()):
+                continue
             try:
                 payload = _PAYLOAD_TYPES[item.record_type].model_validate_json(item.payload)
             except (KeyError, ValueError):

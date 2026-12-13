@@ -4,6 +4,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import ContextTypes
 
 from bot.exceptions import BotError
+from bot.handlers.access import active_vehicle, permitted
 from bot.handlers.screens import show
 from bot.i18n import get_text
 from bot.models.preferences import Preferences
@@ -37,8 +38,8 @@ async def settings_command(
         f"{get_text('pref_lang', lang)} · {lang.upper()}",
         f"{get_text('pref_units', lang)} · {units.distance} / {units.volume} / {units.currency}",
     ]
-    active = await store.get_active_vehicle(user)
-    favorite = prefs.favorite_vehicle
+    active = await active_vehicle(context, user)
+    favorite = prefs.favorite_vehicle if permitted(context, user, prefs.favorite_vehicle) else None
     lines.extend(
         [
             f"{get_text('pref_active', lang)} · {active or '—'}",
@@ -155,8 +156,8 @@ async def preference_action(
         return
     if action.startswith(("pin:", "use:")):
         pin = action.startswith("pin:")
-        vehicle = await store.get_active_vehicle(user) if pin else prefs.favorite_vehicle
-        if not vehicle or action.partition(":")[2] != str(vehicle):
+        vehicle = await active_vehicle(context, user) if pin else prefs.favorite_vehicle
+        if not permitted(context, user, vehicle) or action.partition(":")[2] != str(vehicle):
             await settings_command(update, context, get_text("card_changed", lang))
             return
         if pin:
