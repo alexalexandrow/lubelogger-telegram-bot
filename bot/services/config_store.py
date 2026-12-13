@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
+from bot.models.preferences import Preferences
 from bot.services.database import get_db
 
 
@@ -92,3 +93,18 @@ class ConfigStore:
             )
             await db.commit()
             return cursor.rowcount == 1
+
+    async def preferences(self, user: int) -> Preferences:
+        async with get_db(self._db_path) as db:
+            rows = await db.execute_fetchall(
+                "SELECT data FROM preferences_v1 WHERE user_id=?", (user,)
+            )
+            return Preferences.model_validate_json(rows[0][0]) if rows else Preferences()
+
+    async def save_preferences(self, user: int, preferences: Preferences) -> None:
+        async with get_db(self._db_path) as db:
+            await db.execute(
+                "INSERT OR REPLACE INTO preferences_v1 VALUES (?,?)",
+                (user, preferences.model_dump_json()),
+            )
+            await db.commit()

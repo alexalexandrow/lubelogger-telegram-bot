@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.4.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.10).**
+**Released through [v1.5.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -116,11 +116,30 @@ and [corrections after submission](docs/record-corrections.md). Personal setting
 
 ## v1.5.x · Personal settings
 
-- [ ] **1.5.0–1.5.4** Store preferences per user, expose a settings menu and
-  distinguish a favorite vehicle from a temporary selection. Test unit labels
-  and confirmation choices with two users across restarts.
-- [ ] **1.5.5–1.5.9** Add personal time zones, favorite actions, family group
-  settings, vehicle permissions and preference export and restore.
+### A · Personal settings
+
+| Release | Acceptance check |
+| --- | --- |
+| [1.5.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.0) · shipped | Persist validated preferences independently for each Telegram user. |
+| 1.5.1 | Open private settings, inspect values and restore defaults. |
+| 1.5.2 | Save a favorite vehicle separately from the active selection and switch back on demand. |
+| 1.5.3 | Choose personal unit labels without converting amounts. |
+| 1.5.4 | Choose confirmation behavior and test two users across restarts. |
+
+### B · Personal shortcuts
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.5.5 | Apply personal time zones to record dates and validation. |
+| 1.5.6 | Pin favorite vehicle actions to the private menu. |
+
+### C · Family access and portability
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.5.7 | Configure family chat membership and read-only or write access per group. |
+| 1.5.8 | Enforce per-user vehicle permissions on selection, queries, writes and retries. |
+| 1.5.9 | Export and restore validated personal preferences without transferring privileges. |
 
 ## v1.6.x · History and analytics
 

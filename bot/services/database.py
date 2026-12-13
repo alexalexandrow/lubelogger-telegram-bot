@@ -82,6 +82,9 @@ async def init_db(db_path: str) -> None:
                 await migrate(db)
                 await db.execute(f"PRAGMA user_version = {revision}")
             await _check_tables(db)
+            await db.execute("""CREATE TABLE IF NOT EXISTS preferences_v1 (
+                user_id INTEGER PRIMARY KEY, data TEXT NOT NULL
+            )""")
             # Additive extension, independent of the queue and legacy writer layout.
             await db.execute("""CREATE TABLE IF NOT EXISTS entry_drafts_v1 (
                 user_id INTEGER PRIMARY KEY, token TEXT NOT NULL, data TEXT NOT NULL

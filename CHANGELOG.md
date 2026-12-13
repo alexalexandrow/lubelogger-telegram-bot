@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-13
+
+### Added
+
+- Store independent user preferences in SQLite with strict validation and safe defaults. Keep language and active vehicle writes compatible with older clients.
+
+[Compare with 1.4.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.10...v1.5.0)
+
 ## [1.4.10] - 2026-12-13
 
 ### Added
@@ -547,7 +555,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.4.10...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.0...main
+[1.5.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.0
 [1.4.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.10
 [1.4.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.9
 [1.4.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.8
