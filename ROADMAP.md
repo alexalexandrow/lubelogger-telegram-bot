@@ -301,6 +301,9 @@ reports and the TrueNAS package. See the [upgrade notes](README.md#updating-the-
 
 ### A · Rights and distribution notices
 
+**Block A complete.** The [distribution review](docs/license-audit.md) covers both architectures.
+The runtime ships the [third-party notices](THIRD_PARTY_NOTICES.md) and original MIT text.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.11.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.1) · shipped | Audit authorship, runtime wheels, bundled fonts, images and legacy release terms. |

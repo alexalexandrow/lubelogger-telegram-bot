@@ -472,6 +472,9 @@ It builds on [Eddie Barzi’s original project](https://github.com/19eddie/lubel
 
 [MIT](LICENSE)
 
+See the [distribution review](docs/license-audit.md), [upstream MIT notice](LICENSES/MIT.txt)
+and [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components.
+
 ## Maintainer releases
 
 Update the [roadmap](ROADMAP.md) when a milestone changes. Update the project
