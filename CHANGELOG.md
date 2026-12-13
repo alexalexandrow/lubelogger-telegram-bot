@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.7] - 2026-12-13
+
+### Changed
+
+- Provide French menus, accented labels, private reports and guided oui and non answers.
+
+[Compare with 1.12.6](https://github.com/alexalexandrow/odobot/compare/v1.12.6...v1.12.7)
+
 ## [1.12.6] - 2026-12-13
 
 ### Changed
@@ -1109,7 +1117,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.6...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.7...main
+[1.12.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.7
 [1.12.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.6
 [1.12.5]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.5
 [1.12.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.4

@@ -8,4 +8,5 @@ SUPPORTED_LANGUAGES = {
     "de": "Deutsch",
     "pl": "Polski",
     "es": "Español",
+    "fr": "Français",
 }
