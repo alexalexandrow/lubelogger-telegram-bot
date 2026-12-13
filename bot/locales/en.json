@@ -1,4 +1,10 @@
 {
+  "help_report": "Private spending report",
+  "help_hint_report": "Show totals for your current vehicle.",
+  "report_title": "Vehicle #{vehicle} · {period}",
+  "report_all": "All dates",
+  "report_incomplete": "Excluded missing or invalid costs",
+  "report_empty": "No records for this period.",
   "help_history": "Browse private vehicle history",
   "help_hint_history": "Choose fuel, service or odo and an optional page number.",
   "hist_empty": "No records on this page.",

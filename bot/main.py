@@ -27,6 +27,7 @@ from bot.handlers.personal import PersonalApplication, load_personal
 from bot.handlers.preferences import settings_command
 from bot.handlers.query import last_command, queue_command, status_command
 from bot.handlers.records import cancel_record, guard_prompt, records
+from bot.handlers.report import report_command
 from bot.handlers.review import edit_text, invalidate, review_action
 from bot.handlers.settings import get_settings_handlers
 from bot.handlers.vehicle import get_vehicle_handlers
@@ -148,6 +149,9 @@ def register_handlers(app: Application, config: BotConfig) -> None:
     )
     app.add_handler(
         CommandHandler("history", history_command, filters=auth & filters.ChatType.PRIVATE)
+    )
+    app.add_handler(
+        CommandHandler("report", report_command, filters=auth & filters.ChatType.PRIVATE)
     )
     app.add_handler(CommandHandler("help", help_command, filters=auth))
 

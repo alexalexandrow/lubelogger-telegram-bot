@@ -1,0 +1,49 @@
+"""Private reports for permitted vehicles."""
+
+import asyncio
+
+from telegram import Update
+from telegram.ext import ContextTypes
+
+from bot.exceptions import BotError
+from bot.handlers.access import active_vehicle
+from bot.handlers.personal import labels
+from bot.handlers.screens import show
+from bot.i18n import get_text
+from bot.services.analytics import Entry, history, totals
+from bot.units import get_display_units
+
+KINDS = ("fuel",)
+
+
+def summary(rows: list[Entry], lang: str) -> list[str]:
+    parts = []
+    for (kind, currency), value in sorted(totals(rows).items()):
+        parts.append(f"{get_text('hist_' + kind, lang)} · {currency} {value:.2f}")
+    missing = sum(r.cost is None for r in rows)
+    if missing:
+        parts.append(f"{get_text('report_incomplete', lang)} · {missing}")
+    return parts or [get_text("report_empty", lang)]
+
+
+async def load_rows(context: ContextTypes.DEFAULT_TYPE, vehicle: int) -> list[Entry]:
+    client = context.bot_data["lubelogger_client"]
+    units = get_display_units(labels(context))
+    groups = await asyncio.gather(*(history(client, vehicle, k, units) for k in KINDS))
+    return sorted((r for group in groups for r in group), key=lambda r: r.day)
+
+
+async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    user = update.effective_user.id
+    lang = await context.bot_data["config_store"].get_language(user)
+    vehicle = await active_vehicle(context, user)
+    if vehicle is None:
+        await show(update, get_text("no_vehicle", lang), lang)
+        return
+    try:
+        rows = await load_rows(context, vehicle)
+        title = get_text("report_title", lang, vehicle=vehicle, period=get_text("report_all", lang))
+        text = "\n".join([title, *summary(rows, lang)])
+    except (ValueError, BotError):
+        text = get_text("lubelogger_error", lang)
+    await show(update, text, lang)

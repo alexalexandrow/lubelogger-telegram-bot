@@ -52,6 +52,7 @@ COMMAND_CATALOG: tuple[CommandSpec, ...] = (
         "last", "help_last", usage_key="help_usage_last", section_key="help_section_status"
     ),
     CommandSpec("history", "help_history", section_key="help_section_status"),
+    CommandSpec("report", "help_report", section_key="help_section_status"),
     CommandSpec("status", "help_status", section_key="help_section_status"),
     CommandSpec("queue", "help_queue", section_key="help_section_status"),
 )

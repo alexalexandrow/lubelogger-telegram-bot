@@ -1,4 +1,10 @@
 {
+  "help_report": "Rapporto privato delle spese",
+  "help_hint_report": "Mostra i totali del veicolo attivo.",
+  "report_title": "Veicolo n. {vehicle} · {period}",
+  "report_all": "Tutte le date",
+  "report_incomplete": "Costi mancanti o non validi esclusi",
+  "report_empty": "Nessuna voce nel periodo.",
   "help_history": "Consulta lo storico privato",
   "help_hint_history": "Scegli fuel, service o odo e un numero di pagina facoltativo.",
   "hist_empty": "Nessun dato in questa pagina.",

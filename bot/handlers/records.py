@@ -90,6 +90,7 @@ def records(auth: filters.BaseFilter) -> ConversationHandler:
             CommandHandler(
                 [
                     "history",
+                    "report",
                     "settings",
                     "cancel",
                     "start",

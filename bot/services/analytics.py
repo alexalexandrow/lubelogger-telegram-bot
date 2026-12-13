@@ -62,3 +62,12 @@ async def history(
     records = await client.history(vehicle, kind)
     entries = [parse_entry(row, kind, defaults) for row in records]
     return sorted(entries, key=lambda r: (r.day, r.mileage or 0))
+
+
+def totals(rows: list[Entry]) -> dict[tuple[str, str], Decimal]:
+    result: dict[tuple[str, str], Decimal] = {}
+    for r in rows:
+        if r.cost is not None:
+            key = r.kind, r.units.currency
+            result[key] = result.get(key, Decimal(0)) + r.cost
+    return result
