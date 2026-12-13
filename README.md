@@ -158,7 +158,7 @@ or forbidden favorite is rejected.
 | `/status` | Check LubeLogger connectivity and queue status |
 | `/queue` | Show your pending records and failures requiring review |
 | `/settings` | Manage private preferences |
-| `/lang` | Choose English, Italian, Russian or Latvian |
+| `/lang` | Choose one of eight languages |
 | `/cancel` | Cancel active conversation |
 | `/resume` | Recover your private draft after a restart |
 
@@ -449,8 +449,8 @@ These tests require no bot token or live NAS.
 
 ### Adding a language
 
-English, Italian, Russian and Latvian are available through `/lang`. The
-[v1.12.x localization plan](ROADMAP.md#v112x--localization) lists proposed languages.
+Use `/lang` to choose English, Italian, Russian, Latvian, German, Polish, Spanish or French. The
+[v1.12.x localization plan](ROADMAP.md#v112x--localization) tracks localization checks.
 
 Register the two-letter code and native name in [the registry](bot/languages.py).
 Copy [English](bot/locales/en.json) into the matching JSON file. Keep every

@@ -369,6 +369,8 @@ Use `/lang` to change the language for your account.
 
 ### C · Additional languages
 
+**Block C complete.** Eight languages are available for private and group interactions.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.12.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.4) · shipped | German (de). Verify long labels and typed ja and nein. |
