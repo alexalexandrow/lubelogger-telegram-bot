@@ -8,6 +8,29 @@ body:
   attributes:
     value: Issues are public. Remove tokens, API keys, passwords, private URLs and Telegram IDs from text,
       logs and screenshots. Never attach your .env file or database. Do not report vulnerabilities here.
+- type: dropdown
+  id: integration
+  attributes:
+    label: Related integration (optional)
+    options:
+    - Repairs
+    - Expenses
+    - Attachments
+    - Multiple servers
+    - EV charging
+    - Home Assistant
+    - LubeLogger webhooks
+    - Telegram Mini App
+    - Other
+- type: dropdown
+  id: frequency
+  attributes:
+    label: How often would you use this? (optional)
+    options:
+    - Daily
+    - Weekly
+    - Monthly
+    - Occasionally
 - type: textarea
   attributes:
     label: What are you trying to do?

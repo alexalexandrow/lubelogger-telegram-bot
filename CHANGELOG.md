@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-13
+
+### Added
+
+- Collect optional integration and usage frequency choices in the public feature request form to inform future decisions.
+
+[Compare with 1.8.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.8.1...v1.8.2)
+
 ## [1.8.1] - 2026-12-13
 
 ### Added
@@ -755,7 +763,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.8.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.8.2...main
+[1.8.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.2
 [1.8.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.1
 [1.8.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.0
 [1.7.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.2
