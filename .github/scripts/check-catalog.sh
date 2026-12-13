@@ -21,7 +21,10 @@ if [[ $engine == podman ]]; then user+=(--userns=keep-id); fi
   --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev \
   -e PYTHONDONTWRITEBYTECODE=1 -e FAKE_ENV=1 -e PYTHONPATH=/work/.github/scripts \
   -v "$work:/work" -w /work --entrypoint python3 "$validator" catalog_probe.py
-for file in "$work"/outputs/*.json; do
+files=("$work"/outputs/*.json)
+[[ ${#files[@]} == 8 ]]
+for file in "$work"/outputs/{api,basic,host,anonymous}-{production,ci}.json; do
+  test -s "$file"
   docker compose -p catalog-test -f "$file" config --quiet
   echo "Validated ${file##*/}"
 done
@@ -39,3 +42,18 @@ if [[ -n ${CANDIDATE_DIGEST:-} ]]; then
   docker pull --platform linux/amd64 "$(jq -er '.services.permissions.image' "$work/outputs/api-ci.json")"
   bash .github/scripts/test-platform.sh "$work/outputs" "$image" "$previous"
 fi
+
+# Only publish validated metadata and counts. Keep rendered environments private.
+library=$(jq -er '.library' "$work/evidence.json")
+rejected=$(jq -er '.rejected' "$work/evidence.json")
+[[ $library =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+[[ $rejected =~ ^[0-9]+$ && $rejected -ge 21 ]]
+{
+  echo "### TrueNAS catalog validation"
+  echo "- Catalog revision \`$revision\`"
+  echo "- Library \`$library\`"
+  echo "- Validated ${#files[@]} Compose files and rejected $rejected invalid configurations"
+  if [[ -n ${CANDIDATE_DIGEST:-} ]]; then
+    echo "- Offline AMD64 recreation and rollback passed with \`$CANDIDATE_DIGEST\`"
+  fi
+} | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"

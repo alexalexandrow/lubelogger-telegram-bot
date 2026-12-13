@@ -20,7 +20,7 @@ def render(data: dict) -> dict:
     return json.loads(outputs["docker-compose.yaml"])
 
 
-def check_metadata() -> None:
+def check_metadata() -> str:
     app = metadata.load_app("community", ROOT)
     metadata.prepare_app_libs(ROOT)
     config = metadata.read_yaml(ROOT / "app.yaml")
@@ -46,6 +46,7 @@ def check_metadata() -> None:
         field = metadata.find_question(fields, name)["schema"]
         assert field["private"] and field["required"] and not field["default"]
     print("TrueNAS metadata, library hash, questions and templates passed")
+    return config["lib_version"]
 
 
 def check_case(name: str, values: dict, ci: bool) -> None:
@@ -101,7 +102,7 @@ def check_case(name: str, values: dict, ci: bool) -> None:
     Path(f"outputs/{name}-{mode}.json").write_text(json.dumps(result))
 
 
-def check_invalid(base: dict) -> None:
+def check_invalid(base: dict) -> int:
     cases = [
         {"token": ""},
         {"user_ids": "0"},
@@ -143,9 +144,10 @@ def check_invalid(base: dict) -> None:
         else:
             raise AssertionError(f"Accepted invalid fields {list(change)}")
     print(f"Rejected {len(invalid)} invalid configurations")
+    return len(invalid)
 
 
-check_metadata()
+library = check_metadata()
 basic = metadata.read_yaml(SAMPLES / "basic-values.yaml")
 anonymous = copy.deepcopy(basic)
 anonymous["bot"].update(auth="none", group_mode="disabled")
@@ -157,4 +159,5 @@ for name, data in {
 }.items():
     for ci in (True, False):
         check_case(name, data, ci)
-check_invalid(basic)
+rejected = check_invalid(basic)
+Path("evidence.json").write_text(json.dumps({"library": library, "rejected": rejected}))

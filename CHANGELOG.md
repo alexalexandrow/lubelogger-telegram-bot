@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-13
+
+### Added
+
+- Require all eight rendered Compose configurations and report the catalog revision, library, rejected cases and tested candidate digest in GitHub Actions.
+
+[Compare with 1.9.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.1...v1.9.2)
+
 ## [1.9.1] - 2026-12-13
 
 ### Added
@@ -779,7 +787,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.9.2...main
+[1.9.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.2
 [1.9.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.1
 [1.9.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.9.0
 [1.8.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.2
