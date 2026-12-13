@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-13
+
+### Added
+
+- Pin the active vehicle, switch temporarily and return to the favorite after checking that it still exists. Clearing a favorite leaves the active selection intact.
+
+[Compare with 1.5.1](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.1...v1.5.2)
+
 ## [1.5.1] - 2026-12-13
 
 ### Added
@@ -563,7 +571,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.1...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.5.2...main
+[1.5.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.2
 [1.5.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.1
 [1.5.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.5.0
 [1.4.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.4.10

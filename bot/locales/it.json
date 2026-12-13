@@ -1,4 +1,9 @@
 {
+  "pref_favorite": "Veicolo preferito",
+  "pref_pin": "Salva n. {vehicle}",
+  "pref_use": "Usa n. {vehicle}",
+  "pref_clear": "Rimuovi preferito",
+  "pref_active": "Veicolo attivo",
   "menu_settings": "Impostazioni",
   "help_settings": "Gestisci le impostazioni personali in privato",
   "help_hint_settings": "Apri la chat privata per gestire le preferenze.",

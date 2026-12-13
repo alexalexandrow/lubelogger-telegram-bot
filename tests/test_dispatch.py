@@ -584,3 +584,22 @@ async def test_settings_reset_private_only(app: Application, tmp_path: Path) -> 
     await send(app, "menu:pref:reset_yes", button=True)
     assert await store.preferences(10) == Preferences()
     assert await store.get_active_vehicle(10) == 5
+
+
+async def test_favorite_and_active_are_independent(app: Application, tmp_path: Path) -> None:
+    from bot.models.responses import Vehicle
+
+    store = await settings_store(app, tmp_path)
+    await send(app, "/settings")
+    await send(app, "menu:pref:pin:5", button=True)
+    await store.set_active_vehicle(10, 9)
+    assert (await store.preferences(10)).favorite_vehicle == 5
+    client = app.bot_data["lubelogger_client"]
+    client.get_vehicles.return_value = []
+    await send(app, "menu:pref:use:5", button=True)
+    assert await store.get_active_vehicle(10) == 9
+    client.get_vehicles.return_value = [Vehicle(id=5)]
+    await send(app, "menu:pref:use:5", button=True)
+    assert await store.get_active_vehicle(10) == 5
+    await send(app, "menu:pref:clear", button=True)
+    assert (await store.preferences(10)).favorite_vehicle is None

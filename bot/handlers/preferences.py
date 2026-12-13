@@ -3,6 +3,7 @@
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import ContextTypes
 
+from bot.exceptions import BotError
 from bot.handlers.screens import show
 from bot.i18n import get_text
 from bot.models.preferences import Preferences
@@ -26,9 +27,23 @@ async def settings_command(
         f"{get_text('pref_lang', lang)} · {lang.upper()}",
         f"{get_text('pref_units', lang)} · {units.distance} / {units.volume} / {units.currency}",
     ]
+    active = await store.get_active_vehicle(user)
+    favorite = prefs.favorite_vehicle
+    lines.extend(
+        [
+            f"{get_text('pref_active', lang)} · {active or '—'}",
+            f"{get_text('pref_favorite', lang)} · {favorite or '—'}",
+        ]
+    )
     if notice:
         lines.append(notice)
     rows = [[InlineKeyboardButton(get_text("menu_lang", lang), callback_data="menu:lang")]]
+    if active and active != favorite:
+        rows.append([button(get_text("pref_pin", lang, vehicle=active), f"pin:{active}")])
+    if favorite:
+        if active != favorite:
+            rows.append([button(get_text("pref_use", lang, vehicle=favorite), f"use:{favorite}")])
+        rows.append([button(get_text("pref_clear", lang), "clear")])
     rows.append([button(get_text("pref_reset", lang), "reset")])
     await show(update, "\n".join(lines), lang, InlineKeyboardMarkup(rows))
 
@@ -39,6 +54,31 @@ async def preference_action(
     store = context.bot_data["config_store"]
     user = update.effective_user.id
     lang = await store.get_language(user)
+    prefs = await store.preferences(user)
+    if action == "clear":
+        await store.save_preferences(user, prefs.updated(favorite_vehicle=None))
+        await settings_command(update, context)
+        return
+    if action.startswith(("pin:", "use:")):
+        pin = action.startswith("pin:")
+        vehicle = await store.get_active_vehicle(user) if pin else prefs.favorite_vehicle
+        if not vehicle or action.partition(":")[2] != str(vehicle):
+            await settings_command(update, context, get_text("card_changed", lang))
+            return
+        if pin:
+            await store.save_preferences(user, prefs.updated(favorite_vehicle=vehicle))
+        else:
+            try:
+                vehicles = await context.bot_data["lubelogger_client"].get_vehicles()
+            except (BotError, ValueError, TypeError):
+                await settings_command(update, context, get_text("lubelogger_error", lang))
+                return
+            if not any(v.id == vehicle for v in vehicles):
+                await settings_command(update, context, get_text("vehicle_not_found", lang))
+                return
+            await store.set_active_vehicle(user, vehicle)
+        await settings_command(update, context)
+        return
     if action == "reset":
         keyboard = InlineKeyboardMarkup([[button(get_text("pref_reset", lang), "reset_yes")]])
         await show(update, get_text("pref_sure", lang), lang, keyboard, back="settings")
