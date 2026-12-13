@@ -218,6 +218,15 @@ Fuel cost per distance uses only complete intervals with known costs. Explicit
 currency and unit labels stay separate. Where the server omits them the bot
 assumes your display labels, so verify them before interpreting results.
 
+Use `/report 2026-03` for March or `/report 2026` for a calendar year.
+Both ends of each full-tank interval must fall inside the requested period.
+`/report chart 2026` plots monthly spending on independent category and
+currency scales. Missing months have no rows. Without a year, the chart
+uses your local year.
+
+`/report compare 8 2026` shows your current vehicle and vehicle 8 separately.
+Both must be allowed. The command leaves your active selection unchanged.
+
 ### Groups
 
 By default, use `/status@your_bot` or `/odo@your_bot 45200` in a group. Replace `your_bot` with the actual username. Matching ignores case. Ordinary messages and commands for other bots are ignored. Enter fuel, service and odometer records in a single message. Use a private chat for guided entry.

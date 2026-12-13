@@ -147,7 +147,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.6.x · History and analytics
 
-**Block A complete.** Calendar reports follow in block B.
+**Blocks A and B complete.** Private file exports follow in block C.
 
 ### A · History and costs
 
