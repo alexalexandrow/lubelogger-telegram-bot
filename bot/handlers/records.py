@@ -92,6 +92,7 @@ def records(auth: filters.BaseFilter) -> ConversationHandler:
                     "history",
                     "report",
                     "export",
+                    "reminders",
                     "settings",
                     "cancel",
                     "start",

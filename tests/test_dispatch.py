@@ -885,3 +885,23 @@ async def test_private_export(app: Application, fmt: str) -> None:
     app.bot_data["vehicle_access"] = {10: [6]}
     assert "text" in await send(app, "/export csv")
     assert client.history.await_count == 2
+
+
+async def test_reminders_private_and_scoped(app: Application) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.reminders.return_value = [
+        {
+            "vehicleId": "5",
+            "id": "7",
+            "description": "Oil",
+            "userMetric": "Both",
+            "dueDate": "2099-01-01",
+            "dueOdometer": "123",
+            "dueDistance": "-5",
+        },
+        {"vehicleId": 9, "description": "Other"},
+    ]
+    text = (await send(app, "/reminders"))["text"]
+    assert "● Oil" in text and "123 km" in text and "Other" not in text
+    await send(app, "/reminders@log_bot", chat=-101)
+    client.reminders.assert_awaited_once_with(5)

@@ -219,6 +219,11 @@ class LubeLoggerClient:
             return None
         return max(records, key=self._record_sort_key)
 
+    async def reminders(self, vehicle_id: int) -> list[dict[str, object]]:
+        path = "/api/vehicle/reminders"
+        response = await self._request("GET", path, params={"vehicleId": vehicle_id})
+        return _decode_record_list(response, path)
+
     async def history(self, vehicle_id: int, kind: str) -> list[dict[str, object]]:
         endpoint = {"fuel": "gas", "service": "service", "odo": "odometer"}[kind]
         return await self._records(vehicle_id, endpoint)

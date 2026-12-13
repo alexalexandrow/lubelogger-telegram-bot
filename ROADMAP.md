@@ -1,6 +1,6 @@
 # LubeLogger Telegram Bot roadmap
 
-**Released through [v1.6.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.10).**
+**Released through [v1.7.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization is planned
@@ -177,10 +177,23 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.7.x · Reminders and notifications
 
-- [ ] Check which reminders and completion events the server API exposes.
-- [ ] Add opt-in time and mileage reminders with time zones, snooze and
-  duplicate suppression after restarts.
-- [ ] Evaluate monthly summaries and outage notices with quiet hours.
+### A · Reminder API
+
+| Release | Acceptance check |
+| --- | --- |
+| [1.7.0](https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.0) · shipped | List current date and odometer reminders and document the completion boundary. |
+
+### B · Delivery
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.7.1 | Opt in privately per vehicle, snooze, check local dates and mileage, suppress duplicate alerts after restart. |
+
+### C · Notification choices
+
+| Release | Acceptance check |
+| --- | --- |
+| 1.7.2 | Offer quiet hours, opt-in previous-month summaries and outage or recovery notices. |
 
 ## v1.8.x · Candidate integrations
 

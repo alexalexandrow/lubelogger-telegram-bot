@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-13
+
+### Added
+
+- Read current reminders with /reminders for the active vehicle and show due status. Document why a changed reminder cannot prove service completion.
+
+[Compare with 1.6.10](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.10...v1.7.0)
+
 ## [1.6.10] - 2026-12-13
 
 ### Added
@@ -715,7 +723,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.10...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.7.0...main
+[1.7.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.0
 [1.6.10]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.10
 [1.6.9]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.9
 [1.6.8]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.8
