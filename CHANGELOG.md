@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.10.16] - 2026-12-13
+
+### Added
+
+- Cover leap centuries, incomplete date options, spring and autumn transitions and scoped personal calendars.
+
+[Compare with 1.10.15](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.15...v1.10.16)
+
 ## [1.10.15] - 2026-12-13
 
 ### Added
@@ -915,7 +923,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.15...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.10.16...main
+[1.10.16]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.16
 [1.10.15]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.15
 [1.10.14]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.14
 [1.10.13]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.10.13

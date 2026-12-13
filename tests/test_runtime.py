@@ -69,3 +69,40 @@ def test_reject_invalid_marker(tmp_path: Path) -> None:
     assert not health.fresh(marker)
     with pytest.raises(OSError):
         health.refresh(marker)
+
+
+def test_leap_year_and_century() -> None:
+    from bot.services.analytics import period_key
+    from bot.services.command_parser import CommandParser, ParseError
+
+    with patch.object(validators, "record_today", return_value=datetime(2024, 2, 29).date()):
+        for value in ("2000-02-29", "2024-02-29"):
+            assert validators.validate_fuel_date(value) == value
+        for value in ("", "1900-02-29", "2023-02-29", "2024-03-01"):
+            with pytest.raises(ValueError):
+                validators.validate_fuel_date(value)
+    assert period_key(["2024-02"]) == "2024-02"
+    with pytest.raises(ParseError):
+        CommandParser.parse_fuel("100 10 5 --date --partial")
+
+
+@pytest.mark.parametrize(("month", "day", "hours"), [(3, 29, (2, 4)), (10, 25, (3, 3))])
+def test_dst_transition_and_override(
+    month: int, day: int, hours: tuple[int, int], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from zoneinfo import ZoneInfo
+
+    zone = ZoneInfo("Europe/Riga")
+    monkeypatch.setattr(validators, "_record_zone", zone)
+    with patch.object(validators, "datetime", wraps=datetime) as clock:
+        for index, hour in enumerate(hours):
+            instant = datetime(2026, month, day, index, 30, tzinfo=UTC)
+            clock.now.side_effect = instant.astimezone
+            assert instant.astimezone(zone).hour == hour
+            assert validators.record_today().day == day
+            token = validators.personal_zone.set(ZoneInfo("America/New_York"))
+            try:
+                assert validators.record_today().day == day - 1
+            finally:
+                validators.personal_zone.reset(token)
+            assert validators.record_today().day == day
