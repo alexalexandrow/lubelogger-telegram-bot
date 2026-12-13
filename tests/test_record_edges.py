@@ -88,3 +88,49 @@ async def test_fuel_cancel_or_missing_message(app: Application) -> None:
         assert not ctx.user_data
     update.callback_query.answer.assert_awaited_once()
     update.message.reply_text.assert_awaited_once_with(get_text("conversation_cancelled", "en"))
+
+
+@pytest.mark.parametrize(
+    ("args", "key"),
+    [
+        ("bad", "usage_service"),
+        ("0 Oil 1", "invalid_odometer"),
+        ("1 Oil -1", "invalid_cost"),
+        ('1 "   " 5', "invalid_description"),
+    ],
+)
+async def test_service_input(app: Application, args: str, key: str) -> None:
+    assert (await send(app, "/service " + args))["text"] == get_text(key, "en")
+
+
+async def test_service_draft_retry(app: Application) -> None:
+    from bot.handlers import service
+
+    await rejected(app, service, "/service 123 Oil 5")
+    await send(app, "/service")
+    for value, field in [
+        ("-1", "odometer"),
+        ("123", None),
+        (" ", "description"),
+        ("Oil", None),
+        ("NaN", "cost"),
+    ]:
+        result = await send(app, value)
+        if field:
+            assert get_text("invalid_" + field, "en") in result["text"]
+    assert app.user_data[10]["service_description"] == "Oil"
+    app.user_data[10]["service_odometer"] = "0"
+    assert (await send(app, "20"))["text"] == get_text("invalid_odometer", "en")
+    assert "service_description" not in app.user_data[10]
+    update, ctx = dialog(app)
+    ctx.user_data["service_description"] = "Oil"
+    assert await service.service_cancel(update, ctx) == ConversationHandler.END
+    assert not ctx.user_data
+    update.message.reply_text.assert_awaited_once_with(get_text("conversation_cancelled", "en"))
+
+
+def test_service_factory() -> None:
+    from bot.handlers.service import get_service_conversation_handler, service_cancel
+
+    handler = get_service_conversation_handler()
+    assert handler.fallbacks[0].callback is service_cancel
