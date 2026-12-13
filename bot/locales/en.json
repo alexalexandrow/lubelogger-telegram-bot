@@ -1,4 +1,6 @@
 {
+  "hist_repair": "Repairs",
+  "hist_tax": "Taxes",
   "notify_down": "Vehicle {vehicle} · LubeLogger API check failed.",
   "notify_up": "Vehicle {vehicle} · LubeLogger API is available again.",
   "notify_month": "Vehicle {vehicle} · Report {month}",
@@ -27,9 +29,9 @@
   "report_incomplete": "Excluded missing or invalid costs",
   "report_empty": "No records for this period.",
   "help_history": "Browse private vehicle history",
-  "help_hint_history": "Choose fuel, service or odo and an optional page number.",
+  "help_hint_history": "Choose fuel, service, repair, tax or odo and an optional page number.",
   "hist_empty": "No records on this page.",
-  "hist_use": "Use /history fuel, /history service or /history odo, optionally followed by a page number.",
+  "hist_use": "Use /history fuel, /history service, /history repair, /history tax or /history odo, optionally followed by a page number.",
   "hist_fuel": "Fuel",
   "hist_service": "Maintenance",
   "hist_odo": "Mileage",

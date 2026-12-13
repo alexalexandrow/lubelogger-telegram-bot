@@ -991,3 +991,23 @@ async def test_quiet_monthly_outages(app: Application, tmp_path: Path) -> None:
     assert ctx.bot.send_message.await_count == 4
     assert "2025-12" in ctx.bot.send_message.await_args.kwargs["text"]
     assert client.history.await_count == 2
+
+
+@pytest.mark.parametrize("kind", ["repair", "tax"])
+async def test_history_extra(app: Application, kind: str) -> None:
+    client = app.bot_data["lubelogger_client"]
+    client.history.return_value = [
+        dict(
+            vehicleId="5",
+            date="2026-01-02",
+            description="Annual",
+            cost="23.40",
+            files=["private"],
+            notes="private",
+        ),
+        dict(vehicleId="6", date="2026-01-03", description="private"),
+    ]
+    text = (await send(app, "/history " + kind))["text"]
+    assert "Annual" in text and "23.40" in text and "private" not in text
+    await send(app, "/history@log_bot " + kind, chat=-101)
+    client.history.assert_awaited_once_with(5, kind)

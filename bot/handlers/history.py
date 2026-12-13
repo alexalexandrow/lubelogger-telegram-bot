@@ -19,7 +19,7 @@ def line(row: Entry) -> str:
         parts.append(f"{row.mileage} {units.distance}")
     if row.kind == "fuel" and row.volume is not None:
         parts.append(f"{row.volume} {units.volume}")
-    if row.kind == "service":
+    if row.kind in ("service", "repair", "tax"):
         parts.append(" ".join(row.description.split())[:70])
     if row.cost is not None:
         parts.append(f"{units.currency}{row.cost}")
@@ -41,7 +41,7 @@ async def history_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     )
     if not vehicle:
         text = get_text("no_vehicle", lang)
-    elif kind not in ("fuel", "service", "odo") or page < 1:
+    elif kind not in ("fuel", "service", "odo", "repair", "tax") or page < 1:
         text = get_text("hist_use", lang)
     else:
         try:

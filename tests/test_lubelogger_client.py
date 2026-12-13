@@ -416,3 +416,11 @@ class TestHealthCheck:
         with patch.object(client._client, "request", new_callable=AsyncMock) as mock_request:
             mock_request.return_value = mock_response
             assert await client.health_check() is False
+
+
+@pytest.mark.parametrize("kind", ["repair", "tax"])
+async def test_extra_history(client: LubeLoggerClient, kind: str) -> None:
+    with patch.object(client, "_request", new_callable=AsyncMock) as call:
+        call.return_value = httpx.Response(200, json=[])
+        assert await client.history(5, kind) == []
+        call.assert_awaited_once_with("GET", f"/api/vehicle/{kind}records", params={"vehicleId": 5})

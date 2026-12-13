@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-13
+
+### Added
+
+- Browse repair and tax entries for the selected vehicle without exposing notes or attachments. Filter mismatched vehicle IDs from history and reports.
+
+[Compare with 1.7.2](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.7.2...v1.8.0)
+
 ## [1.7.2] - 2026-12-13
 
 ### Added
@@ -739,7 +747,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.7.2...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.8.0...main
+[1.8.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.8.0
 [1.7.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.2
 [1.7.1]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.1
 [1.7.0]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.7.0

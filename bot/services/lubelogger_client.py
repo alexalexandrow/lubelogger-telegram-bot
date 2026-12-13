@@ -225,7 +225,13 @@ class LubeLoggerClient:
         return _decode_record_list(response, path)
 
     async def history(self, vehicle_id: int, kind: str) -> list[dict[str, object]]:
-        endpoint = {"fuel": "gas", "service": "service", "odo": "odometer"}[kind]
+        endpoint = {
+            "fuel": "gas",
+            "service": "service",
+            "odo": "odometer",
+            "repair": "repair",
+            "tax": "tax",
+        }[kind]
         return await self._records(vehicle_id, endpoint)
 
     async def get_gas_records(self, vehicle_id: int) -> list[dict[str, object]]:

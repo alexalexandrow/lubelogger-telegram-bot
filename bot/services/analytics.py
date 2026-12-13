@@ -60,7 +60,11 @@ async def history(
     client: LubeLoggerClient, vehicle: int, kind: str, defaults: DisplayUnits
 ) -> list[Entry]:
     records = await client.history(vehicle, kind)
-    entries = [parse_entry(row, kind, defaults) for row in records]
+    entries = [
+        parse_entry(row, kind, defaults)
+        for row in records
+        if str(row.get("vehicleId", vehicle)) == str(vehicle)
+    ]
     return sorted(entries, key=lambda r: (r.day, r.mileage or 0))
 
 
