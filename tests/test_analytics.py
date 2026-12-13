@@ -51,3 +51,12 @@ def test_cost_per_distance() -> None:
     }
     assert not fuel_per_distance([entry(1), entry(11, None)])
     assert not fuel_per_distance([entry(1), entry(11, currency="USD")])
+
+
+def test_month_boundaries() -> None:
+    from bot.services.analytics import period_key, select_period
+
+    assert period_key(["2024-02"]) == "2024-02"
+    assert period_key(["2024-13"]) is None
+    leap = entry(1, date="2024-02-29")
+    assert select_period([leap, entry(2, date="2024-03-01")], "2024-02") == [leap]

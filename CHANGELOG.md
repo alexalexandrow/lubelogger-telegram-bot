@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.6.5] - 2026-12-13
+
+### Added
+
+- Filter /report by YYYY-MM. Validate calendar boundaries including leap years and use only intervals inside the selected period.
+
+[Compare with 1.6.4](https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.4...v1.6.5)
+
 ## [1.6.4] - 2026-12-13
 
 ### Added
@@ -667,7 +675,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.4...main
+[Unreleased]: https://github.com/alexalexandrow/lubelogger-telegram-bot/compare/v1.6.5...main
+[1.6.5]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.5
 [1.6.4]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.4
 [1.6.3]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.3
 [1.6.2]: https://github.com/alexalexandrow/lubelogger-telegram-bot/releases/tag/v1.6.2

@@ -1,4 +1,5 @@
 {
+  "report_use": "Usa /report o /report AAAA-MM.",
   "report_per_distance": "Costo carburante",
   "report_consumption": "Consumo",
   "report_gap": "Nessun intervallo completo tra pieni.",

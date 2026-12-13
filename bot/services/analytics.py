@@ -130,3 +130,21 @@ def fuel_per_distance(rows: list[Entry]) -> dict[DisplayUnits, Decimal]:
         amount, distance = groups.get(segment.units, (Decimal(0), Decimal(0)))
         groups[segment.units] = (amount + segment.cost, distance + segment.distance)
     return {u: c / d for u, (c, d) in groups.items()}
+
+
+def period_key(args: list[str]) -> str | None:
+    if not args:
+        return ""
+    if len(args) != 1:
+        return None
+    key = args[0]
+    try:
+        if len(key) == 7 and date.fromisoformat(key + "-01").isoformat()[:7] == key:
+            return key
+    except ValueError:
+        pass
+    return None
+
+
+def select_period(rows: list[Entry], key: str) -> list[Entry]:
+    return [r for r in rows if r.day.isoformat().startswith(key)]

@@ -10,7 +10,15 @@ from bot.handlers.access import active_vehicle
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
-from bot.services.analytics import Entry, consumption, fuel_per_distance, history, totals
+from bot.services.analytics import (
+    Entry,
+    consumption,
+    fuel_per_distance,
+    history,
+    period_key,
+    select_period,
+    totals,
+)
 from bot.units import get_display_units
 
 KINDS = ("fuel", "service")
@@ -49,9 +57,15 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     if vehicle is None:
         await show(update, get_text("no_vehicle", lang), lang)
         return
+    key = period_key(context.args or [])
+    if key is None:
+        await show(update, get_text("report_use", lang), lang)
+        return
     try:
-        rows = await load_rows(context, vehicle)
-        title = get_text("report_title", lang, vehicle=vehicle, period=get_text("report_all", lang))
+        rows = select_period(await load_rows(context, vehicle), key)
+        title = get_text(
+            "report_title", lang, vehicle=vehicle, period=key or get_text("report_all", lang)
+        )
         text = "\n".join([title, *summary(rows, lang)])
     except (ValueError, BotError):
         text = get_text("lubelogger_error", lang)
