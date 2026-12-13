@@ -6,6 +6,7 @@ import json
 from collections.abc import Mapping
 from pathlib import Path
 
+from bot.languages import SUPPORTED_LANGUAGES
 from bot.units import get_display_units
 
 _LOCALES_DIR = Path(__file__).parent / "locales"
@@ -16,7 +17,7 @@ def _load(lang: str) -> dict[str, str]:
     """Load locale file for given language, caching the result."""
     if lang not in _cache:
         path = _LOCALES_DIR / f"{lang}.json"
-        if path.exists():
+        if lang in SUPPORTED_LANGUAGES and path.exists():
             _cache[lang] = json.loads(path.read_text(encoding="utf-8"))
         else:
             _cache[lang] = _load("en")

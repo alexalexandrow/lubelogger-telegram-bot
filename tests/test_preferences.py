@@ -37,3 +37,12 @@ async def test_preferences_survive_legacy_writes(tmp_path: Path) -> None:
 def test_invalid_preferences(changes: dict[str, object]) -> None:
     with pytest.raises(ValueError):
         Preferences().updated(**changes)
+
+
+def test_unknown_backup_language() -> None:
+    import pytest
+
+    from bot.models.preferences import PreferenceBackup
+
+    with pytest.raises(ValueError, match="Unsupported language"):
+        PreferenceBackup.model_validate({"version": 1, "language": "xx", "preferences": {}})

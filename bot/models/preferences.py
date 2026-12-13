@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from bot.languages import SUPPORTED_LANGUAGES
 from bot.units import DisplayUnits
 
 
@@ -51,5 +52,12 @@ class PreferenceBackup(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     version: Literal[1]
-    language: Literal["en", "it"]
+    language: str
     preferences: Preferences
+
+    @field_validator("language")
+    @classmethod
+    def registered(cls, value: str) -> str:
+        if value not in SUPPORTED_LANGUAGES:
+            raise ValueError("Unsupported language")
+        return value

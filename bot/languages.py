@@ -1,0 +1,6 @@
+"""Shared Telegram locale registry. Keys are stable backup identifiers."""
+
+SUPPORTED_LANGUAGES = {
+    "en": "English",
+    "it": "Italiano",
+}

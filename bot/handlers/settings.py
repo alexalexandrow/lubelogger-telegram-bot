@@ -8,12 +8,8 @@ from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes, fil
 from bot.handlers.access import active_vehicle
 from bot.handlers.screens import home_screen, selector, show
 from bot.i18n import get_text
+from bot.languages import SUPPORTED_LANGUAGES as SUPPORTED_LANGUAGES
 from bot.services.config_store import ConfigStore
-
-SUPPORTED_LANGUAGES: dict[str, str] = {
-    "en": "English",
-    "it": "Italiano",
-}
 
 
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -77,5 +73,7 @@ def get_settings_handlers(
     return (
         CommandHandler("start", start_command, filters=auth_filter),
         CommandHandler("lang", lang_command, filters=auth_filter),
-        CallbackQueryHandler(lang_callback, pattern=r"^(?:group:)?lang:(?:en|it)$"),
+        CallbackQueryHandler(
+            lang_callback, pattern=rf"^(?:group:)?lang:(?:{'|'.join(SUPPORTED_LANGUAGES)})$"
+        ),
     )

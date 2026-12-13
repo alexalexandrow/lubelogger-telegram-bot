@@ -9,6 +9,7 @@ from telegram import Bot, BotCommand
 from telegram.error import TelegramError
 
 from bot.i18n import get_text
+from bot.languages import SUPPORTED_LANGUAGES
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,8 +64,8 @@ COMMAND_CATALOG: tuple[CommandSpec, ...] = (
 
 
 async def register_commands(bot: Bot) -> None:
-    """Publish English as the fallback and Italian for Italian Telegram clients."""
-    for lang in ("en", "it"):
+    """Publish registered translations with English as the default."""
+    for lang in SUPPORTED_LANGUAGES:
         commands = [
             BotCommand(spec.name, get_text(spec.description_key, lang))
             for spec in COMMAND_CATALOG

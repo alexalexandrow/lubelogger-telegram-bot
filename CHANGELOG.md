@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-13
+
+### Changed
+
+- Use a single registry for Telegram commands, selection, group callbacks, translation loading and portable settings.
+
+[Compare with 1.11.8](https://github.com/alexalexandrow/odobot/compare/v1.11.8...v1.12.0)
+
 ## [1.11.8] - 2026-12-13
 
 ### Changed
@@ -1053,7 +1061,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.11.8...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.0...main
+[1.12.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.0
 [1.11.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.8
 [1.11.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.7
 [1.11.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.11.6

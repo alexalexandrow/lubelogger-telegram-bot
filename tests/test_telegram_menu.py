@@ -7,16 +7,20 @@ from bot.command_catalog import COMMAND_CATALOG, register_commands
 from bot.handlers.menu import menu_callback
 from bot.handlers.settings import start_command
 from bot.i18n import get_text
+from bot.languages import SUPPORTED_LANGUAGES
 
 
 @pytest.mark.asyncio
 async def test_register_commands_continues_after_failure(caplog: pytest.LogCaptureFixture) -> None:
     bot = AsyncMock()
-    bot.set_my_commands.side_effect = [TelegramError("secret"), True]
+    bot.set_my_commands.side_effect = [TelegramError("secret")] + [True] * (
+        len(SUPPORTED_LANGUAGES) - 1
+    )
     await register_commands(bot)
-    default, it = bot.set_my_commands.await_args_list
+    calls = bot.set_my_commands.await_args_list
     assert "secret" not in caplog.text
-    for call, lang in [(default, None), (it, "it")]:
+    for call, code in zip(calls, SUPPORTED_LANGUAGES, strict=True):
+        lang = None if code == "en" else code
         assert call.kwargs["language_code"] == lang
         assert [(c.command, c.description) for c in call.args[0]] == [
             (c.name, get_text(c.description_key, lang or "en"))
