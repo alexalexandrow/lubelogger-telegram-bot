@@ -199,6 +199,8 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.8.x · Candidate integrations
 
+**Block A complete.** See [integration decisions](docs/integrations.md).
+
 ### A · Record integrations
 
 | Release | Acceptance check |

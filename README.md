@@ -148,7 +148,7 @@ or forbidden favorite is rejected.
 | `/odo <odo>` | Log an odometer reading |
 | `/last fuel` | Show latest fuel record |
 | `/last odo` | Show latest odometer record |
-| `/history [fuel, service or odo] [page]` | Browse private vehicle history |
+| `/history [fuel, service, repair, tax or odo] [page]` | Browse private vehicle history |
 | `/export csv` or `/export pdf` | Private fuel and maintenance exports |
 | `/reminders` | List the active vehicle’s reminders privately |
 | `/report` | Private spending and consumption report |
@@ -209,6 +209,10 @@ to record the same fill-up. Choose one and replace the sample values.
 In private chats, all data-entry commands also work without arguments — the bot will guide you through a step-by-step conversation. During guided `/fuel`, tap the inline `📅 Today` button for the current date, or enter `YYYY-MM-DD` for a past date.
 
 ### History and costs
+
+Use `/history repair` or `/history tax` for private, read-only repair and tax
+history. Reports and exports still cover fuel and maintenance. See
+[integration decisions](docs/integrations.md) for expense and file handling.
 
 In a private chat, send `/history service 2` for the second page of maintenance
 records. Use `fuel` (default) or `odo` for other records. Pages show up to
