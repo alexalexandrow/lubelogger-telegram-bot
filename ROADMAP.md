@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.11.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.0).**
+**Released through [v1.11.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.1).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. Localization expands in
@@ -299,16 +299,33 @@ and [corrections after submission](docs/record-corrections.md).
 introduces the OdoBot name across GitHub, GHCR, Telegram messages, PDF
 reports and the TrueNAS package. See the [upgrade notes](README.md#updating-the-bot).
 
-The original independence proposal also covered the following work.
-These items are proposed and do not block localization.
+### A · Rights and distribution notices
 
 | Target | Acceptance check |
 | --- | --- |
-| 1.11.1 | Review license notices and upstream attribution across source, images and releases. |
-| 1.11.2 | Review merged branches and stale references. Preserve the branch backing upstream PR #15 while it is open. |
-| 1.11.3 | Review inherited files and remove obsolete setup instructions after checking active references. |
-| 1.11.4 | Reconcile the architecture guide with current modules and document contribution and release checks. |
-| 1.11.5 | Verify independent builds, registry access, rollback images and installation links. Document remaining dependencies. |
+| [1.11.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.11.1) · shipped | Audit authorship, runtime wheels, bundled fonts, images and legacy release terms. |
+| 1.11.2 | Preserve original MIT attribution and package third-party notices for both platforms. |
+
+### B · Source access and licensing
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.11.3 | Add localized /license and /source commands with build-specific source access. |
+| 1.11.4 | Align licensing metadata, verify source distribution and retain prior MIT rights. |
+
+### C · Identity and maintenance
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.11.5 | Document use of the name and icon, attribution and independent forks. |
+| 1.11.6 | Clean up stale references and inherited automation. Preserve upstream PR #15. |
+
+### D · Contribution and independence
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.11.7 | Document architecture, contributions and release checks. |
+| 1.11.8 | Verify independent builds, registry, notices, rollback and installation links. |
 
 Leaving the GitHub fork network requires a separate owner decision.
 The rename preserved the existing repository and history.
