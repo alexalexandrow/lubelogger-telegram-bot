@@ -242,6 +242,15 @@ active vehicle. A filled circle indicates a due date or mileage threshold
 has been reached. A hollow circle indicates an upcoming reminder. Manage
 completion in LubeLogger. See the [API assessment](docs/reminder-api.md).
 
+Use `/reminders on` privately for the selected vehicle. Every 15 minutes
+the bot checks local due dates and server-reported remaining distance.
+It remembers delivered targets across restarts. `/reminders snooze 24`
+pauses delivery for 24 hours (1–720) and repeats still-due items afterwards.
+`/reminders off` deletes this vehicle’s subscription and delivery history.
+Switching vehicles keeps subscriptions. Access checks apply on every cycle.
+The bot records a delivery before sending and retries reported failures.
+A crash during a send can skip that alert.
+
 ### Groups
 
 By default, use `/status@your_bot` or `/odo@your_bot 45200` in a group. Replace `your_bot` with the actual username. Matching ignores case. Ordinary messages and commands for other bots are ignored. Enter fuel, service and odometer records in a single message. Use a private chat for guided entry.
