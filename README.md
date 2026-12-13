@@ -251,6 +251,18 @@ Switching vehicles keeps subscriptions. Access checks apply on every cycle.
 The bot records a delivery before sending and retries reported failures.
 A crash during a send can skip that alert.
 
+After enabling notifications, use these optional settings per vehicle.
+All three start disabled. Replace the last argument with `off` to disable one.
+
+- `/reminders quiet 22-07` pauses all notices from 22:00 until 07:00 in
+  your configured time zone (whole hours, 00–23). The bot checks current
+  conditions again when quiet hours end.
+- `/reminders monthly on` sends the previous calendar month’s fuel and
+  service summary on the next eligible check and once per month afterwards.
+- `/reminders outages on` reports a failed LubeLogger API check once and
+  reports recovery. Check credentials and connectivity if it fails.
+  The bot must be running and able to reach Telegram to deliver notices.
+
 ### Groups
 
 By default, use `/status@your_bot` or `/odo@your_bot 45200` in a group. Replace `your_bot` with the actual username. Matching ignores case. Ordinary messages and commands for other bots are ignored. Enter fuel, service and odometer records in a single message. Use a private chat for guided entry.
