@@ -22,3 +22,11 @@ Startup, shutdown, scheduled cleanup and the diagnostic loop run with
 local SQLite, simulated signals and no external polling.
 
 Local Python 3.15 results with 513 passing tests covered 91.82% of lines, 84.99% of branches and 90.43% combined.
+
+### Block B · v1.10.8
+
+Conversation tests send real Telegram update objects through a local transport.
+They exercise retries, invalid drafts, cancellations, unavailable vehicles,
+time zone selection and removal of inaccessible favorites from backups.
+
+Local Python 3.15 results with 530 passing tests covered 95.90% of lines, 89.35% of branches and 94.56% combined.
