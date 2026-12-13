@@ -147,7 +147,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.6.x · History and analytics
 
-**Blocks A and B complete.** Private file exports follow in block C.
+**Blocks A–C complete.** All eleven releases shipped. See [history and costs](README.md#history-and-costs).
 
 ### A · History and costs
 

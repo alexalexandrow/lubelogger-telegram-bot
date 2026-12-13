@@ -149,6 +149,7 @@ or forbidden favorite is rejected.
 | `/last fuel` | Show latest fuel record |
 | `/last odo` | Show latest odometer record |
 | `/history [fuel, service or odo] [page]` | Browse private vehicle history |
+| `/export csv` or `/export pdf` | Private fuel and maintenance exports |
 | `/report` | Private spending and consumption report |
 | `/status` | Check LubeLogger connectivity and queue status |
 | `/queue` | Show your pending records and failures requiring review |
@@ -226,6 +227,12 @@ uses your local year.
 
 `/report compare 8 2026` shows your current vehicle and vehicle 8 separately.
 Both must be allowed. The command leaves your active selection unchanged.
+
+Use `/export csv 2026-03` for spreadsheet rows or `/export pdf 2026` for a
+summary with monthly bars. Omit the period for all available dates. Exports
+include fuel and service data. They are built in memory and sent as protected
+Telegram documents in your private chat. Keep downloaded copies private.
+Use a shorter period if a file exceeds the export limit.
 
 ### Groups
 
