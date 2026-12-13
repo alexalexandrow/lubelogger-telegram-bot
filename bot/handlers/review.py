@@ -13,7 +13,7 @@ from bot.handlers.personal import labels, personal
 from bot.i18n import get_text, get_text_with_units
 from bot.models.draft import Draft, Record
 from bot.models.validators import GasRecordModel
-from bot.regional import display_date
+from bot.regional import display_date, money, number
 from bot.services.assistance import duplicate_warning, last_mileage
 from bot.services.queue_service import submit_record
 from bot.units import DisplayUnits, get_display_units
@@ -31,16 +31,18 @@ def preview(draft: Draft, lang: str, units: DisplayUnits) -> str:
         elif field == "date":
             value = display_date(value, lang)
         elif field == "odometer":
-            value = f"{value} {units.distance}"
+            value = f"{number(value, lang)} {units.distance}"
         elif field == "liters":
-            value = f"{value} {units.volume}"
+            value = f"{number(value, lang)} {units.volume}"
         elif field == "cost":
-            value = f"{units.currency}{value}"
+            value = money(value, units.currency, lang)
         lines.append(f"{get_text('field_' + field, lang)} · {value}")
     if isinstance(record, GasRecordModel):
         price = Decimal(str(record.cost)) / Decimal(str(record.liters))
         shown = format(price, ".3f")
-        lines.append(f"{get_text('unit_price', lang)} · {units.currency}{shown}/{units.volume}")
+        lines.append(
+            f"{get_text('unit_price', lang)} · {money(shown, units.currency, lang)}/{units.volume}"
+        )
     return "\n".join(lines)
 
 

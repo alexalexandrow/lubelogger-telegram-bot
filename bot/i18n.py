@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from bot.languages import SUPPORTED_LANGUAGES
-from bot.regional import display_date
+from bot.regional import display_date, number
 from bot.units import get_display_units
 
 _LOCALES_DIR = Path(__file__).parent / "locales"
@@ -32,6 +32,9 @@ def get_text(key: str, lang: str = "en", **kwargs: str | int | float) -> str:
     for field in ("date", "month", "period"):
         if field in kwargs:
             kwargs[field] = display_date(kwargs[field], lang)
+    for field in ("odometer", "cost", "liters", "reading", "count", "pending_count"):
+        if field in kwargs:
+            kwargs[field] = number(kwargs[field], lang)
     return template.format(**kwargs) if kwargs else template
 
 

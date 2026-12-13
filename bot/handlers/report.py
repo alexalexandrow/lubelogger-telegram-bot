@@ -11,7 +11,7 @@ from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
 from bot.models.validators import record_today
-from bot.regional import display_date
+from bot.regional import display_date, money, number
 from bot.services.analytics import (
     Entry,
     consumption,
@@ -30,19 +30,23 @@ KINDS = ("fuel", "service")
 def summary(rows: list[Entry], lang: str) -> list[str]:
     parts = []
     for (kind, currency), value in sorted(totals(rows).items()):
-        parts.append(f"{get_text('hist_' + kind, lang)} · {currency} {value:.2f}")
+        amount = money(format(value, ".2f"), currency, lang, space=True)
+        parts.append(f"{get_text('hist_' + kind, lang)} · {amount}")
     missing = sum(r.cost is None for r in rows)
     if missing:
-        parts.append(f"{get_text('report_incomplete', lang)} · {missing}")
+        parts.append(f"{get_text('report_incomplete', lang)} · {number(missing, lang)}")
     rates = consumption(rows)
     for unit, rate in rates.items():
         label = get_text("report_consumption", lang)
-        parts.append(f"{label} · {rate:.2f} {unit.volume}/100 {unit.distance}")
+        parts.append(
+            f"{label} · {number(format(rate, '.2f'), lang)} {unit.volume}/100 {unit.distance}"
+        )
     if not rates and any(r.kind == "fuel" for r in rows):
         parts.append(get_text("report_gap", lang))
     for unit, rate in fuel_per_distance(rows).items():
         label = get_text("report_per_distance", lang)
-        parts.append(f"{label} · {unit.currency} {rate:.3f}/{unit.distance}")
+        amount = money(format(rate, ".3f"), unit.currency, lang, space=True)
+        parts.append(f"{label} · {amount}/{unit.distance}")
     return parts or [get_text("report_empty", lang)]
 
 
@@ -53,7 +57,8 @@ def chart(rows: list[Entry], lang: str) -> list[str]:
         peak = max(values.values())
         for month, value in sorted(values.items()):
             length = max(1, round(value / peak * 12)) if value else 0
-            parts.append(f"{display_date(month, lang)}  {'█' * length or '·'}  {value:.2f}")
+            amount = number(format(value, ".2f"), lang)
+            parts.append(f"{display_date(month, lang)}  {'█' * length or '·'}  {amount}")
     return parts if len(parts) > 1 else [get_text("report_empty", lang)]
 
 

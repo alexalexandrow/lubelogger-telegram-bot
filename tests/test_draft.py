@@ -39,7 +39,15 @@ def test_preview(lang: str) -> None:
         odometer=756, liters=12.3, cost=45, is_fill_to_full=False, missed_fuel_up=True
     )
     text = preview(Draft.create(10, 10, 8, record), lang, DisplayUnits("mi", "gal", "$"))
-    for value in (display_date(record.date, lang), "756 mi", "12.3 gal", "$45", "✅", "❌", "8"):
+    for value in (
+        display_date(record.date, lang),
+        "756 mi",
+        "12.3 gal" if lang == "en" else "12,3 gal",
+        "$45" if lang == "en" else "45,0 $",
+        "✅",
+        "❌",
+        "8",
+    ):
         assert value in text
     assert "field_" not in text
     service = ServiceRecordModel(odometer=42, description="Oil & filter", cost=19)

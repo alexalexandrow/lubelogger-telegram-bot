@@ -9,7 +9,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 from bot.i18n import get_text
-from bot.regional import display_date
+from bot.regional import display_date, number
 from bot.services.analytics import Entry, monthly
 
 
@@ -97,7 +97,7 @@ def pdf_report(
             if peak:
                 page.setFillColor(teal if kind == "fuel" else "#367AC1")
                 page.rect(116, y - 1, float(value / peak) * 276, 10, fill=1, stroke=0)
-            label(555, y, f"{value:.2f}", 10, navy, right=True)
+            label(555, y, number(f"{value:.2f}", lang), 10, navy, right=True)
             y -= 17
     page.save()
     return buffer.getvalue()

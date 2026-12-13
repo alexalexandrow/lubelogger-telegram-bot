@@ -69,7 +69,7 @@ class TestGetText:
         result = get_text_with_units(
             {}, "fuel_saved", lang="it", liters="42.5", cost="78.90", odometer="45000"
         )
-        assert result == "✓ Rifornimento registrato: 42.5 L @ €78.90, odo 45000 km"
+        assert result == "✓ Rifornimento registrato: 42,5 L @ 78,90 €, odo 45.000 km"
 
     def test_formats_configured_unit_labels(self) -> None:
         bot_data = {DISPLAY_UNITS_KEY: DisplayUnits(distance="mi", volume="gal", currency="$")}

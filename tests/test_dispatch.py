@@ -16,6 +16,7 @@ from bot.handlers.personal import PersonalApplication
 from bot.languages import SUPPORTED_LANGUAGES
 from bot.main import register_handlers
 from bot.models.preferences import Preferences
+from bot.regional import number
 from bot.services.config_store import ConfigStore
 
 BOT = {"id": 100, "is_bot": True, "first_name": "Log", "username": "log_bot"}
@@ -392,7 +393,7 @@ async def test_real_menu_to_online_record_and_stale_prompt(app: Application, lan
     await tap("menu_card")
     await tap("add_odo")
     response = await send(app, "45900")
-    assert "45900" in response["text"]
+    assert number(45900, lang) in response["text"]
     await tap("review_save")
     client.add_odometer_record.assert_awaited_once()
     client.add_gas_record.assert_not_awaited()

@@ -8,7 +8,7 @@ from bot.handlers.access import active_vehicle
 from bot.handlers.personal import labels
 from bot.handlers.screens import show
 from bot.i18n import get_text
-from bot.regional import display_date
+from bot.regional import display_date, money, number
 from bot.services.analytics import Entry, history
 from bot.units import get_display_units
 
@@ -17,13 +17,13 @@ def line(row: Entry, lang: str = "en") -> str:
     units = row.units
     parts = [display_date(row.day, lang)]
     if row.mileage is not None:
-        parts.append(f"{row.mileage} {units.distance}")
+        parts.append(f"{number(row.mileage, lang)} {units.distance}")
     if row.kind == "fuel" and row.volume is not None:
-        parts.append(f"{row.volume} {units.volume}")
+        parts.append(f"{number(row.volume, lang)} {units.volume}")
     if row.kind in ("service", "repair", "tax"):
         parts.append(" ".join(row.description.split())[:70])
     if row.cost is not None:
-        parts.append(f"{units.currency}{row.cost}")
+        parts.append(money(row.cost, units.currency, lang))
     return " · ".join(parts)
 
 
