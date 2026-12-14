@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.12.11](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11).**
+**Released through [v1.12.12](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -395,6 +395,7 @@ backup restores, reports and localized validation.
 | [1.12.9](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.9) · shipped | Localize displayed dates in messages and reports. Keep ISO dates in commands, storage, CSV and API requests. |
 | [1.12.10](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.10) · shipped | Format displayed numbers and currency amounts by locale. Preserve configured units, currency, precision and machine-readable values. |
 | [1.12.11](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11) · shipped | Run the eight-language regression suite, including backup round trips and offline delivery. Publish the language matrix and contributor instructions. |
+| [1.12.12](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12) · shipped | Update Hypothesis and Ruff for development and verify the full suite. |
 
 Dependabot checks after all four blocks found no new alerts, pull requests or comments.
 

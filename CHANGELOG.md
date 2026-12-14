@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.12.12] - 2026-12-14
+
+### Changed
+
+- Update Hypothesis from 6.170.35 to 6.170.44 and Ruff from 0.17.6 to 0.17.7 in [Dependabot PR #6](https://github.com/alexalexandrow/odobot/pull/6). Both are development tools. Runtime dependencies and deployment settings are unchanged.
+
+[Compare with 1.12.11](https://github.com/alexalexandrow/odobot/compare/v1.12.11...v1.12.12)
+
 ## [1.12.11] - 2026-12-13
 
 ### Changed
@@ -1149,7 +1157,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.11...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.12...main
+[1.12.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12
 [1.12.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11
 [1.12.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.10
 [1.12.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.9
