@@ -443,6 +443,7 @@ bash .github/scripts/check-docs.sh
 
 See the [coverage and mutation guide](docs/testing.md) for the CI checks.
 The full suite must cover all measured statements and branches in `bot/`.
+See the [versioned results](docs/testing.md#release-evidence) and [audit scope](docs/release-readiness.md#verification-baseline).
 
 The [Telegram dispatch tests](tests/test_dispatch.py) use a local Bot API
 transport, simulated LubeLogger responses and temporary SQLite databases.

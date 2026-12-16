@@ -403,6 +403,8 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 
 ### A · Documentation audit
 
+**Block A complete.** See [test evidence](docs/testing.md#release-evidence) and [language handling](docs/architecture.md#language-selection-and-formatting).
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.13.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0) · shipped | Audit upgrade instructions and separate current guidance from historical evidence. |
