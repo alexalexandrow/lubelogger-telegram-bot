@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.9] - 2026-12-16
+
+### Changed
+
+- Render sample conversations from synthetic data, including Russian and Latvian views of the same fuel record.
+
+[Compare with 1.13.8](https://github.com/alexalexandrow/odobot/compare/v1.13.8...v1.13.9)
+
 ## [1.13.8] - 2026-12-16
 
 ### Changed
@@ -1229,7 +1237,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.8...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.9...main
+[1.13.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.9
 [1.13.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.8
 [1.13.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.7
 [1.13.6]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.6

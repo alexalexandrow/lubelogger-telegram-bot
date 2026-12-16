@@ -1,4 +1,4 @@
-// Rebuild the public examples from English message templates and fixed sample data.
+// Rebuild the public examples from localized message templates and fixed sample data.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -18,7 +18,21 @@ function text(key) {
     return demo[field];
   });
 }
+// Use the runtime formatters so the illustration tracks locale changes.
+const examples = JSON.parse(execFileSync("uv", ["run", "--locked", "python", "-c", `
+import json
+from bot.i18n import get_text_with_units
+print(json.dumps([
+    get_text_with_units({}, "last_fuel", lang, date="2026-03-14",
+                        liters="42.5", cost="78.90", odometer=45200, missed="")
+    for lang in ("ru", "lv")
+]))
+`], {cwd: fileURLToPath(local("../../")), encoding: "utf8"}));
 const slides = [
+  ["languages", "One garage, eight languages", "Each driver chooses a language with /lang. The same fill-up appears here in Russian and Latvian.", [
+    ["/last fuel", examples[0]],
+    ["/last fuel", examples[1]],
+  ]],
   ["records", "Log a fill-up", "Send mileage, fuel volume and total cost in a single message.", [
     ["/fuel 45200 42.5 78.9", text("fuel_saved")],
     ["/odo 45320", text("odometer_saved").replace("45200", "45320")],
@@ -28,9 +42,11 @@ const slides = [
     ["/status", text("status_offline") + "\n" + text("queue_status")],
   ]],
 ];
+const escapeHtml = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const temp = mkdtempSync(join(tmpdir(), "catalog-demo-"));
 try {
   for (const [name, title, caption, pairs] of slides) {
+    if (process.argv[2] && process.argv[2] !== name) continue;
     const html = `<!doctype html><meta charset="utf-8"><style>
     *{box-sizing:border-box}body{margin:0;color:#f4fffe;font:24px/1.45 "Noto Sans",sans-serif;
       background:radial-gradient(ellipse at 75% 55%,#10515f,#082436 65%,#071c2a);
@@ -50,7 +66,7 @@ try {
     </style><section><img src="data:image/png;base64,${icon}">
     <small>ODOBOT · LUBELOGGER</small><h1>${title}</h1><p>${caption}</p></section>
     <article><header>OdoBot</header><main>${pairs.map(([cmd, reply]) =>
-      `<b>${cmd}</b><div>${reply}</div>`).join("")}</main><footer>Example conversation · Sample data</footer></article>`;
+      `<b>${escapeHtml(cmd)}</b><div>${escapeHtml(reply)}</div>`).join("")}</main><footer>Illustration · Sample data</footer></article>`;
     const page = join(temp, "demo.html");
     writeFileSync(page, html);
     execFileSync("chromium", ["--headless", "--disable-background-networking", "--no-first-run",
