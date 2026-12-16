@@ -1,6 +1,6 @@
 # Configuration compatibility
 
-Keep your existing v1.x settings when upgrading to v1.5.x. The
+Keep your existing settings when updating within v1.x. The
 [configuration table](../README.md#configuration) lists the supported settings
 and their defaults. Use the [example](../.env.example) for a fresh install.
 Never copy the example over a working file.
@@ -93,3 +93,15 @@ One-shot checks leave no marker. Keep `/tmp` private to the container.
 The image default `python -m bot.health` reads only the Telegram polling
 marker. Both checks require a marker less than 90 seconds old and reject
 future timestamps, links and files owned by another user.
+
+## Upgrading an existing profile
+
+Keep the SQLite mount and the existing Telegram user IDs. The first
+authorized interaction initializes a new profile from the Telegram client
+language. Returning users keep their choice. Use `/lang` to change it
+and `/settings` to review time zone, units and confirmation behavior.
+
+[Display formats](localization.md) affect messages and PDF reports.
+Keep ISO dates in commands. Changing a currency label does not convert
+historical costs. The catalog form and Compose example can have different
+defaults, so compare the deployed time zone and volume owner before moving.

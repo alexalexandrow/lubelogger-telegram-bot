@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-16
+
+### Changed
+
+- Clarify persistent settings, language selection and the scope of historical NAS tests. Map the documentation releases in the roadmap.
+
+[Compare with 1.12.12](https://github.com/alexalexandrow/odobot/compare/v1.12.12...v1.13.0)
+
 ## [1.12.12] - 2026-12-14
 
 ### Changed
@@ -1157,7 +1165,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.12.12...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.0...main
+[1.13.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0
 [1.12.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12
 [1.12.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11
 [1.12.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.10

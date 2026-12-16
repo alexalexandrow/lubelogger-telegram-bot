@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.12.12](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12).**
+**Released through [v1.13.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -398,6 +398,43 @@ backup restores, reports and localized validation.
 | [1.12.12](https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12) · shipped | Update Hypothesis and Ruff for development and verify the full suite. |
 
 Dependabot checks after all four blocks found no new alerts, pull requests or comments.
+
+## v1.13.x · Documentation and catalog preparation
+
+### A · Documentation audit
+
+| Target | Acceptance check |
+| --- | --- |
+| [1.13.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0) · shipped | Audit upgrade instructions and separate current guidance from historical evidence. |
+| 1.13.1 | Record versioned test, coverage and security results. |
+| 1.13.2 | Trace localization and per-user settings through storage and delivery. |
+
+### B · Operator guides
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.13.3 | Start one bot against an existing server and verify connectivity. |
+| 1.13.4 | Document every registered command and its scope. |
+| 1.13.5 | Connect common questions to diagnostic steps. |
+| 1.13.6 | Rehearse a stopped SQLite backup and restore. |
+| 1.13.7 | Map data flows, retention and operator controls. |
+
+### C · Project presentation
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.13.8 | Shorten the README and preserve links to detailed workflows. |
+| 1.13.9 | Show localized interactions using synthetic data. |
+| 1.13.10 | Index the guides by task and audience. |
+| 1.13.11 | Check documentation against code in CI. |
+
+### D · TrueNAS preparation
+
+| Target | Acceptance check |
+| --- | --- |
+| 1.13.12 | Pin an available multi-platform image and validate the catalog draft. |
+| 1.13.13 | Define acceptance tests for installation, migration and rollback. |
+| 1.13.14 | Audit the documentation and list the remaining submission checks. |
 
 ## v2.0.x · TrueNAS Community catalog
 
