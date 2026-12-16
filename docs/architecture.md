@@ -140,3 +140,14 @@ LubeLogger before restoring an older snapshot.
 For a new language, follow the [translation checklist](localization.md#contributing-translations).
 The [dispatcher tests](../tests/test_dispatch.py) cover two users in the
 same chat, restart behavior and delivery after an outage.
+
+## Delivery and health
+
+Before upgrading, stop the bot and back up the entire data directory.
+[SQLite migrations](#sqlite-upgrades) run at startup.
+
+A rejected write (including HTTP 200 with `success: false`) produces an error. When a response is lost, the bot checks the vehicle history before retrying. It compares date and odometer, plus service description and cost or fuel volume, cost and available flags. Identical records can be indistinguishable. Check LubeLogger before manually entering a queued record again.
+
+Network outages pause delivery. Repeated API errors or unreadable reconciliation responses count toward `MAX_RETRY_ATTEMPTS`. After the limit, the bot sends a private notification and keeps the failed row for review. `/queue` and `/status` show your own counts. Cleanup runs one minute after startup and daily thereafter, deleting only old `sent` rows in SQLite. It never deletes records from LubeLogger.
+
+Docker checks for a successful Telegram poll within the last 90 seconds, including empty polls. No extra Telegram API calls are made. LubeLogger availability is reported separately by `/status`. The release workflow scans the AMD64 and ARM64 images with Trivy before assigning release tags. High and critical findings block publication.

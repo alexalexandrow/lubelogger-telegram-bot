@@ -1,9 +1,46 @@
 # Configuration compatibility
 
 Keep your existing settings when updating within v1.x. The
-[configuration table](../README.md#configuration) lists the supported settings
+[configuration table](#environment-variables) lists the supported settings
 and their defaults. Use the [example](../.env.example) for a fresh install.
 Never copy the example over a working file.
+
+## Environment variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `TELEGRAM_BOT_TOKEN` | Yes | — | Bot token from @BotFather |
+| `LUBELOGGER_URL` | Yes | — | LubeLogger base URL (e.g. `http://lubelogger:8080`) |
+| `LUBELOGGER_API_KEY` | No | — | API key for modern LubeLogger versions. Use a separate username and password for Basic authentication. ([docs](https://docs.lubelogger.com/Advanced/API/)) |
+| `LUBELOGGER_USERNAME` | No | — | Basic Auth username for older LubeLogger; must be paired with password |
+| `LUBELOGGER_PASSWORD` | No | — | Basic Auth password for older LubeLogger; must be paired with username |
+| `ALLOWED_USER_IDS` | Yes | — | Comma-separated Telegram user IDs |
+| `VEHICLE_ACCESS` | No | `{}` | JSON mapping of Telegram user IDs to allowed vehicle IDs |
+| `FAMILY_GROUPS` | No | `{}` | JSON mapping of group IDs to permitted members and read-only record mode |
+| `GROUP_MODE` | No | `mention_only` | Require an explicit bot mention, allow bare commands with `commands`, or block groups with `disabled` |
+| `ALLOWED_CHAT_IDS` | No | empty | Comma-separated negative group IDs, e.g. `-1001234567890,-123456789` |
+| `TZ` | No | `Europe/Riga` | IANA timezone for record dates and future-date validation, including daylight saving time |
+| `SENT_RETENTION_DAYS` | No | `30` | Days to keep confirmed queue entries. Set to `0` to disable cleanup |
+| `DB_PATH` | No | `/data/bot.db` | SQLite database file path |
+| `QUEUE_RETRY_INTERVAL` | No | `300` | Seconds between queue retry attempts |
+| `HTTP_TIMEOUT` | No | `60` | HTTP request timeout in seconds |
+| `MAX_RETRY_ATTEMPTS` | No | `3` | Max retries before marking a record as failed |
+| `DISTANCE_UNIT` | No | `km` | Distance label shown in messages, e.g. `mi` (see [Units](#units)) |
+| `VOLUME_UNIT` | No | `L` | Fuel quantity label, e.g. `gal` or `kWh` |
+| `CURRENCY_SYMBOL` | No | `€` | Currency label positioned according to the display language, e.g. `$` or `£` |
+
+### Units
+
+The bot formats numbers for display without converting the underlying units. `DISTANCE_UNIT`, `VOLUME_UNIT` and `CURRENCY_SYMBOL` only change the labels in the bot's messages, so set them to the units you use in LubeLogger. Each label can be 1–10 characters.
+
+| Setup | `DISTANCE_UNIT` | `VOLUME_UNIT` | `CURRENCY_SYMBOL` |
+|-------|-----------------|---------------|-------------------|
+| Default (metric, euro) | `km` | `L` | `€` |
+| United States | `mi` | `gal` | `$` |
+| United Kingdom | `mi` | `L` | `£` |
+| Canada / Australia | `km` | `L` | `$` |
+
+These defaults apply unless a user selects personal labels. If all your vehicles are electric, `VOLUME_UNIT=kWh` works too.
 
 ## Upgrading from v1.0 or v1.1
 

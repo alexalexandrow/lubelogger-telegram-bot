@@ -18,7 +18,7 @@ after an upgrade.
 For a new installation, copy [the environment template](../../.env.example)
 to `.env` in the project directory. Replace **all** sample user IDs with your
 own. Keep the token and server credentials private. See the
-[configuration table](../../README.md#configuration) for optional settings.
+[configuration table](../configuration.md#environment-variables) for optional settings.
 
 ## Connect to a running server
 

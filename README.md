@@ -4,7 +4,7 @@
 
 <h1 align="center">OdoBot</h1>
 
-<p align="center"><strong>Your garage. Your data. Your Telegram.</strong></p>
+<p align="center"><strong>Log a fill-up from Telegram. Keep your vehicle history in LubeLogger.</strong></p>
 
 <p align="center">
   <a href="https://github.com/alexalexandrow/odobot/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/alexalexandrow/odobot?color=087f80"></a>
@@ -34,6 +34,7 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 
 - **Multiple vehicles** — each user picks their own active vehicle with `/vehicle`.
 - **Private chats and groups** — follow guided prompts in private or send a complete command in a group.
+- **Reports** — use `/report` for costs and consumption, then `/export pdf` to take a copy.
 - **Offline queue** — if LubeLogger is down, the bot keeps pending entries in SQLite. Check progress with `/queue`.
 
 ## Installation
@@ -43,7 +44,7 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Docker with an existing LubeLogger server | [Quick start](#quick-start) or [Docker installation and updates](docs/installation/docker.md) |
 | Docker with a new LubeLogger server | [Set up both services](docs/installation/docker.md#start-a-new-server-and-bot-together) |
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
-| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.7) |
+| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.8) |
 
 The Compose templates pin a version for predictable upgrades. Keep your
 existing dataset and settings when updating. Stop the bot and [back up](docs/backup-restore.md) the
@@ -59,10 +60,10 @@ tracks current validation results and pending live tests.
 
 For a first deployment follow the [guided quick start](docs/quick-start.md).
 
-1. Download and extract **Source code** from [v1.13.7](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.7).
-   In the extracted directory, run `cp .env.example .env`.
+1. Download and extract the source archive from [v1.13.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.8).
+   In the extracted directory, run `cp -n .env.example .env`.
 
-2. Edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
+2. Replace all sample IDs and edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
    use your numeric Telegram user ID and enter a server address reachable from the container.
    For [authenticated servers](https://docs.lubelogger.com/Installation/Authentication/),
    use an [Editor API key](https://docs.lubelogger.com/Advanced/API/) or see [Basic Auth settings](#configuration) for older versions.
@@ -88,66 +89,15 @@ a draft and `/queue` to check delivery.
 
 ## Configuration
 
-See [configuration compatibility](docs/configuration.md) before upgrading an existing deployment.
+Review the [environment variables and defaults](docs/configuration.md#environment-variables)
+and [group access rules](docs/configuration.md#family-and-vehicle-access).
+Use `/lang` for replies, reports and buttons in [eight languages](docs/localization.md).
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `TELEGRAM_BOT_TOKEN` | Yes | — | Bot token from @BotFather |
-| `LUBELOGGER_URL` | Yes | — | LubeLogger base URL (e.g. `http://lubelogger:8080`) |
-| `LUBELOGGER_API_KEY` | No | — | API key for modern LubeLogger versions. Use a separate username and password for Basic authentication. ([docs](https://docs.lubelogger.com/Advanced/API/)) |
-| `LUBELOGGER_USERNAME` | No | — | Basic Auth username for older LubeLogger; must be paired with password |
-| `LUBELOGGER_PASSWORD` | No | — | Basic Auth password for older LubeLogger; must be paired with username |
-| `ALLOWED_USER_IDS` | Yes | — | Comma-separated Telegram user IDs |
-| `VEHICLE_ACCESS` | No | `{}` | JSON mapping of Telegram user IDs to allowed vehicle IDs |
-| `FAMILY_GROUPS` | No | `{}` | JSON mapping of group IDs to permitted members and read-only record mode |
-| `GROUP_MODE` | No | `mention_only` | Require an explicit bot mention, allow bare commands with `commands`, or block groups with `disabled` |
-| `ALLOWED_CHAT_IDS` | No | empty | Comma-separated negative group IDs, e.g. `-1001234567890,-123456789` |
-| `TZ` | No | `Europe/Riga` | IANA timezone for record dates and future-date validation, including daylight saving time |
-| `SENT_RETENTION_DAYS` | No | `30` | Days to keep confirmed queue entries. Set to `0` to disable cleanup |
-| `DB_PATH` | No | `/data/bot.db` | SQLite database file path |
-| `QUEUE_RETRY_INTERVAL` | No | `300` | Seconds between queue retry attempts |
-| `HTTP_TIMEOUT` | No | `60` | HTTP request timeout in seconds |
-| `MAX_RETRY_ATTEMPTS` | No | `3` | Max retries before marking a record as failed |
-| `DISTANCE_UNIT` | No | `km` | Distance label shown in messages, e.g. `mi` (see [Units](#units)) |
-| `VOLUME_UNIT` | No | `L` | Fuel quantity label, e.g. `gal` or `kWh` |
-| `CURRENCY_SYMBOL` | No | `€` | Currency symbol shown before costs, e.g. `$` or `£` |
-
-### Units
-
-The bot never converts values: numbers go to LubeLogger exactly as you type them, and `/last` shows them as stored. `DISTANCE_UNIT`, `VOLUME_UNIT` and `CURRENCY_SYMBOL` only change the labels in the bot's messages, so set them to the units you use in LubeLogger. Each label can be 1–10 characters.
-
-| Setup | `DISTANCE_UNIT` | `VOLUME_UNIT` | `CURRENCY_SYMBOL` |
-|-------|-----------------|---------------|-------------------|
-| Default (metric, euro) | `km` | `L` | `€` |
-| United States | `mi` | `gal` | `$` |
-| United Kingdom | `mi` | `L` | `£` |
-| Canada / Australia | `km` | `L` | `$` |
-
-The labels apply to every vehicle. If all your vehicles are electric, `VOLUME_UNIT=kWh` works too.
-
-## Docker Compose
-
-### Bot only (recommended)
-
-If you already have LubeLogger running, use the main `docker-compose.yml`:
-
-```bash
-docker compose up -d
-```
-
-Set `LUBELOGGER_URL` in your `.env` to point to your LubeLogger instance (e.g., `http://192.168.1.100:8080` or `http://lubelogger:8080` if on the same Docker network).
-
-### Full stack (bot + LubeLogger)
-
-The [full stack](docker-compose.full.yml) publishes LubeLogger on port 8080.
-Follow the [setup guide](docs/installation/docker.md#start-a-new-server-and-bot-together)
-to configure the server before starting the bot.
-
-### Updating the bot
+## Updating the bot
 
 **Upgrading from LubeLogger Telegram Bot** — stop the existing bot and
 back up its data. Change only the image in your existing app to
-`ghcr.io/alexalexandrow/odobot:v1.13.7`. Keep your service name, project
+`ghcr.io/alexalexandrow/odobot:v1.13.8`. Keep your service name, project
 directory, storage, permissions, token and user IDs. The new templates use
 different names for fresh installations. Never run two instances with the
 same bot token. The Telegram account name is managed separately in BotFather.
@@ -157,7 +107,7 @@ from the original Compose project directory to keep the same SQLite volume.
 See [troubleshooting](docs/troubleshooting.md) for connection errors, failed
 records and missing preferences.
 
-### TrueNAS SCALE / HexOS
+## TrueNAS SCALE / HexOS
 
 1. Back up your existing dataset or create a dedicated directory for the bot.
    Give UID/GID `10001:10001` read/write access and permission to traverse the directory.
@@ -173,7 +123,7 @@ and the Linux archive for your NAS from the same release. Verify the checksum
 before importing the archive. The example uses AMD64. Substitute `arm64` for ARM64.
 
 ```bash
-archive=odobot-v1.13.7-linux-amd64.tar.gz
+archive=odobot-v1.13.8-linux-amd64.tar.gz
 grep -F "  $archive" SHA256SUMS | sha256sum -c - && docker load -i "$archive"
 ```
 
@@ -185,18 +135,7 @@ set the pull policy to **Never** on the offline host.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/odobot:v1.13.7 .` from the source directory.
-
-### Delivery and health
-
-Before upgrading, stop the bot and back up the entire data directory.
-[SQLite migrations](docs/architecture.md#sqlite-upgrades) run at startup.
-
-A rejected write (including HTTP 200 with `success: false`) produces an error. When a response is lost, the bot checks the vehicle history before retrying. It compares date and odometer, plus service description and cost or fuel volume, cost and available flags. Identical records can be indistinguishable. Check LubeLogger before manually entering a queued record again.
-
-Network outages pause delivery. Repeated API errors or unreadable reconciliation responses count toward `MAX_RETRY_ATTEMPTS`. After the limit, the bot sends a private notification and keeps the failed row for review. `/queue` and `/status` show your own counts. Cleanup runs one minute after startup and daily thereafter, deleting only old `sent` rows in SQLite. It never deletes records from LubeLogger.
-
-Docker checks for a successful Telegram poll within the last 90 seconds, including empty polls. No extra Telegram API calls are made. LubeLogger availability is reported separately by `/status`. The release workflow scans the AMD64 and ARM64 images with Trivy before assigning release tags. High and critical findings block publication.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/odobot:v1.13.8 .` from the source directory.
 
 ## Architecture
 
@@ -220,52 +159,7 @@ See the [contribution guide](CONTRIBUTING.md) for change, review and release che
 [Report a bug, request a feature or get installation help](https://github.com/alexalexandrow/odobot/issues/new/choose).
 Issues are public. Remove credentials, private URLs and Telegram IDs before posting.
 
-```bash
-# Clone and install
-git clone https://github.com/alexalexandrow/odobot.git
-cd odobot
-uv sync --locked
-
-# Run tests
-uv run --locked pytest
-
-# Lint & format
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-
-# On Linux x86_64, lint tracked Markdown and check local links
-bash .github/scripts/check-docs.sh
-```
-
-See the [coverage and mutation guide](docs/testing.md) for the CI checks.
-The full suite must cover all measured statements and branches in `bot/`.
-See the [versioned results](docs/testing.md#release-evidence) and [audit scope](docs/release-readiness.md#verification-baseline).
-
-The [Telegram dispatch tests](tests/test_dispatch.py) use a local Bot API
-transport, simulated LubeLogger responses and temporary SQLite databases.
-Run `uv run --locked pytest tests/test_dispatch.py` to check localized
-navigation, group permissions and delivery after an outage.
-These tests require no bot token or live NAS.
-
-### Adding a language
-
-Use `/lang` to choose English, Italian, Russian, Latvian, German, Polish, Spanish or French. The
-[v1.12.x localization plan](ROADMAP.md#v112x--localization) tracks localization checks.
-
-Register the two-letter code and native name in [the registry](bot/languages.py).
-Copy [English](bot/locales/en.json) into the matching JSON file. Keep every
-key, format field and slash command. Run `uv run --locked pytest tests/test_locales.py`
-to catch duplicate or missing messages and incompatible placeholders.
-Exercise both private and group selectors and test typed fuel answers.
-
-### Tech stack
-
-- Python 3.11+ with async/await
-- `python-telegram-bot` 22.8+ (polling mode)
-- `httpx` for async HTTP
-- `pydantic` v2 for validation
-- `aiosqlite` for persistence
-- `hypothesis` for property-based testing
+[Tests and coverage](docs/testing.md) · [Add a language](docs/localization.md#contributing-translations) · [Release checks](docs/release-readiness.md)
 
 ## Credits
 
@@ -302,7 +196,7 @@ Update the [roadmap](ROADMAP.md) when a milestone changes. Update the project
 version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
 Use exactly `vMAJOR.MINOR.PATCH` with no leading zeroes for new stable releases.
-Push the matching Git tag (for example, `v1.13.7`) with the release commit.
+Push the matching Git tag (for example, `v1.13.8`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/odobot/actions/workflows/release.yml)
 checks the tag, runs tests and scans, publishes both Docker architectures and
 creates the GitHub Release. To retry, run the workflow manually on the same tag.

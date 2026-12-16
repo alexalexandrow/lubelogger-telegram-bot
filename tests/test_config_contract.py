@@ -82,5 +82,11 @@ def test_public_settings_are_documented() -> None:
     expected = {name.upper() for name in fields}
     example = (ROOT / ".env.example").read_text()
     assert set(re.findall(r"^(?:# )?([A-Z_]+)=", example, re.M)) == expected
-    table = (ROOT / "README.md").read_text().split("## Configuration\n")[1].split("### Units")[0]
+    assert "(docs/configuration.md#environment-variables)" in (ROOT / "README.md").read_text()
+    table = (
+        (ROOT / "docs/configuration.md")
+        .read_text()
+        .split("## Environment variables\n")[1]
+        .split("### Units")[0]
+    )
     assert set(re.findall(r"^\| `([A-Z_]+)` \|", table, re.M)) == expected
