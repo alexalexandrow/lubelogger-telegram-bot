@@ -1,5 +1,7 @@
 # Contributing to OdoBot
 
+Use the [documentation index](docs/README.md) to find the guides affected by your change.
+
 Check the [roadmap](ROADMAP.md) and [existing issues](https://github.com/alexalexandrow/odobot/issues)
 before starting. Report suspected security problems through the
 [private security process](SECURITY.md). Keep tokens, personal records,

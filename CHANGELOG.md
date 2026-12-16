@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.10] - 2026-12-16
+
+### Changed
+
+- Group the documentation by installation, daily use, recovery, development and TrueNAS evaluation.
+
+[Compare with 1.13.9](https://github.com/alexalexandrow/odobot/compare/v1.13.9...v1.13.10)
+
 ## [1.13.9] - 2026-12-16
 
 ### Changed
@@ -1237,7 +1245,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.9...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.10...main
+[1.13.10]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.10
 [1.13.9]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.9
 [1.13.8]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.8
 [1.13.7]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.7
