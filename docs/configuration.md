@@ -56,7 +56,7 @@ VEHICLE_ACCESS='{"123456789":[1,2],"987654321":[2]}'
   Recreate the container for changed environment values to take effect.
 
 Before upgrading, stop the bot and back up the mounted data directory.
-Private records now use [review and confirmation](../README.md#review-before-saving)
+Private records now use [review and confirmation](commands.md#review-before-saving)
 by default. Older releases do not enforce the new access maps. Before a
 rollback restrict the old deployment to trusted users and check queued writes.
 

@@ -42,7 +42,7 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Docker with an existing LubeLogger server | [Quick start](#quick-start) or [Docker installation and updates](docs/installation/docker.md) |
 | Docker with a new LubeLogger server | [Set up both services](docs/installation/docker.md#start-a-new-server-and-bot-together) |
 | [TrueNAS SCALE](docs/installation/truenas-scale.md) or [HexOS](docs/installation/hexos.md) | [Custom App YAML](docker-compose.truenas.yml) and [NAS setup and upgrades](#truenas-scale--hexos) |
-| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.3) |
+| Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.4) |
 
 The Compose templates pin a version for predictable upgrades. Keep your
 existing dataset and settings when updating. Stop the bot and back up the
@@ -58,7 +58,7 @@ tracks current validation results and pending live tests.
 
 For a first deployment follow the [guided quick start](docs/quick-start.md).
 
-1. Download and extract **Source code** from [v1.13.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.3).
+1. Download and extract **Source code** from [v1.13.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.4).
    In the extracted directory, run `cp .env.example .env`.
 
 2. Edit these four settings in `.env`. Get a token from [@BotFather](https://t.me/BotFather),
@@ -76,223 +76,14 @@ For a first deployment follow the [guided quick start](docs/quick-start.md).
 3. Run `docker compose up -d`. Open a private chat with your bot, send `/start`,
    choose a vehicle and check `/status`.
 
-## Private chat menu
-
-Send `/start` to choose a vehicle, check recent records, inspect connectivity
-and queued entries, switch languages or open help. **Back** reopens the
-selector after a choice. **Main menu** returns to the start screen.
-
-Choose **My vehicle** for the latest odometer reading and fill-up. If
-LubeLogger is offline, the card shows the saved vehicle ID. If the vehicle
-was removed, use **Choose vehicle** to select another one.
-
-Tap **Add fuel**, **Add service** or **Add mileage** to start guided entry.
-**Back** discards the draft and reopens the card. If you have switched
-vehicles since opening a card, reopen **My vehicle** to get current buttons.
-
-Open **Help** and tap a command for a copyable example. Viewing an example
-does not send it. Replace the sample values before submitting it.
-
-You can also send `/fuel`, `/service` or `/odo` without arguments for guided entry.
-Only one draft is active. Starting another command from the list, returning
-to the menu or choosing **Cancel** discards unfinished input. Saved and
-queued records are unaffected. Use the latest prompt for fuel answers.
-
-At startup the bot registers the same commands used by `/help`. Telegram
-uses its client language for the command list (English fallback).
-On first contact, new profiles use the Telegram language when supported.
-Existing profiles keep their saved language after an upgrade. Use `/lang`
-to change replies, buttons, reports and display formats. If registration
-fails, typed commands remain available. See the [language matrix](docs/localization.md)
-for examples. Keep dates in commands in `YYYY-MM-DD` format.
-
-## Personal settings
-
-Open `/settings` privately. Settings are stored per Telegram account in SQLite.
-Pin the current vehicle as a favorite, then use `/vehicle` to switch temporarily.
-Choose **Use** in settings to return to the favorite.
-
-Tap **Display units** and cycle each label to match LubeLogger. **Default**
-inherits the server label. Numbers and currencies are never converted.
-
-**Review every entry** is the default in private chats. Choose **Review on
-warnings only** for immediate submission when history checks succeed without
-warnings. This skips field editing on those entries. Group commands remain
-direct. Resetting personal settings preserves language and active vehicle.
-
-Choose **Record time zone** for common zones, or send
-`/settings tz Europe/Riga` with an IANA zone. **Default** follows the server
-`TZ`. This controls today and future-date validation for your records.
-Stored dates are unchanged.
-
-Under **Favorite actions**, tap actions in the order you want them to appear.
-Tap again to remove one. Open `/start` with a vehicle selected to see the
-shortcuts and vehicle ID. Reopen the menu after changing vehicles.
-
-### Export and restore
-
-In a private chat, choose **Settings → Export settings**. Save the resulting
-`/settings import` command privately. Send it back to preview the language,
-favorite vehicle ID, labels, time zone, shortcuts and confirmation mode.
-Check the ID on the target server and tap **Apply settings** to replace those
-preferences. The active vehicle stays unchanged.
-
-An export excludes credentials, access rules, drafts, history and queued
-records. It contains personal choices and may include a vehicle ID. Avoid
-sharing it in a group. A backup with an unsupported version, unknown field
-or forbidden favorite is rejected.
-
 ## Commands Reference
 
-| Command | Description |
-|---------|-------------|
-| `/start` | Open the main menu in private chats |
-| `/help` | Browse commands and examples in private chats |
-| `/source` | Download the source archive for the running release |
-| `/license` | Read the license, warranty notice and source link |
-| `/vehicle` | Select active vehicle via inline keyboard |
-| `/fuel <odo> <quantity> <cost> [options]` | Log a fuel fill-up; optional `--date YYYY-MM-DD`, `--missed` and `--partial` |
-| `/service <odo> "<desc>" <cost>` | Log a maintenance record |
-| `/odo <odo>` | Log an odometer reading |
-| `/last fuel` | Show latest fuel record |
-| `/last odo` | Show latest odometer record |
-| `/history [fuel, service, repair, tax or odo] [page]` | Browse private vehicle history |
-| `/export csv` or `/export pdf` | Private fuel and maintenance exports |
-| `/reminders` | List the active vehicle’s reminders privately |
-| `/report` | Private spending and consumption report |
-| `/status` | Check LubeLogger connectivity and queue status |
-| `/queue` | Show your pending records and failures requiring review |
-| `/settings` | Manage private preferences |
-| `/lang` | Choose one of eight languages |
-| `/cancel` | Cancel active conversation |
-| `/resume` | Recover your private draft after a restart |
+Open `/help` for examples or browse the [complete command list](docs/commands.md#commands-reference).
+In a private chat use `/vehicle`, then send `/fuel`, `/service` or `/odo` for
+guided entry. Review the details before saving. Use `/cancel` to discard
+a draft and `/queue` to check delivery.
 
-### Review before saving
-
-By default in private chats, both guided and one-line entries open a review with the
-vehicle ID, date and amounts. Tap a pencil to change one value. A fuel flag
-toggles immediately in the preview. Enter dates as `YYYY-MM-DD`.
-
-Use **Confirm and save** on the newest preview to send or queue the record.
-**Cancel**, a new command or leaving the review discards it. Old confirmation
-buttons cannot submit a second copy. Group one-line entries are sent directly.
-
-When guided entry offers a previous reading, reply `=` to reuse it. Otherwise
-type the new mileage. Private previews warn about a lower reading or a match
-in LubeLogger or your pending queue. Check historical dates and replacement
-meters before confirming. If a check times out, you can still queue the entry.
-
-Fuel previews show the price per volume unit to three decimal places. Enter
-the **total** paid. For a partial fill-up use `/fuel 45000 20 35 --partial`.
-Add `--missed` separately if you skipped recording the previous purchase.
-
-### Recovering a draft
-
-After a restart, send `/resume` first in your private chat. It restores the
-next guided question or issues a fresh preview for the original vehicle.
-Unconfirmed edits revert to the last validated value. A new command,
-navigation or `/cancel` clears the draft. One draft per user stays in SQLite
-until discarded, replaced or claimed for delivery. Protect the data directory
-and its backups as you would your service history.
-
-After confirmation, check LubeLogger and `/queue` before retrying an interrupted
-write. The bot consumes the draft before sending it. See [record corrections](docs/record-corrections.md)
-for handling saved entries.
-
-### Usage examples
-
-Send one command per message. The first four examples are alternative ways
-to record the same fill-up. Choose one and replace the sample values.
-
-| Task | Telegram message |
-| --- | --- |
-| Log today's fuel purchase | `/fuel 45000 42.5 78.90` |
-| Use comma decimals | `/fuel 45000 42,5 78,90` |
-| Enter a past date | `/fuel 45000 42.5 78.90 --date 2026-08-25` |
-| Mark a missed previous fill-up | `/fuel 45000 42.5 78.90 --date 2026-08-25 --missed` |
-| Log maintenance | `/service 45100 "Oil change" 89.00` |
-| Log mileage | `/odo 45200` |
-| Check the last fill-up | `/last fuel` |
-
-In private chats, all data-entry commands also work without arguments — the bot will guide you through a step-by-step conversation. During guided `/fuel`, tap the inline `📅 Today` button for the current date, or enter `YYYY-MM-DD` for a past date.
-
-### History and costs
-
-Use `/history repair` or `/history tax` for private, read-only repair and tax
-history. Reports and exports still cover fuel and maintenance. See
-[integration decisions](docs/integrations.md) for expense and file handling.
-
-In a private chat, send `/history service 2` for the second page of maintenance
-records. Use `fuel` (default) or `odo` for other records. Pages show up to
-eight entries, newest first. `/report` totals fuel and service costs separately.
-
-Consumption includes partial purchases between full tanks. The first purchase
-sets the baseline. A missed purchase or meter reset breaks the interval.
-Fuel cost per distance uses only complete intervals with known costs. Explicit
-currency and unit labels stay separate. Where the server omits them the bot
-assumes your display labels, so verify them before interpreting results.
-
-Use `/report 2026-03` for March or `/report 2026` for a calendar year.
-Both ends of each full-tank interval must fall inside the requested period.
-`/report chart 2026` plots monthly spending on independent category and
-currency scales. Missing months have no rows. Without a year, the chart
-uses your local year.
-
-`/report compare 8 2026` shows your current vehicle and vehicle 8 separately.
-Both must be allowed. The command leaves your active selection unchanged.
-
-Use `/export csv 2026-03` for spreadsheet rows or `/export pdf 2026` for a
-summary with monthly bars. Omit the period for all available dates. Exports
-include fuel and service data. They are built in memory and sent as protected
-Telegram documents in your private chat. Keep downloaded copies private.
-Use a shorter period if a file exceeds the export limit.
-
-### Reminders
-
-Send `/reminders` in private to see current LubeLogger reminders for your
-active vehicle. A filled circle indicates a due date or mileage threshold
-has been reached. A hollow circle indicates an upcoming reminder. Manage
-completion in LubeLogger. See the [API assessment](docs/reminder-api.md).
-
-Use `/reminders on` privately for the selected vehicle. Every 15 minutes
-the bot checks local due dates and server-reported remaining distance.
-It remembers delivered targets across restarts. `/reminders snooze 24`
-pauses delivery for 24 hours (1–720) and repeats still-due items afterwards.
-`/reminders off` deletes this vehicle’s subscription and delivery history.
-Switching vehicles keeps subscriptions. Access checks apply on every cycle.
-The bot records a delivery before sending and retries reported failures.
-A crash during a send can skip that alert.
-
-After enabling notifications, use these optional settings per vehicle.
-All three start disabled. Replace the last argument with `off` to disable one.
-
-- `/reminders quiet 22-07` pauses all notices from 22:00 until 07:00 in
-  your configured time zone (whole hours, 00–23). The bot checks current
-  conditions again when quiet hours end.
-- `/reminders monthly on` sends the previous calendar month’s fuel and
-  service summary on the next eligible check and once per month afterwards.
-- `/reminders outages on` reports a failed LubeLogger API check once and
-  reports recovery. Check credentials and connectivity if it fails.
-  The bot must be running and able to reach Telegram to deliver notices.
-
-### Groups
-
-By default, use `/status@your_bot` or `/odo@your_bot 45200` in a group. Replace `your_bot` with the actual username. Matching ignores case. Ordinary messages and commands for other bots are ignored. Enter fuel, service and odometer records in a single message. Use a private chat for guided entry.
-
-`ALLOWED_USER_IDS` applies to messages and buttons in every chat. `ALLOWED_CHAT_IDS` optionally restricts groups and supergroups. By default, an empty list permits authorized users in any group unless family rules restrict it. Group members can read replies. Set `GROUP_MODE=disabled` for private use.
-
-Only the sender of `/vehicle@your_bot` or `/lang@your_bot` can use its
-buttons in the original group message. A selection works once and expires
-after 15 minutes. Each chat retains up to 32 pending prompts in memory.
-After a restart, upgrade or expired selection, send the command again.
-
-### Family and vehicle access
-
-For shared installations, the operator can restrict which users can use
-each group and which vehicles they can access. See the [configuration
-examples](docs/configuration.md#family-and-vehicle-access). These rules
-also apply to vehicle overrides and restored drafts. Group replies remain
-visible to all members, including people who cannot use the bot.
+[Personal settings](docs/commands.md#personal-settings) · [Reports](docs/commands.md#history-and-costs) · [Reminders](docs/commands.md#reminders) · [Groups](docs/commands.md#groups)
 
 ## Configuration
 
@@ -355,7 +146,7 @@ to configure the server before starting the bot.
 
 **Upgrading from LubeLogger Telegram Bot** — stop the existing bot and
 back up its data. Change only the image in your existing app to
-`ghcr.io/alexalexandrow/odobot:v1.13.3`. Keep your service name, project
+`ghcr.io/alexalexandrow/odobot:v1.13.4`. Keep your service name, project
 directory, storage, permissions, token and user IDs. The new templates use
 different names for fresh installations. Never run two instances with the
 same bot token. The Telegram account name is managed separately in BotFather.
@@ -381,7 +172,7 @@ and the Linux archive for your NAS from the same release. Verify the checksum
 before importing the archive. The example uses AMD64. Substitute `arm64` for ARM64.
 
 ```bash
-archive=odobot-v1.13.3-linux-amd64.tar.gz
+archive=odobot-v1.13.4-linux-amd64.tar.gz
 grep -F "  $archive" SHA256SUMS | sha256sum -c - && docker load -i "$archive"
 ```
 
@@ -393,7 +184,7 @@ set the pull policy to **Never** on the offline host.
 - When upgrading from v1.0, remove the old Group Guard mount at `/custom` and the corresponding `PYTHONPATH=/custom` override. Group Guard is built in. Transfer any group restrictions to `ALLOWED_CHAT_IDS`. Keep the writable `/tmp` tmpfs for Docker's health check.
 - The allowlist controls who can issue commands. Other group members can see replies. Use a private chat for sensitive records.
 
-To build this version locally, run `docker build -t ghcr.io/alexalexandrow/odobot:v1.13.3 .` from the source directory.
+To build this version locally, run `docker build -t ghcr.io/alexalexandrow/odobot:v1.13.4 .` from the source directory.
 
 ### Delivery and health
 
@@ -508,7 +299,7 @@ Update the [roadmap](ROADMAP.md) when a milestone changes. Update the project
 version, lockfile, Compose image tags and README examples.
 Add one dated section to [CHANGELOG.md](CHANGELOG.md) using the existing format.
 Use exactly `vMAJOR.MINOR.PATCH` with no leading zeroes for new stable releases.
-Push the matching Git tag (for example, `v1.13.3`) with the release commit.
+Push the matching Git tag (for example, `v1.13.4`) with the release commit.
 [Release Actions](https://github.com/alexalexandrow/odobot/actions/workflows/release.yml)
 checks the tag, runs tests and scans, publishes both Docker architectures and
 creates the GitHub Release. To retry, run the workflow manually on the same tag.

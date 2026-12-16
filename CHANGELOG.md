@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.4] - 2026-12-16
+
+### Changed
+
+- Consolidate Telegram command syntax, private workflows, group limits and recovery examples in one reference.
+
+[Compare with 1.13.3](https://github.com/alexalexandrow/odobot/compare/v1.13.3...v1.13.4)
+
 ## [1.13.3] - 2026-12-16
 
 ### Changed
@@ -1189,7 +1197,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.3...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.4...main
+[1.13.4]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.4
 [1.13.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.3
 [1.13.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.2
 [1.13.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.1

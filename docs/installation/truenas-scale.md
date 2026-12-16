@@ -61,7 +61,7 @@ before switching. The bot never changes ownership or repairs ACLs.
 
 2. Keep the mount target at `/data` and the writable `/tmp` tmpfs. Set
    `GROUP_MODE` to `disabled` for private use. Otherwise review the
-   [group allowlist](../../README.md#groups) before adding the bot to a group.
+   [group allowlist](../commands.md#groups) before adding the bot to a group.
 
 3. Stop any previous instance using this token. In **Apps → Discover Apps**,
    open **⋮ → Install via YAML**. Name the app `odobot`,

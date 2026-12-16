@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.13.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.3).**
+**Released through [v1.13.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.4).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -56,8 +56,8 @@ a live Telegram exchange with the release candidate. Track HexOS separately.
 
 ## v1.3.x · Telegram interface
 
-**Blocks A–C complete.** All eight releases shipped. The [private menu](README.md#private-chat-menu)
-and [group controls](README.md#groups) are covered by [dispatcher tests](tests/test_dispatch.py).
+**Blocks A–C complete.** All eight releases shipped. The [private menu](docs/commands.md#private-chat-menu)
+and [group controls](docs/commands.md#groups) are covered by [dispatcher tests](tests/test_dispatch.py).
 Localization moved to [v1.12.x](#v112x--localization).
 
 ### A · Commands and navigation
@@ -85,7 +85,7 @@ Localization moved to [v1.12.x](#v112x--localization).
 
 ## v1.4.x · Record entry
 
-**Blocks A–C complete.** All eleven releases shipped. See [draft recovery](README.md#recovering-a-draft)
+**Blocks A–C complete.** All eleven releases shipped. See [draft recovery](docs/commands.md#recovering-a-draft)
 and [corrections after submission](docs/record-corrections.md).
 
 ### A · Review before saving
@@ -116,9 +116,9 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.5.x · Personal settings
 
-**Blocks A–C complete.** All ten releases shipped. See [personal settings](README.md#personal-settings),
+**Blocks A–C complete.** All ten releases shipped. See [personal settings](docs/commands.md#personal-settings),
 [family access](docs/configuration.md#family-and-vehicle-access) and
-[preference backups](README.md#export-and-restore).
+[preference backups](docs/commands.md#export-and-restore).
 
 ### A · Personal settings
 
@@ -147,7 +147,7 @@ and [corrections after submission](docs/record-corrections.md).
 
 ## v1.6.x · History and analytics
 
-**Blocks A–C complete.** All eleven releases shipped. See [history and costs](README.md#history-and-costs).
+**Blocks A–C complete.** All eleven releases shipped. See [history and costs](docs/commands.md#history-and-costs).
 
 ### A · History and costs
 
@@ -416,7 +416,7 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 | Target | Acceptance check |
 | --- | --- |
 | [1.13.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.3) · shipped | Start one bot against an existing server and verify connectivity. |
-| 1.13.4 | Document every registered command and its scope. |
+| [1.13.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.4) · shipped | Document every registered command and its scope. |
 | 1.13.5 | Connect common questions to diagnostic steps. |
 | 1.13.6 | Rehearse a stopped SQLite backup and restore. |
 | 1.13.7 | Map data flows, retention and operator controls. |
