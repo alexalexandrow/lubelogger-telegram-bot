@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.13.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.4).**
+**Released through [v1.13.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.5).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -417,7 +417,7 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 | --- | --- |
 | [1.13.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.3) · shipped | Start one bot against an existing server and verify connectivity. |
 | [1.13.4](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.4) · shipped | Document every registered command and its scope. |
-| 1.13.5 | Connect common questions to diagnostic steps. |
+| [1.13.5](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.5) · shipped | Connect common questions to diagnostic steps. |
 | 1.13.6 | Rehearse a stopped SQLite backup and restore. |
 | 1.13.7 | Map data flows, retention and operator controls. |
 

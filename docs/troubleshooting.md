@@ -1,5 +1,7 @@
 # Troubleshooting
 
+For common setup and usage questions, start with the [FAQ](faq.md).
+
 Start with a private chat. Send `/status` and `/queue` separately. They show
 your own counts across vehicles. Avoid entering the same record again while
 its delivery is uncertain.
