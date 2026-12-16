@@ -18,6 +18,7 @@
   <a href="#commands-reference">Commands</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#installation">Installation</a> ·
+  <a href="docs/faq.md">FAQ</a> ·
   <a href="docs/troubleshooting.md">Troubleshooting</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
   <a href="CHANGELOG.md">Changelog</a>
@@ -45,7 +46,7 @@ The bot polls Telegram, so LubeLogger can stay off the public internet.
 | Offline Linux AMD64 or ARM64 | [Release archive and checksum](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.7) |
 
 The Compose templates pin a version for predictable upgrades. Keep your
-existing dataset and settings when updating. Stop the bot and back up the
+existing dataset and settings when updating. Stop the bot and [back up](docs/backup-restore.md) the
 entire data directory first. TrueNAS and HexOS installations currently use
 the Custom App template.
 The [TrueNAS catalog package](catalog/README.md) is in development and

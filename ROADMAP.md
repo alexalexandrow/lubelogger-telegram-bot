@@ -413,6 +413,8 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 
 ### B · Operator guides
 
+**Block B complete.** See the [command reference](docs/commands.md), [FAQ](docs/faq.md) and [backup procedure](docs/backup-restore.md).
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.13.3](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.3) · shipped | Start one bot against an existing server and verify connectivity. |

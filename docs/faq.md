@@ -27,6 +27,8 @@ explains regional formatting and command input.
 
 ## Why did my settings disappear after an update?
 
+See the [backup and recovery procedure](backup-restore.md) before changing mounts.
+
 Check the project name, volume, dataset and `DB_PATH` before entering
 new records. A fresh mount can look like a reset. Stop the new instance
 and preserve both copies. See [Docker upgrades](installation/docker.md).
