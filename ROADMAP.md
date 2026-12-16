@@ -425,6 +425,8 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 
 ### C · Project presentation
 
+**Block C complete.** The [guide index](docs/README.md) and [documentation checks](docs/testing.md#documentation-checks) cover every tracked guide.
+
 | Target | Acceptance check |
 | --- | --- |
 | [1.13.8](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.8) · shipped | Shorten the README and preserve links to detailed workflows. |

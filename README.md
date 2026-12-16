@@ -159,6 +159,8 @@ rotation and deployment recommendations.
 
 ## Contributing
 
+Run the [documentation checks](docs/testing.md#documentation-checks) when changing commands, settings or languages.
+
 See the [contribution guide](CONTRIBUTING.md) for change, review and release checks.
 
 [Report a bug, request a feature or get installation help](https://github.com/alexalexandrow/odobot/issues/new/choose).
