@@ -88,6 +88,8 @@ used v1.2.16 and v1.2.17. It does not establish a live v1.9.2 installation.
 
 ## Before submitting v2.0.0
 
+Complete the [NAS acceptance worksheet](nas-acceptance.md) for the exact release candidate.
+
 - [ ] Refresh the package image, digest, listing date and [media](../catalog/media/README.md).
 - [ ] Rerun release and upstream checks. Record the new commit, workflow URLs,
   manifest digests, validator revision and release checksums.

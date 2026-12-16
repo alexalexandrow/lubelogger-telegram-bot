@@ -32,6 +32,8 @@ before changing the image or storage.
 
 ## Evaluate the TrueNAS draft
 
+Use the [NAS acceptance worksheet](nas-acceptance.md) to record new live results.
+
 Use the [catalog review](truenas-catalog-review.md) for design context and
 the [draft package](../catalog/README.md) to reproduce validation.
 Read the [platform test record](platform-regression.md) before a

@@ -2,7 +2,7 @@
 
 This is historical evidence for the versions listed below. For current installation
 steps use the [Custom App guide](installation/truenas-scale.md). A new release
-needs its own live acceptance record before catalog submission.
+needs its own [live acceptance record](nas-acceptance.md) before catalog submission.
 
 On 2026-12-12 an isolated AMD64 VM running TrueNAS SCALE 25.10.8,
 Docker 28.3.1 and Compose 2.38.1 exercised the Custom App transition.
