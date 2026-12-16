@@ -14,7 +14,19 @@ together. A high score alone cannot establish that assertions are correct.
 Baseline v1.9.2 had 503 passing tests, 89.68% line coverage and 82.69%
 branch coverage. Live Telegram and NAS checks remain separate.
 
-## Progress
+## Release evidence
+
+| Version | Local tests | Statement coverage | Branch coverage |
+| --- | ---: | ---: | ---: |
+| 1.13.0 | 823 | 3,306 / 3,306 | 854 / 854 |
+| 1.11.8 | 602 | 3,236 / 3,236 | 830 / 830 |
+
+The 1.13.0 run on 2026-12-16 measured the `bot/` package with four
+excluded lines. Test counts include parametrized cases. Report a fresh
+measurement with its tag whenever the suite changes. See the
+[release checklist](release-readiness.md) for scans and deployment tests.
+
+## Historical coverage work
 
 ### Block A · v1.10.3
 

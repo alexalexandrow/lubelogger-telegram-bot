@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-16
+
+### Changed
+
+- Record dated coverage counts and the runtime dependency audit. Preserve earlier performance measurements and explain scan thresholds.
+
+[Compare with 1.13.0](https://github.com/alexalexandrow/odobot/compare/v1.13.0...v1.13.1)
+
 ## [1.13.0] - 2026-12-16
 
 ### Changed
@@ -1165,7 +1173,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.0...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.1...main
+[1.13.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.1
 [1.13.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0
 [1.12.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12
 [1.12.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.11

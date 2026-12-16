@@ -1,6 +1,20 @@
 # Pre-submission checks
 
-## Security and performance
+## Verification baseline
+
+On 2026-12-16, [1.13.0](https://github.com/alexalexandrow/odobot/tree/v1.13.0)
+passed the [local coverage gate](testing.md#release-evidence). A new
+pip-audit run against the locked runtime export reported no known
+vulnerabilities. It excluded development tools and operating system packages.
+
+The [1.12.12 publication](https://github.com/alexalexandrow/odobot/actions/runs/49389640873)
+passed Gitleaks and Trivy. For each candidate, review its own workflow
+and each platform summary. The [scan script](../.github/scripts/scan.sh)
+blocks high and critical findings. A passing gate can include lower
+severities. Record the tag, commit, image digest and date alongside results.
+Track live NAS work separately in the [platform record](platform-regression.md).
+
+## Historical security and performance measurements
 
 On 2026-12-13 the [v1.9.0 workflow](https://github.com/alexalexandrow/odobot/actions/runs/49108457719)
 passed Python 3.11 and 3.15 tests, Gitleaks and Trivy gates. Trivy blocks
@@ -20,7 +34,7 @@ uv run --locked pytest --cov=bot
 uv run --locked python -m scripts.benchmark_subscriptions
 ```
 
-Local coverage was 90% across the bot with 503 tests. Review focused on
+For 1.9.0, local coverage was 90% across the bot with 503 tests. Review focused on
 private routing, per-user vehicle rules, stale subscriptions and separation
 of server state. Polling checks access before sharing raw reminders for a
 vehicle within a cycle. Message text, preferences and delivery state remain

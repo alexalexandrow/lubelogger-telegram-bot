@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.13.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0).**
+**Released through [v1.13.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.1).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -406,7 +406,7 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 | Target | Acceptance check |
 | --- | --- |
 | [1.13.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0) · shipped | Audit upgrade instructions and separate current guidance from historical evidence. |
-| 1.13.1 | Record versioned test, coverage and security results. |
+| [1.13.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.1) · shipped | Record versioned test, coverage and security results. |
 | 1.13.2 | Trace localization and per-user settings through storage and delivery. |
 
 ### B · Operator guides
