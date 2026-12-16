@@ -401,6 +401,10 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 
 ## v1.13.x · Documentation and catalog preparation
 
+**Blocks A–D complete.** All 15 releases passed publication checks. No new
+Dependabot alerts, pull requests or comments were found at the four block reviews.
+The [documentation index](docs/README.md) is the starting point for operators.
+
 ### A · Documentation audit
 
 **Block A complete.** See [test evidence](docs/testing.md#release-evidence) and [language handling](docs/architecture.md#language-selection-and-formatting).
@@ -435,6 +439,8 @@ Dependabot checks after all four blocks found no new alerts, pull requests or co
 | [1.13.11](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.11) · shipped | Check documentation against code in CI. |
 
 ### D · TrueNAS preparation
+
+**Block D complete.** The [audit](docs/release-readiness.md) and [NAS worksheet](docs/nas-acceptance.md) identify the remaining field tests.
 
 | Target | Acceptance check |
 | --- | --- |

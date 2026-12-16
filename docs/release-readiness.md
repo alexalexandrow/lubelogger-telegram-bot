@@ -2,6 +2,11 @@
 
 ## Documentation audit · 1.13.14
 
+The [published release](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14)
+and its [workflow](https://github.com/alexalexandrow/odobot/actions/runs/49697988176)
+passed the release gates. Both Linux image archives, the source archive
+and the two Compose files matched the public checksums.
+
 On 2026-12-16 the release preparation checks covered the following areas.
 
 | Area | Evidence | Remaining work |
