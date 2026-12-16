@@ -1,10 +1,9 @@
 # TrueNAS Community catalog integration review
 
-See the [current release evidence](release-readiness.md) for v1.9.x and outstanding live checks.
+See the [current audit](release-readiness.md) and [NAS acceptance worksheet](nas-acceptance.md) for pending live checks.
 
 **Release plan.** Keep the [Custom App](installation/truenas-scale.md)
-available. Prepare the integration during 1.x, starting with SQLite compatibility
-in v1.2.0. Submit the ready v2.0.0 build for review and target v2.0.1 for
+available. SQLite compatibility work began in v1.2.0. Submit the ready v2.0.0 build for review and target v2.0.1 for
 the first Community catalog listing. See the [roadmap](../ROADMAP.md).
 
 This review compares the original v1.1.7 proposal with bot v1.1.14 and

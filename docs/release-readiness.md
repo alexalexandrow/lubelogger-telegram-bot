@@ -1,5 +1,20 @@
 # Pre-submission checks
 
+## Documentation audit · 1.13.14
+
+On 2026-12-16 the release preparation checks covered the following areas.
+
+| Area | Evidence | Remaining work |
+| --- | --- | --- |
+| User guidance | The [index](README.md) covers every tracked guide. CI compares the command list, eight languages and environment table with the application. | Recheck after changes to entry points or settings. |
+| Restore | A stopped synthetic SQLite profile survived archive, checksum, extraction and fingerprint comparison. Both legacy writer round trips passed. | Test the actual NAS identity and inherited ACLs on a disposable clone. |
+| Catalog | The [draft](../catalog/README.md) pins the 1.13.11 image index. The pinned and upstream runs used [revision 3ffc586](https://github.com/truenas/apps/tree/3ffc586bfd73609277b4b63fa2ebf369ce41cb5b) and library 2.3.23. Each validated eight Compose files and rejected 21 invalid inputs. | Refresh the index for 2.0.0, then repeat validation and [live acceptance](nas-acceptance.md). |
+| Distribution | [Release checks](testing.md#release-evidence) cover the bot. Image archives and checksums are verified in the tag workflow. | Record the submission build and its publication links. |
+
+**Submission is pending.** The current public deployment path is
+[Custom App](installation/truenas-scale.md). Keep the App Request and
+catalog PR separate from the bot release. Track them in the [roadmap](../ROADMAP.md#v20x--truenas-community-catalog).
+
 ## Verification baseline
 
 On 2026-12-16, [1.13.0](https://github.com/alexalexandrow/odobot/tree/v1.13.0)

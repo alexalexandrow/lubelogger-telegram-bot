@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.14] - 2026-12-16
+
+### Changed
+
+- Summarize the documentation, restore and catalog checks and keep live 2.0.0 acceptance and submission tasks explicitly pending.
+
+[Compare with 1.13.13](https://github.com/alexalexandrow/odobot/compare/v1.13.13...v1.13.14)
+
 ## [1.13.13] - 2026-12-16
 
 ### Changed
@@ -1269,7 +1277,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.13...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.14...main
+[1.13.14]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14
 [1.13.13]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.13
 [1.13.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.12
 [1.13.11]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.11

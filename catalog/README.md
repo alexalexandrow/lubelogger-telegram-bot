@@ -22,7 +22,7 @@ See the [catalog media](media/README.md) for the icon and sample conversations.
 | [questions.yaml](ix-dev/community/odobot/questions.yaml) | Settings form, private fields, authentication choices and storage |
 | [Compose template](ix-dev/community/odobot/templates/docker-compose.yaml) | TrueNAS rendering rules for production and offline tests |
 
-The draft uses the last published image from the documentation checks block.
+The draft uses the published image from the documentation checks block.
 Its index includes both AMD64 and ARM64. Verify the revision on both platforms
 and replace this pin with the submission candidate before applying. The
 release job substitutes the scanned candidate digest in a disposable copy
@@ -70,6 +70,7 @@ both containers and verifies the stored preferences and queue. A final
 comparison checks the stopped clone against the original before and after
 rollback. The production variants are validated without starting a poller.
 
+Use the [acceptance worksheet](../docs/nas-acceptance.md) for new results.
 See the [TrueNAS lab record](../docs/platform-regression.md) for middleware
 installation, actual ixVolume provisioning and the remaining field checks.
 See the [migration guide](../docs/installation/custom-app-migration.md)

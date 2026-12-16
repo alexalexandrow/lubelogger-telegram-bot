@@ -30,6 +30,8 @@ is polling with the same token.
 2. In private, send `/start`, `/status` and `/vehicle`. Select the test
    vehicle. Change the language and a display setting. Confirm a synthetic
    `/odo` entry with a higher reading and verify exactly one server record.
+   From a second test account outside the allowlist, confirm the bot ignores
+   a private command and produces no additional server writes.
 3. Interrupt access to the disposable LubeLogger instance only. Confirm a
    second entry. Expect one pending row in `/queue`. Redeploy and verify
    the selection, language and count. Restore access and allow a retry.
