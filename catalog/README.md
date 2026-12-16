@@ -18,11 +18,13 @@ See the [catalog media](media/README.md) for the icon and sample conversations.
 | --- | --- |
 | [app.yaml](ix-dev/community/odobot/app.yaml) | Application version, library hash, identity and catalog metadata |
 | [item.yaml](ix-dev/community/odobot/item.yaml) | Listing generated from the application metadata |
-| [ix_values.yaml](ix-dev/community/odobot/ix_values.yaml) | Pinned bot v1.10.22 and permissions helper images |
+| [ix_values.yaml](ix-dev/community/odobot/ix_values.yaml) | Pinned bot v1.13.11 and permissions helper images |
 | [questions.yaml](ix-dev/community/odobot/questions.yaml) | Settings form, private fields, authentication choices and storage |
 | [Compose template](ix-dev/community/odobot/templates/docker-compose.yaml) | TrueNAS rendering rules for production and offline tests |
 
-The draft keeps a known published image as a reproducible baseline. The
+The draft uses the last published image from the documentation checks block.
+Its index includes both AMD64 and ARM64. Verify the revision on both platforms
+and replace this pin with the submission candidate before applying. The
 release job substitutes the scanned candidate digest in a disposable copy
 before assigning public tags. For a live installation use the version in the
 [Custom App YAML](../docker-compose.truenas.yml).
