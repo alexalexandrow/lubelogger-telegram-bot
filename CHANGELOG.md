@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.2] - 2026-12-16
+
+### Changed
+
+- Trace language detection, settings backups, message fallback and display formatting across Telegram, SQLite and exports.
+
+[Compare with 1.13.1](https://github.com/alexalexandrow/odobot/compare/v1.13.1...v1.13.2)
+
 ## [1.13.1] - 2026-12-16
 
 ### Changed
@@ -1173,7 +1181,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.1...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.2...main
+[1.13.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.2
 [1.13.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.1
 [1.13.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.0
 [1.12.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.12.12

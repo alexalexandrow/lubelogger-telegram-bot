@@ -117,3 +117,26 @@ LubeLogger before restoring an older snapshot.
   repository and license in [project metadata](../pyproject.toml). The
   [archive step](../.github/scripts/archive-images.sh) packages the tagged
   Git tree and publishes its checksum alongside the two image archives.
+
+## Language selection and formatting
+
+1. After the group guard accepts an update, [load_personal](../bot/handlers/personal.py)
+   reads the sender's ID and Telegram language. The [registry](../bot/languages.py)
+   normalizes regional codes and falls back to English.
+2. [ConfigStore](../bot/services/config_store.py) checks both profile tables.
+   Only a new user receives the detected language. A conflicting insert leaves
+   the existing row intact. Changing `/lang` writes to `user_config`. Restoring
+   a confirmed [settings backup](../bot/models/preferences.py) restores its
+   language and preferences together. The sender's ID stays outside the backup.
+3. [Message lookup](../bot/i18n.py) uses a cached catalog and falls back to
+   the English key when necessary. Telegram selects its own command list
+   from the registered descriptions. This can differ from the stored language.
+4. [Regional formatting](../bot/regional.py) runs at display time. History,
+   previews, reminders and PDF reports use the recipient's language.
+   [CSV](../bot/handlers/export.py), queue payloads and server writes keep
+   stable machine-readable values. An operator changing display units must
+   still enter measurements in the units expected by LubeLogger.
+
+For a new language, follow the [translation checklist](localization.md#contributing-translations).
+The [dispatcher tests](../tests/test_dispatch.py) cover two users in the
+same chat, restart behavior and delivery after an outage.
