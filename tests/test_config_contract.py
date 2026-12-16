@@ -90,3 +90,22 @@ def test_public_settings_are_documented() -> None:
         .split("### Units")[0]
     )
     assert set(re.findall(r"^\| `([A-Z_]+)` \|", table, re.M)) == expected
+
+
+def test_documented_defaults_match_configuration() -> None:
+    text = (
+        (ROOT / "docs/configuration.md")
+        .read_text()
+        .split("## Environment variables\n")[1]
+        .split("### Units")[0]
+    )
+    rows = re.findall(r"^\| `([A-Z_]+)` \| (Yes|No) \| ([^|]+?) \|", text, re.M)
+    assert len(rows) == len(BotConfig.model_fields)
+    for name, required, default in rows:
+        field = BotConfig.model_fields[name.lower()]
+        assert (required == "Yes") == field.is_required(), name
+        value = field.get_default(call_default_factory=True)
+        expected = (
+            "—" if field.is_required() or not str(value) else "empty" if value == [] else str(value)
+        )
+        assert default.strip("`") == expected, name

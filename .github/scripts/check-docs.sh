@@ -2,6 +2,11 @@
 set -euo pipefail
 mapfile -d '' -t docs < <(git ls-files -z '*.md')
 test "${#docs[@]}" -gt 0
+for page in "${docs[@]}"; do
+  if [[ $page == docs/*.md && $page != docs/README.md ]]; then
+    grep -Fq "(${page#docs/})" docs/README.md || { echo "Missing from docs/README.md: $page" >&2; exit 1; }
+  fi
+done
 tools=$(mktemp -d)
 trap 'rm -rf "$tools"' EXIT
 cd "$tools"

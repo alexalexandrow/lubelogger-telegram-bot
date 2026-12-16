@@ -91,3 +91,16 @@ test still detects the change. These eight probes sample critical behavior
 and do not establish exhaustive correctness.
 
 Local Python 3.15 results with 598 passing tests covered 100.00% of lines, 100.00% of branches and 100.00% combined.
+
+## Documentation checks
+
+The [documentation tests](../tests/test_documentation.py) compare the
+published commands and language matrix with their registries. They also
+check versioned examples, catalog pins and release headings. The
+[configuration tests](../tests/test_config_contract.py) compare the
+environment table with required fields and defaults.
+
+Run `bash .github/scripts/check-docs.sh` after staging new Markdown files.
+It checks tracked guides against the [index](README.md), lints Markdown
+and resolves local links and anchors. Use `--external` separately to
+check public URLs after publishing new tags.
