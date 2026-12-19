@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   scan:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.target == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -34,3 +34,8 @@ jobs:
           ARCH: ${{ matrix.target }}
           IMAGE: ghcr.io/${{ github.repository }}:latest
         run: bash .github/scripts/scan.sh "$ARCH" image --image-src remote --platform "linux/$ARCH" --scanners vuln,secret "$IMAGE"
+      - name: Rebuild locally and compare with the published image
+        if: "!cancelled() && matrix.target != 'repository'"
+        env:
+          ARCH: ${{ matrix.target }}
+        run: bash .github/scripts/refresh.sh

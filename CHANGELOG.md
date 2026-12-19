@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-19
+
+### Changed
+
+- Record the Python base digest and rebuild both platforms daily. Compare Alpine package versions and scan disposable candidates without publishing them.
+
+[Compare with 1.13.15](https://github.com/alexalexandrow/odobot/compare/v1.13.15...v1.14.0)
+
 ## [1.13.15] - 2026-12-19
 
 ### Changed
@@ -1285,7 +1293,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.15...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.0...main
+[1.14.0]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.0
 [1.13.15]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15
 [1.13.14]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14
 [1.13.13]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.13

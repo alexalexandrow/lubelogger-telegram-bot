@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.13.15](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15).**
+**Released through [v1.14.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.14.0).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -448,6 +448,14 @@ The [documentation index](docs/README.md) is the starting point for operators.
 | [1.13.13](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.13) · shipped | Define acceptance tests for installation, migration and rollback. |
 | [1.13.14](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14) · shipped | Audit the documentation and list the remaining submission checks. |
 | [1.13.15](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15) · shipped | Build a shell-free Alpine runtime with patched SQLite for AMD64 and ARM64. Refresh packages on every release build. |
+
+## v1.14.x · Container maintenance
+
+| Block | Target | Acceptance check |
+| --- | --- | --- |
+| A | [1.14.0](https://github.com/alexalexandrow/odobot/releases/tag/v1.14.0) · shipped | Track the Python base digest and rebuild both platforms daily. Compare Alpine packages and scan candidates separately from published images. |
+| B | 1.14.1 · planned | Ship checksummed CycloneDX inventories for both platforms. Sign and verify the multi-platform index before advancing aliases. |
+| C | 1.14.2 · planned | Compare Alpine, Distroless and Wolfi runtimes. Enforce the minimal runtime and test SQLite, TLS and time zones on both architectures. |
 
 ## v2.0.x · TrueNAS Community catalog
 

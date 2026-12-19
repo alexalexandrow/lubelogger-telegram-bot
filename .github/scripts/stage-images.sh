@@ -12,7 +12,7 @@ else
 fi
 for arch in amd64 arm64; do
   if [[ $existing == '{}' ]]; then
-    docker buildx build --pull --no-cache --platform "linux/$arch" --provenance=false \
+    bash .github/scripts/build-platform.sh "$arch" \
       --label "org.opencontainers.image.revision=$GITHUB_SHA" \
       --label "org.opencontainers.image.version=$GITHUB_REF_NAME" \
       --output "type=image,name=$IMAGE,push-by-digest=true,name-canonical=true,push=true" \
