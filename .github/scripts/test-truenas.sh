@@ -85,6 +85,9 @@ for account in 568 10001; do
   mount="type=volume,src=$volume,dst=/data,volume-nocopy"
   docker run --rm --network none --read-only --user 0:0 --cap-drop ALL --cap-add CHOWN \
     --security-opt no-new-privileges --mount "$mount" "$image" \
-    sh -ec 'chmod 0700 /data && chown "$1:$1" /data' sh "$account"
+    python -c 'import os, sys
+uid = int(sys.argv[1])
+os.chmod("/data", 0o700)
+os.chown("/data", uid, uid)' "$account"
   check_identity "$account" "$mount"
 done

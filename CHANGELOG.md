@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.13.15] - 2026-12-19
+
+### Changed
+
+- Build a shell-free Alpine runtime with patched SQLite for AMD64 and ARM64. Refresh packages on every release build.
+
+[Compare with 1.13.14](https://github.com/alexalexandrow/odobot/compare/v1.13.14...v1.13.15)
+
 ## [1.13.14] - 2026-12-16
 
 ### Changed
@@ -1277,7 +1285,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.14...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.13.15...main
+[1.13.15]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15
 [1.13.14]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14
 [1.13.13]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.13
 [1.13.12]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.12

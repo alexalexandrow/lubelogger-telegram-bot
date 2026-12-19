@@ -1,6 +1,6 @@
 # OdoBot roadmap
 
-**Released through [v1.13.14](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14).**
+**Released through [v1.13.15](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15).**
 The main goal for v2 is
 **TrueNAS Community catalog inclusion**. Submit the application with v2.0.0
 and target v2.0.1 for the first catalog listing. [v1.12.x](#v112x--localization) shipped eight languages.
@@ -447,6 +447,7 @@ The [documentation index](docs/README.md) is the starting point for operators.
 | [1.13.12](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.12) · shipped | Pin an available multi-platform image and validate the catalog draft. |
 | [1.13.13](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.13) · shipped | Define acceptance tests for installation, migration and rollback. |
 | [1.13.14](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14) · shipped | Audit the documentation and list the remaining submission checks. |
+| [1.13.15](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15) · shipped | Build a shell-free Alpine runtime with patched SQLite for AMD64 and ARM64. Refresh packages on every release build. |
 
 ## v2.0.x · TrueNAS Community catalog
 

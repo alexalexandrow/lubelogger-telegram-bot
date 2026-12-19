@@ -41,6 +41,7 @@ ReportLab includes `reportlab/fonts/bitstream-vera-license.txt` and
 Pillow's license file includes notices for its bundled libraries.
 
 The official Python Alpine image, APK packages and timezone data retain
-their respective licenses. Inspect `apk info -v` and `apk info --license`
-inside the specific image. Python includes its license under
+their respective licenses. The runtime has no shell or package manager. Read
+`/lib/apk/db/installed` with `docker cp` from a stopped container for package
+names, versions and licenses. Python includes its license under
 `/usr/local/lib/python3.15/`. The uv executable is confined to the builder.
