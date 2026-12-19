@@ -451,6 +451,10 @@ The [documentation index](docs/README.md) is the starting point for operators.
 
 ## v1.14.x · Container maintenance
 
+See [container maintenance](docs/container-maintenance.md) for the runtime
+decision, daily checks and signature verification. The v1.14.0 build stopped
+before publication. Block A shipped in v1.14.1.
+
 | Block | Target | Acceptance check |
 | --- | --- | --- |
 | A | [1.14.1](https://github.com/alexalexandrow/odobot/releases/tag/v1.14.1) · shipped | Track the Python base digest and rebuild both platforms daily. Compare Alpine packages and scan candidates separately from published images. |

@@ -123,6 +123,9 @@ records and missing preferences.
    editor and deploy. Check `/status`, select a vehicle, then verify the selection
    survives a restart. Never post the populated template in an issue.
 
+From v1.14.2, you can [verify the signed GHCR index and inspect the per-platform SBOMs](docs/container-maintenance.md#verify-a-release).
+The runtime has no shell. Run diagnostics directly with `python -m bot.health` inside the container.
+
 Use the image pinned in the YAML. For offline installation, download `SHA256SUMS`
 and the Linux archive for your NAS from the same release. Verify the checksum
 before importing the archive. The example uses AMD64. Substitute `arm64` for ARM64.

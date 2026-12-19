@@ -46,3 +46,52 @@ read-only root, no capabilities and disposable temporary storage. The checks
 ensure that package metadata remains readable, verify UID and GID 10001,
 check CA roots and Riga seasonal offsets, and reopen a committed SQLite
 database in WAL mode. The database never touches the user's dataset.
+
+## Verify a release
+
+Starting with v1.14.2, Cosign signs the multi-platform GHCR index. Verify
+the exact version and workflow identity before pulling by digest. This example
+uses the v1.14.3 index and Cosign 3.1.5.
+
+```bash
+repo=alexalexandrow/odobot
+tag=v1.14.3
+digest=sha256:6497631097ca8f8395e136576ab1e2784d7d8cfc775cff5152b38ecaca339bd6
+cosign verify \
+  --certificate-identity "https://github.com/$repo/.github/workflows/release.yml@refs/tags/$tag" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  "ghcr.io/$repo@$digest" && docker pull "ghcr.io/$repo@$digest"
+```
+
+The signature covers the index and its referenced platform digests.
+GitHub downloads have a separate checksum list. In a fresh directory, download
+all assets and verify them before loading a tarball or inspecting an inventory.
+
+```bash
+gh release download v1.14.3 -R alexalexandrow/odobot
+sha256sum --strict -c SHA256SUMS
+jq -r '.metadata.component.name, (.components[] | select(.name == "sqlite-libs") | .purl)' \
+  odobot-v1.14.3-linux-*.cdx.json
+```
+
+Each CycloneDX file names the scanned platform digest. Trivy inventories
+detected packages. Use the source archive and Dockerfile to check the
+Python interpreter and other files copied outside a package manager.
+
+## Daily rebuilds
+
+The [Trivy workflow](../.github/workflows/trivy.yml) runs daily at 03:41 UTC.
+Use **Run workflow** on main to repeat the full check. Pushes and pull requests
+run the repository scan. Daily jobs scan `latest` and independently rebuild
+main on native AMD64 and ARM64 runners, even if a published scan fails.
+The summary compares the Python platform digest and Alpine package versions.
+A new commit on main may also explain a difference.
+
+A clean rebuild leaves the published alert visible until a fixed release
+ships. Review the differences and publish a fresh version through the
+[release workflow](../.github/workflows/release.yml). Daily jobs have read-only
+repository permissions and discard their local images. They never update a NAS.
+High and critical findings block release promotion.
+
+The first v1.14.0 build failed before registry publication. Its Git tag is
+retained for traceability. The first installable release in this series is v1.14.1.

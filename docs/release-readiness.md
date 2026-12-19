@@ -1,5 +1,14 @@
 # Pre-submission checks
 
+## Container verification · 1.14.3
+
+On 2026-12-19 the [release run](https://github.com/alexalexandrow/odobot/actions/runs/50477988588)
+and [daily rebuild rehearsal](https://github.com/alexalexandrow/odobot/actions/runs/50478676849)
+passed for both platforms. Independent verification covered the signed index,
+both image archives, source archive, two Compose files and two CycloneDX
+inventories. See [verification commands](container-maintenance.md#verify-a-release).
+Live NAS acceptance and the catalog submission remain pending.
+
 ## Documentation audit · 1.13.14
 
 The [published release](https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14)

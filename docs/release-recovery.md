@@ -12,6 +12,13 @@ unchanged. Check the renderer logs and the offline health result before retrying
 From v1.2.18, look for both storage recreation results and the final Custom
 App rollback result. See the [platform regression record](platform-regression.md).
 
+From v1.14.2, a version tag can exist before signing completes. If Cosign
+fails, check the tag workflow identity and the two approved platform digests.
+Retry the same tag when they match. The publisher signs and verifies the index
+before advancing either alias. Never advance an alias manually to repair a
+failed signature. [Verify the release](container-maintenance.md#verify-a-release)
+and both CycloneDX downloads after recovery.
+
 ## Inspect before retrying
 
 1. Open the failed run. Record the tag, commit SHA, failed step and any
