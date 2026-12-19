@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.14.3] - 2026-12-19
+
+### Changed
+
+- Check unprivileged execution, CA roots, time zones, SQLite WAL persistence and excluded tools in daily builds and release images on both architectures.
+
+[Compare with 1.14.2](https://github.com/alexalexandrow/odobot/compare/v1.14.2...v1.14.3)
+
 ## [1.14.2] - 2026-12-19
 
 ### Changed
@@ -1302,7 +1310,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.2...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.3...main
+[1.14.3]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.3
 [1.14.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.2
 [1.14.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.1
 [1.13.15]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15

@@ -12,6 +12,7 @@ before changing the image or storage.
 | Use a NAS dataset | [TrueNAS SCALE](installation/truenas-scale.md) · [HexOS](installation/hexos.md) |
 | Configure access, credentials, time zone and units | [Configuration](configuration.md) |
 | Understand what leaves the host | [Privacy and retention](privacy.md) |
+| Verify container contents and runtime choices | [Container maintenance](container-maintenance.md) |
 | Diagnose problems | [FAQ](faq.md) · [Troubleshooting](troubleshooting.md) |
 | Recover a database | [Backup and restore](backup-restore.md) |
 

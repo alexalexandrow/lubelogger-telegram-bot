@@ -38,6 +38,7 @@ def test_reuse_manifests_after_registry_publication(tmp_path: Path) -> None:
     scripts = tmp_path / ".github/scripts"
     scripts.mkdir(parents=True)
     (scripts / "scan.sh").write_text('echo "$1 ${!#}" >> scans\n')
+    (scripts / "test-runtime.sh").write_text('echo "$1 $2" >> runtime\n')
     (scripts / "test-truenas.sh").write_text('echo "$1" > probe\n')
     original = {"amd64": "sha256:" + "a" * 64, "arm64": "sha256:" + "b" * 64}
     (tmp_path / "existing").write_text(json.dumps(original))
@@ -68,6 +69,7 @@ esac
         == 0
     )
     assert not (tmp_path / "unexpected-build").exists()
+    assert (tmp_path / "runtime").read_text() == (tmp_path / "scans").read_text()
     assert (tmp_path / "scans").read_text().splitlines() == [
         f"{arch} ghcr.io/owner/repo@{digest}" for arch, digest in original.items()
     ]
@@ -111,3 +113,33 @@ esac
     state.write_text(json.dumps([{**draft, "author": {"login": "maintainer"}}]))
     assert run_script(tmp_path, "publish-release.sh") != 0
     assert (tmp_path / "calls").read_text().splitlines() == calls
+
+
+def test_new_release_build_has_one_context(tmp_path: Path) -> None:
+    scripts = tmp_path / ".github/scripts"
+    scripts.mkdir(parents=True)
+    (scripts / "build-platform.sh").symlink_to(ROOT / ".github/scripts/build-platform.sh")
+    (tmp_path / "Dockerfile").symlink_to(ROOT / "Dockerfile")
+    for name in ("scan.sh", "test-runtime.sh", "test-truenas.sh"):
+        (scripts / name).write_text("exit 0")
+    executable(tmp_path / "python3", "echo '{}'")
+    executable(
+        tmp_path / "docker",
+        """
+if [[ $2 == imagetools ]]; then
+  printf '{"manifests":['
+  printf '{"platform":{"os":"linux","architecture":"amd64"},"digest":"sha256:%064d"},' 1
+  printf '{"platform":{"os":"linux","architecture":"arm64"},"digest":"sha256:%064d"}]}' 2
+  exit
+fi
+[[ $1 == buildx && $2 == build && ${!#} == . ]]
+[[ $(printf '%s\\n' "$@" | grep -cxF .) == 1 ]]
+grep -E '^FROM .*@sha256:[0-9a-f]{64} AS builder$' >> builds
+while [[ $1 != --metadata-file ]]; do shift; done
+printf '{"containerimage.digest":"sha256:%064d"}' 3 > "$2"
+""",
+    )
+    assert run_script(tmp_path, "stage-images.sh") == 0
+    assert [
+        line.split("@")[1].split()[0] for line in (tmp_path / "builds").read_text().splitlines()
+    ] == [f"sha256:{index:064d}" for index in (1, 2)]

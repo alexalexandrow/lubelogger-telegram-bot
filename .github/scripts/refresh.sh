@@ -22,4 +22,5 @@ if [[ -s $old && -s $new ]]; then
       "- \($p): \($old[$p] // "absent") → \($new[$p] // "absent")") end
   ' "$old" "$new" | tee -a "$GITHUB_STEP_SUMMARY"
 fi
+bash .github/scripts/test-runtime.sh "$ARCH" "$candidate"
 exit "$status"

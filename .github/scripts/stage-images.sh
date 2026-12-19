@@ -26,6 +26,7 @@ for arch in amd64 arm64; do
   ref="$IMAGE@$digest"
   bash .github/scripts/scan.sh "$arch" image --image-src remote --platform "linux/$arch" \
     --scanners vuln,secret "$ref"
+  bash .github/scripts/test-runtime.sh "$arch" "$ref"
   echo "$arch=$digest" >> "$GITHUB_OUTPUT"
   if [[ $arch == amd64 ]]; then
     bash .github/scripts/test-truenas.sh "$ref"
