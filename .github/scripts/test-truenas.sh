@@ -41,7 +41,8 @@ round_trip() {
 round_trip "$legacy" seed "$work/data"
 
 # Resolve the previous release from this commit's history, even on a later retry.
-previous=$(git describe --tags --abbrev=0 --first-parent --match 'v[0-9]*' HEAD^)
+# v1.14.0 failed before any platform was published.
+previous=$(git describe --tags --abbrev=0 --first-parent --exclude v1.14.0 --match 'v[0-9]*' HEAD^)
 revision=$(git rev-parse "$previous^{commit}")
 digest=$(python3 -m scripts.registry "$GITHUB_REPOSITORY" "$previous" "$revision" | jq -er .amd64)
 prior="ghcr.io/$GITHUB_REPOSITORY@$digest"

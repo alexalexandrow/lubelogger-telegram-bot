@@ -16,7 +16,7 @@ for arch in amd64 arm64; do
       --label "org.opencontainers.image.revision=$GITHUB_SHA" \
       --label "org.opencontainers.image.version=$GITHUB_REF_NAME" \
       --output "type=image,name=$IMAGE,push-by-digest=true,name-canonical=true,push=true" \
-      --metadata-file "$RUNNER_TEMP/$arch.json" .
+      --metadata-file "$RUNNER_TEMP/$arch.json"
     digest=$(jq -er '."containerimage.digest"' "$RUNNER_TEMP/$arch.json")
   else
     digest=$(jq -er --arg arch "$arch" '.[$arch]' <<< "$existing")
