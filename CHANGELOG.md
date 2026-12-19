@@ -8,6 +8,14 @@ and patches cover fixes, documentation and maintenance.
 
 ## [Unreleased]
 
+## [1.14.2] - 2026-12-19
+
+### Changed
+
+- Sign the verified image index with Cosign before alias updates. Attach a checksummed CycloneDX inventory for each scanned platform.
+
+[Compare with 1.14.1](https://github.com/alexalexandrow/odobot/compare/v1.14.1...v1.14.2)
+
 ## [1.14.1] - 2026-12-19
 
 ### Changed
@@ -1294,7 +1302,8 @@ single transaction. Unsupported schema versions stop startup before delivery.
   for non-root containers and stricter callback authorization.
 - Prevented Telegram credentials from appearing in HTTP request logs.
 
-[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.1...main
+[Unreleased]: https://github.com/alexalexandrow/odobot/compare/v1.14.2...main
+[1.14.2]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.2
 [1.14.1]: https://github.com/alexalexandrow/odobot/releases/tag/v1.14.1
 [1.13.15]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.15
 [1.13.14]: https://github.com/alexalexandrow/odobot/releases/tag/v1.13.14

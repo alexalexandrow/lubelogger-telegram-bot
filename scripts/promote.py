@@ -31,12 +31,31 @@ def alias_updates(registry: Registry, target: Image) -> list[str]:
     return updates
 
 
+def sign_index(repository: str, tag: str, digest: str) -> None:
+    ref = f"ghcr.io/{repository}@{digest}"
+    identity = f"https://github.com/{repository}/.github/workflows/release.yml@refs/tags/{tag}"
+    subprocess.run(["cosign", "sign", "--yes", ref], check=True)
+    subprocess.run(
+        [
+            "cosign",
+            "verify",
+            "--certificate-identity",
+            identity,
+            "--certificate-oidc-issuer",
+            "https://token.actions.githubusercontent.com",
+            ref,
+        ],
+        check=True,
+    )
+
+
 def promote(repository: str, tag: str, sha: str, digests: dict[str, str]) -> None:
     registry = Registry(repository)
     target = candidate(registry, tag, sha)
     if not target or target.platforms != digests or target.version != tag:
         raise ValueError("Published tag does not match scanned candidate")
     image = f"ghcr.io/{repository}"
+    sign_index(repository, tag, target.index)
     for alias in alias_updates(registry, target):
         subprocess.run(
             [

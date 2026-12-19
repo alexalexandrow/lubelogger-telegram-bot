@@ -49,6 +49,7 @@ def test_resume_after_first_alias(monkeypatch: pytest.MonkeyPatch) -> None:
     registry = Mock()
     registry.resolve.side_effect = state.get
     monkeypatch.setattr("scripts.promote.Registry", lambda repo: registry)
+    monkeypatch.setattr("scripts.promote.sign_index", Mock())
     writes = []
 
     def publish(command: list[str], check: bool) -> None:
@@ -69,3 +70,29 @@ def test_resume_after_first_alias(monkeypatch: pytest.MonkeyPatch) -> None:
     promote("repo", "v1.2.11", "sha", target.platforms)
     assert writes == ["v1", "interrupted", "latest"]
     assert state["latest"] == target
+
+
+def test_signature_failure_stops_aliases(monkeypatch: pytest.MonkeyPatch) -> None:
+    registry = Mock()
+    target = image("v1.2.11", "new")
+    registry.resolve.return_value = target
+    monkeypatch.setattr("scripts.promote.Registry", lambda repo: registry)
+    run = Mock(side_effect=[None, RuntimeError("verification failed")])
+    monkeypatch.setattr("scripts.promote.subprocess.run", run)
+    with pytest.raises(RuntimeError, match="verification failed"):
+        promote("owner/repo", "v1.2.11", "sha", target.platforms)
+    ref = "ghcr.io/owner/repo@new"
+    assert [call.args[0] for call in run.call_args_list] == [
+        ["cosign", "sign", "--yes", ref],
+        [
+            "cosign",
+            "verify",
+            "--certificate-identity",
+            "https://github.com/owner/repo/.github/workflows/release.yml@refs/tags/v1.2.11",
+            "--certificate-oidc-issuer",
+            "https://token.actions.githubusercontent.com",
+            ref,
+        ],
+    ]
+    assert all(call.kwargs["check"] for call in run.call_args_list)
+    registry.resolve.assert_called_once_with("v1.2.11")

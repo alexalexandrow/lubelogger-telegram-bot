@@ -27,6 +27,13 @@ for arch in amd64 arm64; do
   [[ $digest =~ ^sha256:[a-f0-9]{64}$ ]]
   ref="$image@$digest"
   file="$out/odobot-$GITHUB_REF_NAME-linux-$arch.tar.gz"
+  inventory="$out/odobot-$GITHUB_REF_NAME-linux-$arch.cdx.json"
+  "$RUNNER_TEMP/trivy" image --format cyclonedx --image-src remote --platform "linux/$arch" \
+    --output "$inventory" "$ref"
+  jq -e --arg ref "$ref" '
+    .bomFormat == "CycloneDX" and .metadata.component.name == $ref and
+    any(.components[]; .name == "sqlite-libs") and
+    any(.components[]; .name == "python-telegram-bot")' "$inventory"
   docker pull --platform "linux/$arch" "$ref"
   docker tag "$ref" "$tag"
   id=$(docker image inspect --format '{{.Id}}' "$tag")
@@ -49,4 +56,4 @@ for arch in amd64 arm64; do
   docker image rm "$tag"
 done
 cd "$out"
-sha256sum *.tar.gz *.yml > SHA256SUMS
+sha256sum *.tar.gz *.yml *.cdx.json > SHA256SUMS

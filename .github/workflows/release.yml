@@ -99,6 +99,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -109,7 +110,10 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish approved index and advance aliases
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v3.1.5
+      - name: Publish, sign and verify the index before advancing aliases
         env:
           IMAGE: ghcr.io/${{ github.repository }}
           NEW_INDEX: ${{ needs.stage.outputs.new }}
@@ -126,7 +130,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Export and reload scanned Docker images
+      - name: Install verified Trivy
+        run: bash .github/scripts/install-trivy.sh
+      - name: Export inventories and reload scanned Docker images
         env:
           AMD64_DIGEST: ${{ needs.stage.outputs.amd64 }}
           ARM64_DIGEST: ${{ needs.stage.outputs.arm64 }}
